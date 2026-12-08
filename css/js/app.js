@@ -63,6 +63,9 @@ const welcome = document.querySelector(".welcome-section");
 const stats = document.querySelector(".stats-grid");
 const content = document.querySelector(".content-grid");
 
+// Save the original dashboard before changing its content.
+const dashboardContent = content.innerHTML;
+
 function openPage(pageName) {
   const page = pageInfo[pageName];
 
@@ -79,6 +82,7 @@ function openPage(pageName) {
   });
 
   if (pageName === "dashboard") {
+    content.innerHTML = dashboardContent;
     welcome.style.display = "";
     stats.style.display = "";
     content.style.display = "";
@@ -87,6 +91,7 @@ function openPage(pageName) {
 
   welcome.style.display = "none";
   stats.style.display = "none";
+  content.style.display = "";
 
   content.innerHTML = `
     <div class="main-panel">
@@ -109,17 +114,24 @@ function openPage(pageName) {
   `;
 }
 
-document.querySelectorAll(".nav-link").forEach(link => {
-  link.addEventListener("click", event => {
-    event.preventDefault();
-    openPage(link.dataset.page);
-  });
+// Handle menu clicks.
+document.querySelector(".navigation").addEventListener("click", event => {
+  const link = event.target.closest("[data-page]");
+
+  if (!link) return;
+
+  event.preventDefault();
+  openPage(link.dataset.page);
 });
 
-document.querySelectorAll("[data-open]").forEach(button => {
-  button.addEventListener("click", () => {
-    openPage(button.dataset.open);
-  });
+// Handle learning cards and placement test.
+// Event delegation keeps these buttons working after dashboard restoration.
+content.addEventListener("click", event => {
+  const button = event.target.closest("[data-open]");
+
+  if (!button) return;
+
+  openPage(button.dataset.open);
 });
 
 console.log("English Hub is ready!");
