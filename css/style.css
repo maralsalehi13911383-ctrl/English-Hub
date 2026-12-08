@@ -1,5 +1,9 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   1. Variables and Reset
+========================= */
 
 :root {
   --bg: #f5f5fa;
@@ -19,21 +23,45 @@
   box-sizing: border-box;
 }
 
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'DM Sans', sans-serif;
+  direction: rtl;
+  text-align: right;
+  font-family: 'Vazirmatn', sans-serif;
   background: var(--bg);
   color: var(--text);
+  line-height: 1.8;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 button {
-  font: inherit;
   cursor: pointer;
 }
 
+/* =========================
+   2. Main Layout
+========================= */
+
 .app {
   display: flex;
+  flex-direction: row;
   min-height: 100vh;
+  direction: rtl;
 }
+
+/* =========================
+   3. Sidebar
+========================= */
 
 .sidebar {
   width: 255px;
@@ -43,19 +71,22 @@ button {
   padding: 30px 19px;
   display: flex;
   flex-direction: column;
+  text-align: right;
 }
 
 .brand {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 11px;
   color: white;
   text-decoration: none;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 23px;
   font-weight: 800;
   padding: 0 8px;
   margin-bottom: 48px;
+  direction: ltr;
 }
 
 .brand-icon {
@@ -75,11 +106,12 @@ button {
 
 .sidebar-label {
   color: #777d9e;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 0;
   padding: 0 12px;
   margin: 22px 0 12px;
+  text-align: right;
 }
 
 .navigation {
@@ -90,20 +122,24 @@ button {
 .nav-link {
   display: flex;
   align-items: center;
+  flex-direction: row;
   gap: 13px;
   padding: 12px 13px;
   border-radius: 11px;
   text-decoration: none;
   color: #aeb3cc;
+  font-family: 'Vazirmatn', sans-serif;
   font-size: 13px;
   font-weight: 600;
   transition: .2s;
+  text-align: right;
 }
 
 .nav-link > span {
   width: 20px;
   text-align: center;
   font-size: 19px;
+  flex-shrink: 0;
 }
 
 .nav-link:hover,
@@ -113,7 +149,7 @@ button {
 }
 
 .nav-link.active {
-  box-shadow: inset 3px 0 var(--coral);
+  box-shadow: inset -3px 0 var(--coral);
 }
 
 .sidebar-bottom {
@@ -131,9 +167,9 @@ button {
 
 .level-tag {
   color: var(--coral);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.2px;
+  letter-spacing: 0;
 }
 
 .level-card h3 {
@@ -144,37 +180,45 @@ button {
 .level-card p {
   color: #b7bad0;
   font-size: 11px;
-  line-height: 1.7;
+  line-height: 1.9;
   max-width: 165px;
 }
 
 .level-decoration {
   position: absolute;
-  right: 12px;
+  right: auto;
+  left: 12px;
   bottom: 10px;
   font-size: 42px;
   color: #ffffff20;
 }
 
+/* =========================
+   4. Main Content and Topbar
+========================= */
+
 .main-content {
   flex: 1;
   min-width: 0;
   padding: 28px 38px;
+  text-align: right;
 }
 
 .topbar {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   padding-bottom: 27px;
   border-bottom: 1px solid var(--border);
+  direction: rtl;
 }
 
 .breadcrumb {
   color: #a1a1b5;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 0;
   margin-bottom: 7px;
 }
 
@@ -183,7 +227,7 @@ button {
 }
 
 .topbar h2 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Vazirmatn', sans-serif;
   font-size: 23px;
 }
 
@@ -191,6 +235,7 @@ button {
 .profile-mini {
   display: flex;
   align-items: center;
+  flex-direction: row;
 }
 
 .topbar-right {
@@ -220,6 +265,7 @@ button {
   display: grid;
   place-items: center;
   font-weight: 800;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .profile-mini strong,
@@ -237,6 +283,10 @@ button {
   margin-top: 4px;
 }
 
+/* =========================
+   5. Welcome Section
+========================= */
+
 .welcome-section {
   margin: 28px 0;
   min-height: 190px;
@@ -245,17 +295,20 @@ button {
   background: linear-gradient(115deg, #25284d, #424476);
   color: white;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   position: relative;
   overflow: hidden;
+  direction: rtl;
+  text-align: right;
 }
 
 .eyebrow {
   color: var(--primary);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 0;
 }
 
 .welcome-section .eyebrow {
@@ -263,9 +316,10 @@ button {
 }
 
 .welcome-section h1 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Vazirmatn', sans-serif;
   font-size: clamp(24px, 3vw, 36px);
   margin: 13px 0 9px;
+  line-height: 1.6;
 }
 
 .welcome-section h1 span {
@@ -283,6 +337,7 @@ button {
   position: relative;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
 .art-circle {
@@ -293,7 +348,7 @@ button {
   place-items: center;
   background: #ff947f;
   color: #292447;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 43px;
   font-weight: 800;
   transform: rotate(-10deg);
@@ -316,6 +371,10 @@ button {
   left: 8px;
 }
 
+/* =========================
+   6. Statistics Cards
+========================= */
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -329,6 +388,7 @@ button {
   border-radius: 16px;
   padding: 17px;
   min-width: 0;
+  text-align: right;
 }
 
 .stat-icon {
@@ -362,46 +422,59 @@ button {
 
 .stat-card p {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 14px;
 }
 
 .stat-card h2 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 23px;
   margin: 5px 0;
+  direction: ltr;
+  text-align: right;
 }
 
 .stat-card small {
   color: #aaaabc;
-  font-size: 9px;
+  font-size: 10px;
 }
+
+/* =========================
+   7. Content Grid
+========================= */
 
 .content-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 270px;
   gap: 25px;
+  direction: rtl;
 }
 
 .section-heading {
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 18px;
+  direction: rtl;
 }
 
 .section-heading h2 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Vazirmatn', sans-serif;
   font-size: 19px;
   margin-top: 5px;
 }
 
 .section-count {
   color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1px;
+  font-size: 10px;
+  letter-spacing: 0;
   font-weight: 800;
 }
+
+/* =========================
+   8. Learning Cards
+========================= */
 
 .learning-grid {
   display: grid;
@@ -410,7 +483,8 @@ button {
 }
 
 .learning-card {
-  text-align: left;
+  direction: rtl;
+  text-align: right;
   border: 1px solid var(--border);
   background: white;
   padding: 18px;
@@ -418,6 +492,7 @@ button {
   border-radius: 17px;
   position: relative;
   transition: .2s;
+  font-family: 'Vazirmatn', sans-serif;
 }
 
 .learning-card:hover {
@@ -437,14 +512,15 @@ button {
 
 .module-arrow {
   position: absolute;
-  right: 17px;
+  right: auto;
+  left: 17px;
   top: 19px;
   color: #b5b4c6;
   font-size: 18px;
 }
 
 .learning-card h3 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Vazirmatn', sans-serif;
   font-size: 15px;
   margin: 12px 0 4px;
   color: var(--text);
@@ -452,16 +528,17 @@ button {
 
 .learning-card p {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .module-level {
   display: block;
   margin-top: 13px;
-  font-size: 8px;
-  letter-spacing: 1px;
+  font-size: 10px;
+  letter-spacing: 0;
   color: #a3a2b8;
   font-weight: 800;
+  text-align: right;
 }
 
 .speaking .module-icon {
@@ -504,11 +581,16 @@ button {
   color: #6678d4;
 }
 
+/* =========================
+   9. Placement Test Card
+========================= */
+
 .placement-card {
   background: linear-gradient(145deg, #fff0ed, #fff8f4);
   border: 1px solid #ffe4dc;
   border-radius: 18px;
   padding: 20px;
+  text-align: right;
 }
 
 .placement-icon {
@@ -518,15 +600,16 @@ button {
 }
 
 .placement-card h3 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Vazirmatn', sans-serif;
   font-size: 18px;
   margin: 12px 0 9px;
+  line-height: 1.8;
 }
 
 .placement-card p {
   color: #858197;
   font-size: 11px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 .primary-button {
@@ -536,16 +619,24 @@ button {
   color: white;
   padding: 12px;
   border-radius: 11px;
+  font-family: 'Vazirmatn', sans-serif;
   font-size: 11px;
   font-weight: 700;
   margin-top: 17px;
   display: flex;
+  flex-direction: row;
+  align-items: center;
   justify-content: space-between;
+  text-align: right;
 }
 
 .primary-button span {
   color: var(--coral);
 }
+
+/* =========================
+   10. Quote Card
+========================= */
 
 .quote-card {
   background: white;
@@ -553,6 +644,7 @@ button {
   border-radius: 17px;
   padding: 20px;
   margin-top: 16px;
+  text-align: right;
 }
 
 .quote-mark {
@@ -563,31 +655,58 @@ button {
 }
 
 .quote-card p {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Vazirmatn', sans-serif;
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 2;
   color: #565570;
 }
 
 .quote-card small {
   display: block;
   color: #aaa8bd;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   margin-top: 15px;
 }
 
+/* =========================
+   11. Footer
+========================= */
+
 footer {
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
   color: #a5a4b7;
-  font-size: 9px;
-  letter-spacing: 1px;
+  font-size: 10px;
+  letter-spacing: 0;
   padding: 30px 0 5px;
   margin-top: 25px;
   border-top: 1px solid var(--border);
+  direction: rtl;
 }
+
+/* =========================
+   12. English Text Support
+========================= */
+
+.stat-card h2,
+.art-circle,
+.avatar,
+.brand,
+[dir="ltr"] {
+  unicode-bidi: isolate;
+}
+
+input[dir="ltr"],
+textarea[dir="ltr"] {
+  text-align: left;
+}
+
+/* =========================
+   13. Tablet Responsive
+========================= */
 
 @media (max-width: 1100px) {
   .main-content {
@@ -614,6 +733,10 @@ footer {
   }
 }
 
+/* =========================
+   14. Mobile Responsive
+========================= */
+
 @media (max-width: 760px) {
   .sidebar {
     width: 76px;
@@ -629,8 +752,7 @@ footer {
 
   .brand > span:last-child,
   .sidebar-label,
-  .nav-link:not(.active),
-  .nav-link.active {
+  .nav-link {
     font-size: 0;
   }
 
@@ -671,7 +793,7 @@ footer {
 
   .welcome-section p {
     max-width: 220px;
-    line-height: 1.7;
+    line-height: 1.9;
   }
 
   .stats-grid {
@@ -691,6 +813,10 @@ footer {
   }
 }
 
+/* =========================
+   15. Small Mobile
+========================= */
+
 @media (max-width: 420px) {
   .sidebar {
     width: 62px;
@@ -700,6 +826,10 @@ footer {
 
   .main-content {
     padding-inline: 10px;
+  }
+
+  .welcome-section {
+    padding: 20px;
   }
 
   .welcome-section h1 {
@@ -715,6 +845,10 @@ footer {
   }
 
   .stat-card h2 {
+    font-size: 19px;
+  }
+
+  .topbar h2 {
     font-size: 19px;
   }
 }
