@@ -1,58 +1,58 @@
 
 const pageInfo = {
   dashboard: {
-    title: "Dashboard",
-    description: "Your English learning journey starts here.",
+    title: "داشبورد",
+    description: "مسیر یادگیری زبان انگلیسی تو از اینجا شروع می‌شود.",
     icon: "⌂"
   },
   speaking: {
-    title: "Speaking",
-    description: "Practice English conversations and improve your fluency.",
+    title: "مکالمه",
+    description: "مکالمه انگلیسی را تمرین کن و روان‌تر صحبت کن.",
     icon: "◉"
   },
   grammar: {
-    title: "Grammar",
-    description: "Learn English grammar step by step.",
+    title: "گرامر",
+    description: "گرامر انگلیسی را مرحله‌به‌مرحله یاد بگیر.",
     icon: "▤"
   },
   vocabulary: {
-    title: "Vocabulary",
-    description: "Discover new words and build your vocabulary.",
+    title: "واژگان",
+    description: "واژه‌های جدید یاد بگیر و دایره لغاتت را گسترش بده.",
     icon: "✧"
   },
   reading: {
-    title: "Reading",
-    description: "Improve your reading and comprehension skills.",
+    title: "درک مطلب",
+    description: "مهارت خواندن و درک متون انگلیسی را تقویت کن.",
     icon: "▥"
   },
   listening: {
-    title: "Listening",
-    description: "Train your ears with English listening exercises.",
+    title: "شنیداری",
+    description: "مهارت شنیدن زبان انگلیسی را تمرین کن.",
     icon: "♫"
   },
   writing: {
-    title: "Writing",
-    description: "Practice writing and improve your English texts.",
+    title: "نوشتن",
+    description: "مهارت نوشتن انگلیسی خودت را تقویت کن.",
     icon: "✎"
   },
   tests: {
-    title: "Tests & Exams",
-    description: "Check your knowledge with English tests.",
+    title: "آزمون‌ها",
+    description: "دانشت را با آزمون‌های انگلیسی ارزیابی کن.",
     icon: "▣"
   },
   progress: {
-    title: "My Progress",
-    description: "Track your learning journey and achievements.",
+    title: "پیشرفت من",
+    description: "روند پیشرفت یادگیری خودت را دنبال کن.",
     icon: "◷"
   },
   profile: {
-    title: "My Profile",
-    description: "Manage your personal learning space.",
+    title: "پروفایل من",
+    description: "اطلاعات حساب و فضای یادگیری خودت را مدیریت کن.",
     icon: "◎"
   },
   placement: {
-    title: "Placement Test",
-    description: "Discover your current English level from A1 to C2.",
+    title: "آزمون تعیین سطح",
+    description: "سطح زبان انگلیسی خودت را از A1 تا C2 پیدا کن.",
     icon: "✦"
   }
 };
@@ -62,17 +62,361 @@ const section = document.getElementById("current-section");
 const welcome = document.querySelector(".welcome-section");
 const stats = document.querySelector(".stats-grid");
 const content = document.querySelector(".content-grid");
+const app = document.querySelector(".app");
 
-// Save the original dashboard before changing its content.
 const dashboardContent = content.innerHTML;
 
+let currentUser = null;
+
+const authStyles = document.createElement("style");
+
+authStyles.textContent = `
+  .auth-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: #171a35;
+    font-family: Vazirmatn, sans-serif;
+  }
+
+  .auth-box {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+    border-radius: 22px;
+    background: #fff;
+    color: #242542;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  }
+
+  .auth-brand {
+    text-align: center;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #6259d9;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  .auth-box h2 {
+    text-align: center;
+    margin: 15px 0;
+  }
+
+  .auth-description {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .auth-form label {
+    display: block;
+    margin: 13px 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .auth-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .auth-form input:focus {
+    border-color: #6259d9;
+  }
+
+  .auth-submit {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #6259d9;
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .auth-submit:disabled {
+    opacity: .6;
+    cursor: wait;
+  }
+
+  .auth-switch {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .auth-switch button {
+    border: 0;
+    background: none;
+    color: #6259d9;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .auth-message {
+    margin-top: 15px;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  .auth-error {
+    color: #d34b4b;
+  }
+
+  .auth-success {
+    color: #238653;
+  }
+
+  .auth-logout {
+    border: 0;
+    background: #fff0ef;
+    color: #d45d55;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-right: 10px;
+  }
+
+  @media(max-width: 500px) {
+    .auth-box {
+      padding: 25px 20px;
+    }
+  }
+`;
+
+document.head.appendChild(authStyles);
+
+// Create the login and registration screen.
+const authScreen = document.createElement("section");
+
+authScreen.className = "auth-screen";
+
+authScreen.innerHTML = `
+  <div class="auth-box">
+    <div class="auth-brand">English Hub</div>
+    <h2 id="auth-title">ورود به حساب کاربری</h2>
+    <p class="auth-description" id="auth-description">
+      به فضای یادگیری زبان انگلیسی خوش آمدی.
+    </p>
+
+    <form class="auth-form" id="auth-form">
+      <div id="name-field" hidden>
+        <label for="auth-name">نام و نام خانوادگی</label>
+        <input id="auth-name" type="text"
+          autocomplete="name" maxlength="80">
+      </div>
+
+      <label for="auth-email">ایمیل</label>
+      <input id="auth-email" type="email"
+        autocomplete="email" required>
+
+      <label for="auth-password">رمز عبور</label>
+      <input id="auth-password" type="password"
+        autocomplete="current-password"
+        minlength="8" required>
+
+      <button class="auth-submit" id="auth-submit" type="submit">
+        ورود
+      </button>
+    </form>
+
+    <div class="auth-message" id="auth-message" aria-live="polite"></div>
+
+    <div class="auth-switch">
+      <span id="auth-switch-text">حساب کاربری نداری؟</span>
+      <button type="button" id="auth-switch-button">
+        ثبت‌نام کن
+      </button>
+    </div>
+  </div>
+`;
+
+document.body.insertBefore(authScreen, document.body.firstChild);
+
+let authMode = "login";
+
+const authForm = document.getElementById("auth-form");
+const authTitle = document.getElementById("auth-title");
+const authDescription = document.getElementById("auth-description");
+const authSubmit = document.getElementById("auth-submit");
+const authMessage = document.getElementById("auth-message");
+const authName = document.getElementById("auth-name");
+const authEmail = document.getElementById("auth-email");
+const authPassword = document.getElementById("auth-password");
+const nameField = document.getElementById("name-field");
+const switchText = document.getElementById("auth-switch-text");
+const switchButton = document.getElementById("auth-switch-button");
+
+function showMessage(message, type = "error") {
+  authMessage.textContent = message;
+  authMessage.className =
+    "auth-message " +
+    (type === "success" ? "auth-success" : "auth-error");
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  authForm.reset();
+  showMessage("");
+
+  const isRegister = mode === "register";
+
+  authTitle.textContent = isRegister
+    ? "ساخت حساب کاربری"
+    : "ورود به حساب کاربری";
+
+  authDescription.textContent = isRegister
+    ? "برای شروع یادگیری، حساب خودت را بساز."
+    : "به فضای یادگیری زبان انگلیسی خوش آمدی.";
+
+  authSubmit.textContent = isRegister
+    ? "ثبت‌نام"
+    : "ورود";
+
+  nameField.hidden = !isRegister;
+  authName.required = isRegister;
+
+  authPassword.autocomplete = isRegister
+    ? "new-password"
+    : "current-password";
+
+  switchText.textContent = isRegister
+    ? "قبلاً حساب ساخته‌ای؟"
+    : "حساب کاربری نداری؟";
+
+  switchButton.textContent = isRegister
+    ? "وارد شو"
+    : "ثبت‌نام کن";
+}
+
+switchButton.addEventListener("click", () => {
+  setAuthMode(authMode === "login" ? "register" : "login");
+});
+
+authForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  authSubmit.disabled = true;
+  showMessage("");
+
+  try {
+    const email = authEmail.value.trim();
+    const password = authPassword.value;
+
+    if (authMode === "register") {
+      const fullName = authName.value.trim();
+
+      if (!fullName) {
+        throw new Error("لطفاً نام خود را وارد کن.");
+      }
+
+      await signUp(email, password, fullName);
+
+      showMessage(
+        "ثبت‌نام انجام شد. اگر تأیید ایمیل فعال باشد، ایمیلت را بررسی کن.",
+        "success"
+      );
+
+      setAuthMode("login");
+      showMessage(
+        "حساب ساخته شد. در صورت نیاز ابتدا ایمیلت را تأیید کن، سپس وارد شو.",
+        "success"
+      );
+
+    } else {
+      await signIn(email, password);
+      await initializeApp();
+    }
+
+  } catch (error) {
+    showMessage(error.message || "مشکلی رخ داد. دوباره تلاش کن.");
+  } finally {
+    authSubmit.disabled = false;
+  }
+});
+
+// Display the authenticated application.
+async function initializeApp() {
+  currentUser = await getCurrentUser();
+
+  if (!currentUser) {
+    showAuthScreen();
+    return;
+  }
+
+  authScreen.style.display = "none";
+  app.style.display = "";
+
+  const profileName =
+    currentUser.user_metadata?.full_name ||
+    currentUser.email ||
+    "زبان‌آموز";
+
+  const profile = document.querySelector(".profile-mini strong");
+  const avatar = document.querySelector(".profile-mini .avatar");
+
+  if (profile) profile.textContent = profileName;
+  if (avatar) avatar.textContent = profileName.charAt(0).toUpperCase();
+
+  addLogoutButton();
+}
+
+function showAuthScreen() {
+  app.style.display = "none";
+  authScreen.style.display = "flex";
+  setAuthMode("login");
+}
+
+function addLogoutButton() {
+  if (document.getElementById("auth-logout-button")) return;
+
+  const profileMini = document.querySelector(".profile-mini");
+
+  if (!profileMini) return;
+
+  const logoutButton = document.createElement("button");
+
+  logoutButton.id = "auth-logout-button";
+  logoutButton.className = "auth-logout";
+  logoutButton.type = "button";
+  logoutButton.textContent = "خروج";
+
+  logoutButton.addEventListener("click", async () => {
+    try {
+      await signOut();
+      currentUser = null;
+      showAuthScreen();
+    } catch (error) {
+      alert(error.message || "خروج انجام نشد.");
+    }
+  });
+
+  profileMini.appendChild(logoutButton);
+}
+
+// Navigate between learning sections.
 function openPage(pageName) {
   const page = pageInfo[pageName];
 
   if (!page) return;
 
   heading.textContent = page.title;
-  section.textContent = page.title.toUpperCase();
+  section.textContent = page.title;
 
   document.querySelectorAll(".nav-link").forEach(link => {
     link.classList.toggle(
@@ -93,39 +437,41 @@ function openPage(pageName) {
   stats.style.display = "none";
   content.style.display = "";
 
-  content.innerHTML = `
-    <div class="main-panel">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">ENGLISH HUB / LEARNING</span>
-          <h2>${page.icon} ${page.title}</h2>
-        </div>
-      </div>
+  const panel = document.createElement("div");
+  panel.className = "main-panel";
 
-      <div class="placement-card">
-        <h3>${page.title}</h3>
-        <p>${page.description}</p>
-        <p style="margin-top:15px">
-          This learning section is being prepared.
-          More lessons and activities will be added here.
-        </p>
-      </div>
-    </div>
-  `;
+  const title = document.createElement("h2");
+  title.textContent = `${page.icon} ${page.title}`;
+
+  const description = document.createElement("p");
+  description.textContent = page.description;
+
+  const card = document.createElement("div");
+  card.className = "placement-card";
+
+  const message = document.createElement("p");
+  message.textContent =
+    "این بخش در حال آماده‌سازی است. درس‌ها و تمرین‌های جدید به‌زودی اضافه می‌شوند.";
+
+  card.append(title, description, message);
+  panel.appendChild(card);
+
+  content.replaceChildren(panel);
 }
 
-// Handle menu clicks.
-document.querySelector(".navigation").addEventListener("click", event => {
-  const link = event.target.closest("[data-page]");
+// Navigation menu.
+document.querySelectorAll(".navigation").forEach(navigation => {
+  navigation.addEventListener("click", event => {
+    const link = event.target.closest("[data-page]");
 
-  if (!link) return;
+    if (!link) return;
 
-  event.preventDefault();
-  openPage(link.dataset.page);
+    event.preventDefault();
+    openPage(link.dataset.page);
+  });
 });
 
-// Handle learning cards and placement test.
-// Event delegation keeps these buttons working after dashboard restoration.
+// Dashboard learning cards.
 content.addEventListener("click", event => {
   const button = event.target.closest("[data-open]");
 
@@ -134,4 +480,27 @@ content.addEventListener("click", event => {
   openPage(button.dataset.open);
 });
 
-console.log("English Hub is ready!");
+// Start the application.
+async function startApp() {
+  try {
+    if (!window.supabaseClient) {
+      throw new Error("اتصال Supabase پیدا نشد. فایل supabase.js را بررسی کن.");
+    }
+
+    const user = await getCurrentUser();
+
+    if (user) {
+      await initializeApp();
+    } else {
+      showAuthScreen();
+    }
+
+  } catch (error) {
+    showAuthScreen();
+    showMessage(error.message || "خطا در بررسی حساب کاربری.");
+  }
+}
+
+startApp();
+
+console.log("English Hub authentication system loaded.");
