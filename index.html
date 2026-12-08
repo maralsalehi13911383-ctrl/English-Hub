@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171a35">
+  <meta name="description" content="English Hub - Your personal English learning platform">
+  <title>English Hub | Learn English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-icon">E</span>
+        <span>English<span class="brand-light">Hub</span></span>
+      </a>
+
+      <div class="sidebar-label">LEARNING</div>
+
+      <nav class="navigation">
+        <a href="#" class="nav-link active" data-page="dashboard">
+          <span>⌂</span> Dashboard
+        </a>
+        <a href="#" class="nav-link" data-page="speaking">
+          <span>◉</span> Speaking
+        </a>
+        <a href="#" class="nav-link" data-page="grammar">
+          <span>▤</span> Grammar
+        </a>
+        <a href="#" class="nav-link" data-page="vocabulary">
+          <span>✧</span> Vocabulary
+        </a>
+        <a href="#" class="nav-link" data-page="reading">
+          <span>▥</span> Reading
+        </a>
+        <a href="#" class="nav-link" data-page="listening">
+          <span>♫</span> Listening
+        </a>
+        <a href="#" class="nav-link" data-page="writing">
+          <span>✎</span> Writing
+        </a>
+      </nav>
+
+      <div class="sidebar-label">MY LEARNING</div>
+
+      <nav class="navigation">
+        <a href="#" class="nav-link" data-page="tests">
+          <span>▣</span> Tests & Exams
+        </a>
+        <a href="#" class="nav-link" data-page="progress">
+          <span>◷</span> My Progress
+        </a>
+        <a href="#" class="nav-link" data-page="profile">
+          <span>◎</span> My Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="level-card">
+          <span class="level-tag">YOUR JOURNEY</span>
+          <h3>Keep learning!</h3>
+          <p>Every new word brings you closer to fluency.</p>
+          <div class="level-decoration">✦</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="breadcrumb">LEARNING SPACE / <span id="current-section">DASHBOARD</span></div>
+          <h2 id="page-heading">Dashboard</h2>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-button" aria-label="Notifications">♧</button>
+          <div class="profile-mini">
+            <div class="avatar">M</div>
+            <div>
+              <strong>English Learner</strong>
+              <small>My learning space</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="welcome-section">
+        <div>
+          <span class="eyebrow">YOUR ENGLISH JOURNEY</span>
+          <h1>Welcome back, <span>learner.</span></h1>
+          <p>Small steps every day lead to big achievements.</p>
+        </div>
+        <div class="welcome-art">
+          <div class="art-circle">Aa</div>
+          <span class="art-star star-one">✦</span>
+          <span class="art-star star-two">✧</span>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon coral">✧</span>
+          <p>Current level</p>
+          <h2>A1 – C2</h2>
+          <small>Find your level with a test</small>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon purple">▤</span>
+          <p>Learning sections</p>
+          <h2>08</h2>
+          <small>Explore all learning skills</small>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon blue">◷</span>
+          <p>Daily learning</p>
+          <h2>20 min</h2>
+          <small>Your suggested daily goal</small>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon orange">✦</span>
+          <p>Learning goal</p>
+          <h2>Fluency</h2>
+          <small>One step at a time</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="main-panel">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">START LEARNING</span>
+              <h2>Explore your skills</h2>
+            </div>
+            <span class="section-count">08 MODULES</span>
+          </div>
+
+          <div class="learning-grid">
+            <button class="learning-card speaking" data-open="speaking">
+              <span class="module-icon">◉</span>
+              <span class="module-arrow">↗</span>
+              <h3>Speaking</h3>
+              <p>Practice real conversations</p>
+              <span class="module-level">AI CONVERSATION</span>
+            </button>
+
+            <button class="learning-card grammar" data-open="grammar">
+              <span class="module-icon">▤</span>
+              <span class="module-arrow">↗</span>
+              <h3>Grammar</h3>
+              <p>Understand English rules</p>
+              <span class="module-level">LESSONS & PRACTICE</span>
+            </button>
+
+            <button class="learning-card vocabulary" data-open="vocabulary">
+              <span class="module-icon">✧</span>
+              <span class="module-arrow">↗</span>
+              <h3>Vocabulary</h3>
+              <p>Build your word bank</p>
+              <span class="module-level">WORDS & FLASHCARDS</span>
+            </button>
+
+            <button class="learning-card reading" data-open="reading">
+              <span class="module-icon">▥</span>
+              <span class="module-arrow">↗</span>
+              <h3>Reading</h3>
+              <p>Read and understand texts</p>
+              <span class="module-level">READING SKILLS</span>
+            </button>
+
+            <button class="learning-card listening" data-open="listening">
+              <span class="module-icon">♫</span>
+              <span class="module-arrow">↗</span>
+              <h3>Listening</h3>
+              <p>Train your listening skills</p>
+              <span class="module-level">AUDIO PRACTICE</span>
+            </button>
+
+            <button class="learning-card writing" data-open="writing">
+              <span class="module-icon">✎</span>
+              <span class="module-arrow">↗</span>
+              <h3>Writing</h3>
+              <p>Improve your writing</p>
+              <span class="module-level">WRITING STUDIO</span>
+            </button>
+
+            <button class="learning-card tests" data-open="tests">
+              <span class="module-icon">▣</span>
+              <span class="module-arrow">↗</span>
+              <h3>Tests & Exams</h3>
+              <p>Challenge your knowledge</p>
+              <span class="module-level">ASSESSMENT</span>
+            </button>
+
+            <button class="learning-card progress" data-open="progress">
+              <span class="module-icon">◷</span>
+              <span class="module-arrow">↗</span>
+              <h3>My Progress</h3>
+              <p>Follow your improvement</p>
+              <span class="module-level">YOUR STATISTICS</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="right-panel">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR NEXT STEP</span>
+              <h2>Get started</h2>
+            </div>
+          </div>
+
+          <div class="placement-card">
+            <div class="placement-icon">✦</div>
+            <span class="level-tag">RECOMMENDED</span>
+            <h3>Discover your English level</h3>
+            <p>Take a placement test and find the best starting point for your journey.</p>
+            <button class="primary-button" data-open="placement">Take placement test <span>→</span></button>
+          </div>
+
+          <div class="quote-card">
+            <span class="quote-mark">“</span>
+            <p>Learning another language is not only learning different words for the same things, but learning another way to think.</p>
+            <small>YOUR DAILY INSPIRATION</small>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        <span>ENGLISH HUB</span>
+        <span>Learn. Practice. Grow.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
