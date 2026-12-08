@@ -191,7 +191,47 @@ authStyles.textContent = `
     font-family: inherit;
     margin-right: 10px;
   }
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: #888;
+  font-size: 13px;
+}
 
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e5e5;
+}
+
+.google-login {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+  color: #333;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.google-login:hover {
+  background: #f7f7f7;
+}
+
+.google-login:disabled {
+  opacity: .6;
+  cursor: wait;
+}
   @media(max-width: 500px) {
     .auth-box {
       padding: 25px 20px;
@@ -235,6 +275,13 @@ authScreen.innerHTML = `
       </button>
     </form>
 
+    <div class="auth-divider">یا</div>
+
+    <button class="google-login" id="google-login-button" type="button">
+      <span style="font-size: 19px; font-weight: bold; color: #4285F4;">G</span>
+      ورود با حساب Google
+    </button>
+
     <div class="auth-message" id="auth-message" aria-live="polite"></div>
 
     <div class="auth-switch">
@@ -258,6 +305,29 @@ const authMessage = document.getElementById("auth-message");
 const authName = document.getElementById("auth-name");
 const authEmail = document.getElementById("auth-email");
 const authPassword = document.getElementById("auth-password");
+const googleLoginButton = document.getElementById("google-login-button");
+
+googleLoginButton.addEventListener("click", async () => {
+  try {
+    googleLoginButton.disabled = true;
+    showMessage("در حال انتقال به صفحه ورود گوگل...", "success");
+
+    const { error } = await window.supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+
+    if (error) {
+      throw error;
+    }
+
+  } catch (error) {
+    showMessage(error.message || "ورود با گوگل انجام نشد.");
+    googleLoginButton.disabled = false;
+  }
+});
 const nameField = document.getElementById("name-field");
 const switchText = document.getElementById("auth-switch-text");
 const switchButton = document.getElementById("auth-switch-button");
