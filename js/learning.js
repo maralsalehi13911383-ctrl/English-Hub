@@ -58,7 +58,21 @@
       ["learn","/lɜːrn/","لِرن","verb","یاد گرفتن","to get knowledge or skill","I learn English every day.","هر روز انگلیسی یاد می‌گیرم."],
       ["different","/ˈdɪfrənt/","دیفرِنت","adjective","متفاوت","not the same","We have different ideas.","ایده‌های متفاوتی داریم."],
       ["early","/ˈɜːrli/","اِرلی","adverb","زود","before the usual time","I get up early.","زود بیدار می‌شوم."],
-      ["weekend","/ˌwiːkˈend/","ویک‌اِند","noun","آخر هفته","the end of the week","We travel at the weekend.","آخر هفته سفر می‌کنیم."]
+      ["weekend","/ˌwiːkˈend/","ویک‌اِند","noun","آخر هفته","the end of the week","We travel at the weekend.","آخر هفته سفر می‌کنیم."],
+      ["homework","/ˈhoʊmwɜːrk/","هوم‌وِرک","noun","تکلیف","school work done at home","I do my homework after school.","بعد از مدرسه تکالیفم را انجام می‌دهم."],
+      ["sometimes","/ˈsʌmtaɪmz/","سام‌تایمز","adverb","گاهی","on some occasions","I sometimes read before bed.","گاهی پیش از خواب مطالعه می‌کنم."],
+      ["always","/ˈɔːlweɪz/","آل‌وِیز","adverb","همیشه","at all times","She always arrives on time.","او همیشه به‌موقع می‌رسد."],
+      ["never","/ˈnevər/","نِوِر","adverb","هرگز","not at any time","I never drink coffee at night.","من هرگز شب قهوه نمی‌نوشم."],
+      ["because","/bɪˈkɔːz/","بیکاز","conjunction","زیرا؛ چون","for the reason that","I stayed home because I was tired.","چون خسته بودم در خانه ماندم."],
+      ["favorite","/ˈfeɪvərɪt/","فِیوِرِت","adjective","موردعلاقه","liked more than others","Blue is my favorite colour.","آبی رنگ موردعلاقه من است."],
+      ["breakfast","/ˈbrekfəst/","بِرِکفِست","noun","صبحانه","the first meal of the day","We have breakfast at seven.","ما ساعت هفت صبحانه می‌خوریم."],
+      ["remember","/rɪˈmembər/","ریمِمبِر","verb","به یاد آوردن","to keep something in your mind","Remember to bring your book.","یادت باشد کتابت را بیاوری."],
+      ["beautifully","/ˈbjuːtɪfəli/","بیوتیفُلی","adverb","به زیبایی","in a beautiful way","She sings beautifully.","او زیبا آواز می‌خواند."],
+      ["together","/təˈɡeðər/","تُگِذِر","adverb","با هم","with each other","We study together.","ما با هم درس می‌خوانیم."],
+      ["which","/wɪtʃ/","ویچ","pronoun","کدام","asking about choices","Which book is yours?","کدام کتاب مال توست؟"],
+      ["understand","/ˌʌndərˈstænd/","آندِرستَند","verb","فهمیدن","to know the meaning of something","I understand the lesson.","درس را می‌فهمم."],
+      ["carry","/ˈkæri/","کَری","verb","حمل کردن","to take something from one place to another","Can you carry this bag?","می‌توانی این کیف را حمل کنی؟"],
+      ["thirsty","/ˈθɜːrsti/","ثِرستی","adjective","تشنه","needing a drink","I am thirsty after the walk.","بعد از پیاده‌روی تشنه‌ام."]
     ],
     A2:[
       ["decide","/dɪˈsaɪd/","دیساید","verb","تصمیم گرفتن","to choose after thinking","We decided to stay home.","تصمیم گرفتیم خانه بمانیم."],
@@ -76,7 +90,21 @@
       ["perhaps","/pərˈhæps/","پِر‌هَپس","adverb","شاید","possibly; maybe","Perhaps she is busy.","شاید او مشغول باشد."],
       ["return","/rɪˈtɜːrn/","ریتِرن","verb","برگشتن","to go back","She returned home late.","او دیر به خانه برگشت."],
       ["lend","/lend/","لِند","verb","قرض دادن","to give temporarily","Can you lend me a pen?","می‌توانی خودکاری به من قرض بدهی؟"],
-      ["instead","/ɪnˈsted/","اینستِد","adverb","در عوض","as another choice","Let's walk instead.","به‌جایش پیاده برویم."]
+      ["instead","/ɪnˈsted/","اینستِد","adverb","در عوض","as another choice","Let's walk instead.","به‌جایش پیاده برویم."],
+      ["promise","/ˈprɑːmɪs/","پرومیس","noun/verb","قول؛ قول دادن","to say you will certainly do something","I promise to call you.","قول می‌دهم به تو زنگ بزنم."],
+      ["probably","/ˈprɑːbəbli/","پرابِبلی","adverb","احتمالاً","almost certainly","She will probably be late.","او احتمالاً دیر می‌کند."],
+      ["invitation","/ˌɪnvɪˈteɪʃən/","اینویتِیشن","noun","دعوت‌نامه؛ دعوت","a request to attend an event","Thank you for the invitation.","از دعوتت ممنونم."],
+      ["decision","/dɪˈsɪʒən/","دیسِژِن","noun","تصمیم","a choice made after thinking","It was an easy decision.","تصمیم آسانی بود."],
+      ["direction","/dəˈrekʃən/","دایرِکشِن","noun","مسیر؛ جهت","the way someone or something moves","Can you give me directions?","می‌توانی مسیر را به من نشان بدهی؟"],
+      ["surprised","/sərˈpraɪzd/","سِرپرایزد","adjective","متعجب","feeling surprise","I was surprised by the news.","از شنیدن خبر تعجب کردم."],
+      ["continue","/kənˈtɪnjuː/","کِنتینیو","verb","ادامه دادن","to keep doing something","Please continue your story.","لطفاً داستانت را ادامه بده."],
+      ["possible","/ˈpɑːsəbəl/","پاسِبُل","adjective","ممکن","able to happen or be done","Is it possible to change the date?","آیا تغییر تاریخ ممکن است؟"],
+      ["comfortable","/ˈkʌmftəbəl/","کامفتِبُل","adjective","راحت","making you feel relaxed","These shoes are comfortable.","این کفش‌ها راحت هستند."],
+      ["successful","/səkˈsesfəl/","ساکسِسفُل","adjective","موفق","achieving what you wanted","The event was successful.","رویداد موفق بود."],
+      ["advice","/ədˈvaɪs/","اَدوایس","noun","توصیه","an opinion about what someone should do","Can you give me some advice?","می‌توانی به من توصیه‌ای بکنی؟"],
+      ["immediately","/ɪˈmiːdiətli/","ایمیدیِتلی","adverb","فوراً","without waiting","Please reply immediately.","لطفاً فوراً پاسخ بده."],
+      ["neighbour","/ˈneɪbər/","نِیبِر","noun","همسایه","a person who lives near you","Our neighbour is very friendly.","همسایه ما بسیار خوش‌برخورد است."],
+      ["probably","/ˈprɑːbəbli/","پرابِبلی","adverb","احتمالاً","very likely","He will probably come later.","او احتمالاً بعداً می‌آید."]
     ],
     B1:[
       ["ambitious","/æmˈbɪʃəs/","اَمبیشِس","adjective","بلندپرواز","having a strong desire to succeed","She is an ambitious student.","او دانش‌آموزی بلندپرواز است."],
@@ -94,7 +122,21 @@
       ["increase","/ɪnˈkriːs/","اینکریس","verb","افزایش دادن","to become or make greater","Prices may increase.","قیمت‌ها ممکن است افزایش یابند."],
       ["reduce","/rɪˈduːs/","ریدوس","verb","کاهش دادن","to make less","We should reduce waste.","باید زباله را کاهش دهیم."],
       ["likely","/ˈlaɪkli/","لایکلی","adjective","محتمل","probably going to happen","Rain is likely tonight.","امشب احتمال باران هست."],
-      ["relationship","/rɪˈleɪʃənʃɪp/","ریلِیشِن‌شیپ","noun","رابطه","the way people are connected","Trust matters in a relationship.","اعتماد در رابطه مهم است."]
+      ["relationship","/rɪˈleɪʃənʃɪp/","ریلِیشِن‌شیپ","noun","رابطه","the way people are connected","Trust matters in a relationship.","اعتماد در رابطه مهم است."],
+      ["although","/ɔːlˈðoʊ/","آلذو","conjunction","اگرچه","despite the fact that","Although it was cold, we went out.","اگرچه هوا سرد بود، بیرون رفتیم."],
+      ["benefit","/ˈbenɪfɪt/","بِنِفیت","noun/verb","فایده؛ سود بردن","an advantage or helpful effect","Reading has many benefits.","مطالعه فواید زیادی دارد."],
+      ["challenge","/ˈtʃælɪndʒ/","چَلِنج","noun/verb","چالش؛ به چالش کشیدن","something difficult that tests ability","Learning a language is a challenge.","یادگیری زبان یک چالش است."],
+      ["develop","/dɪˈveləp/","دیوِلِپ","verb","توسعه دادن؛ رشد کردن","to grow or improve","I want to develop my speaking skills.","می‌خواهم مهارت گفتاری‌ام را تقویت کنم."],
+      ["encourage","/ɪnˈkɜːrɪdʒ/","اِنکِرِج","verb","تشویق کردن","to give someone confidence or support","My teacher encourages me to practise.","معلمم مرا به تمرین تشویق می‌کند."],
+      ["fortunately","/ˈfɔːrtʃənətli/","فورچِنِتلی","adverb","خوشبختانه","by good luck","Fortunately, nobody was hurt.","خوشبختانه کسی آسیب ندید."],
+      ["manage","/ˈmænɪdʒ/","مَنِج","verb","از عهده برآمدن؛ مدیریت کردن","to succeed in doing something","She managed to finish on time.","او توانست کار را به‌موقع تمام کند."],
+      ["particular","/pərˈtɪkjələr/","پِرتیکیولِر","adjective","خاص؛ مشخص","specific or special","Is there a particular reason?","دلیل خاصی وجود دارد؟"],
+      ["prevent","/prɪˈvent/","پریوِنت","verb","جلوگیری کردن","to stop something from happening","Exercise can help prevent illness.","ورزش می‌تواند به پیشگیری از بیماری کمک کند."],
+      ["realize","/ˈriːəlaɪz/","ریِلایز","verb","متوجه شدن","to become aware of something","I realized my mistake.","متوجه اشتباهم شدم."],
+      ["solution","/səˈluːʃən/","سِلوشِن","noun","راه‌حل","an answer to a problem","We need to find a solution.","باید راه‌حلی پیدا کنیم."],
+      ["reliable","/rɪˈlaɪəbəl/","ریلایِبُل","adjective","قابل‌اعتماد","able to be trusted","She is a reliable teammate.","او هم‌تیمی قابل‌اعتمادی است."],
+      ["suggest","/səˈdʒest/","سَجِست","verb","پیشنهاد دادن","to offer an idea","I suggest taking a short break.","پیشنهاد می‌کنم کمی استراحت کنیم."],
+      ["achieve","/əˈtʃiːv/","اَچیو","verb","به دست آوردن","to succeed in doing something","You can achieve your goals.","می‌توانی به هدف‌هایت برسی."]
     ],
     B2:[
       ["significant","/sɪɡˈnɪfɪkənt/","سیگنیفیکِنت","adjective","قابل‌توجه، مهم","large or important enough to have an effect","There has been a significant change.","تغییر قابل‌توجهی رخ داده است."],
@@ -112,7 +154,21 @@
       ["emphasize","/ˈemfəsaɪz/","اِمفِسایز","verb","تأکید کردن","to give special importance","The report emphasizes education.","گزارش بر آموزش تأکید می‌کند."],
       ["outcome","/ˈaʊtkʌm/","اَوت‌کام","noun","نتیجه","the final result","We await the outcome.","منتظر نتیجه هستیم."],
       ["relevant","/ˈreləvənt/","رِلِوِنت","adjective","مرتبط","connected with the subject","Include relevant details.","جزئیات مرتبط را وارد کن."],
-      ["accurate","/ˈækjərət/","اَکیورِت","adjective","دقیق","correct and without mistakes","The information is accurate.","اطلاعات دقیق است."]
+      ["accurate","/ˈækjərət/","اَکیورِت","adjective","دقیق","correct and without mistakes","The information is accurate.","اطلاعات دقیق است."],
+      ["acquire","/əˈkwaɪər/","اَکوایِر","verb","کسب کردن","to gain knowledge or a skill","Children acquire language naturally.","کودکان زبان را به‌طور طبیعی یاد می‌گیرند."],
+      ["adapt","/əˈdæpt/","اَدَپت","verb","سازگار شدن","to change to suit new conditions","We must adapt to change.","باید با تغییر سازگار شویم."],
+      ["arise","/əˈraɪz/","اَرایز","verb","پیش آمدن","to happen or begin to exist","Problems may arise unexpectedly.","ممکن است مشکلات غیرمنتظره پیش بیایند."],
+      ["circumstance","/ˈsɜːrkəmstæns/","سِرکِمستَنس","noun","شرایط","a fact or condition affecting a situation","The decision depends on the circumstances.","تصمیم به شرایط بستگی دارد."],
+      ["derive","/dɪˈraɪv/","دِرایو","verb","استخراج کردن؛ ناشی شدن","to get something from a source","The word derives from Latin.","این واژه از لاتین گرفته شده است."],
+      ["distinguish","/dɪˈstɪŋɡwɪʃ/","دیستینگویش","verb","تمایز قائل شدن","to recognize differences","Distinguish fact from opinion.","واقعیت را از نظر جدا کن."],
+      ["evident","/ˈevɪdənt/","اِویدِنت","adjective","آشکار","clear and easy to see","The benefits are evident.","فواید آشکار هستند."],
+      ["framework","/ˈfreɪmwɜːrk/","فِرِیم‌وِرک","noun","چارچوب","a basic structure for something","We need a clear framework.","به چارچوب روشنی نیاز داریم."],
+      ["implement","/ˈɪmplɪment/","ایمپلیمِنت","verb","اجرا کردن","to put a plan into action","The school implemented a new policy.","مدرسه سیاست جدیدی را اجرا کرد."],
+      ["justify","/ˈdʒʌstɪfaɪ/","جاستیفای","verb","توجیه کردن","to give a good reason for something","Can you justify your answer?","می‌توانی پاسخت را توجیه کنی؟"],
+      ["monitor","/ˈmɑːnɪtər/","مانیتِر","verb","نظارت کردن","to watch and check something over time","Doctors monitor progress.","پزشکان روند پیشرفت را بررسی می‌کنند."],
+      ["outweigh","/ˌaʊtˈweɪ/","اَوت‌وِی","verb","چربیدن","to be more important than something else","The advantages outweigh the risks.","مزایا بر خطرات می‌چربند."],
+      ["retain","/rɪˈteɪn/","ریتِین","verb","حفظ کردن","to keep or continue to have something","It is difficult to retain new vocabulary.","حفظ واژگان جدید دشوار است."],
+      ["valid","/ˈvælɪd/","وَلید","adjective","معتبر؛ منطقی","based on good reasons or evidence","That is a valid point.","این نکته معتبری است."]
     ],
     C1:[
       ["comprehensive","/ˌkɑːmprɪˈhensɪv/","کامپرِهِنسیو","adjective","جامع","including nearly all relevant details","The report provides a comprehensive analysis.","گزارش تحلیلی جامع ارائه می‌دهد."],
@@ -130,7 +186,21 @@
       ["diminish","/dɪˈmɪnɪʃ/","دیمینیش","verb","کاهش یافتن","to become or make less","The pain diminished.","درد کاهش یافت."],
       ["explicit","/ɪkˈsplɪsɪt/","اکسپلیسیت","adjective","صریح","clear and direct","Give explicit instructions.","دستورالعمل‌های صریح بده."],
       ["facilitate","/fəˈsɪlɪteɪt/","فَسیلیتِیت","verb","تسهیل کردن","to make something easier","Technology facilitates learning.","فناوری یادگیری را آسان می‌کند."],
-      ["convey","/kənˈveɪ/","کِن‌وِی","verb","منتقل کردن","to communicate an idea","Words convey meaning.","واژه‌ها معنا را منتقل می‌کنند."]
+      ["convey","/kənˈveɪ/","کِن‌وِی","verb","منتقل کردن","to communicate an idea","Words convey meaning.","واژه‌ها معنا را منتقل می‌کنند."],
+      ["advocate","/ˈædvəkeɪt/","اَدوکِیت","verb","حمایت کردن","to publicly support an idea","Many experts advocate early education.","بسیاری از متخصصان از آموزش زودهنگام حمایت می‌کنند."],
+      ["alleviate","/əˈliːvieɪt/","اَلیویِیت","verb","تسکین دادن؛ کاهش دادن","to make a problem less severe","The policy may alleviate pressure.","سیاست ممکن است فشار را کاهش دهد."],
+      ["compelling","/kəmˈpelɪŋ/","کِمپِلینگ","adjective","قانع‌کننده","very interesting or convincing","She presented a compelling argument.","او استدلالی قانع‌کننده ارائه کرد."],
+      ["consecutive","/kənˈsekjətɪv/","کِنسِکیوتیو","adjective","متوالی","following one after another","It rained for three consecutive days.","سه روز متوالی باران بارید."],
+      ["detrimental","/ˌdetrɪˈmentəl/","دِتریمِنتِل","adjective","زیان‌بار","causing harm or damage","Lack of sleep is detrimental to learning.","کمبود خواب برای یادگیری زیان‌بار است."],
+      ["disseminate","/dɪˈsemɪneɪt/","دیسِمِنِیت","verb","منتشر کردن","to spread information widely","The group disseminates reliable information.","گروه اطلاعات قابل‌اعتماد منتشر می‌کند."],
+      ["feasible","/ˈfiːzəbəl/","فیزِبُل","adjective","امکان‌پذیر","possible and practical to do","The proposal is financially feasible.","این پیشنهاد از نظر مالی امکان‌پذیر است."],
+      ["inherent","/ɪnˈhɪrənt/","این‌هِرِنت","adjective","ذاتی","existing as a natural part of something","Every method has inherent limitations.","هر روشی محدودیت‌های ذاتی دارد."],
+      ["intricate","/ˈɪntrɪkət/","اینتریکِت","adjective","پیچیده و پرجزئیات","having many small connected parts","The design is intricate.","طرح پیچیده و پرجزئیات است."],
+      ["mitigate","/ˈmɪtɪɡeɪt/","میتیگِیت","verb","کاهش دادن شدت","to make something less harmful","Trees can mitigate urban heat.","درختان می‌توانند گرمای شهری را کاهش دهند."],
+      ["prevalent","/ˈprevələnt/","پِرِوِلِنت","adjective","رایج","common in a particular place or time","The problem is prevalent.","این مشکل رایج است."],
+      ["profound","/prəˈfaʊnd/","پروفاوند","adjective","عمیق؛ ژرف","very great or intense","The book had a profound effect.","کتاب تأثیر عمیقی داشت."],
+      ["reinforce","/ˌriːɪnˈfɔːrs/","ری‌اینفورس","verb","تقویت کردن","to make an idea or feeling stronger","Examples reinforce the argument.","مثال‌ها استدلال را تقویت می‌کنند."],
+      ["subtle","/ˈsʌtəl/","ساتِل","adjective","ظریف؛ نامحسوس","not obvious or easy to notice","There is a subtle difference.","تفاوت ظریفی وجود دارد."]
     ],
     C2:[
       ["meticulous","/məˈtɪkjələs/","مِتیکیولِس","adjective","بسیار دقیق","very careful about small details","She kept meticulous records.","او سوابق را با دقت موشکافانه نگه داشت."],
@@ -148,7 +218,21 @@
       ["plausible","/ˈplɔːzəbəl/","پلازیبُل","adjective","باورپذیر","seeming reasonable","That is a plausible explanation.","این توضیح باورپذیر است."],
       ["contemplate","/ˈkɑːntəmpleɪt/","کانتِمپلیت","verb","عمیقاً اندیشیدن","to think deeply","She contemplated the offer.","او درباره پیشنهاد عمیقاً فکر کرد."],
       ["discrepancy","/dɪˈskrepənsi/","دیسکِرِپِنسی","noun","مغایرت","a difference that should not exist","We found a discrepancy.","مغایرتی پیدا کردیم."],
-      ["obsolete","/ˌɑːbsəˈliːt/","آبسِلیت","adjective","منسوخ","no longer used","This device is obsolete.","این دستگاه منسوخ است."]
+      ["obsolete","/ˌɑːbsəˈliːt/","آبسِلیت","adjective","منسوخ","no longer used","This device is obsolete.","این دستگاه منسوخ است."],
+      ["abstruse","/əbˈstruːs/","اَبستروس","adjective","دشوارفهم","difficult to understand","The article contains abstruse arguments.","مقاله استدلال‌های دشوارفهمی دارد."],
+      ["acrimonious","/ˌækrɪˈmoʊniəs/","اَکری‌مونیِس","adjective","تلخ و پرتنش","angry and bitter in tone","The debate became acrimonious.","بحث تلخ و پرتنش شد."],
+      ["assiduous","/əˈsɪdʒuəs/","اَسیدیوس","adjective","کوشا و پیگیر","showing great care and effort","Her assiduous work was rewarded.","کار پیگیرانه او نتیجه داد."],
+      ["circumspect","/ˈsɜːrkəm spekt/","سِرکِم‌سپِکت","adjective","محتاط و سنجیده","careful to consider risks","Be circumspect when interpreting data.","هنگام تفسیر داده‌ها محتاط باش."],
+      ["corroborate","/kəˈrɑːbəreɪt/","کِرابِرِیت","verb","تأیید و پشتیبانی کردن","to provide evidence that supports a claim","Research may corroborate the theory.","پژوهش ممکن است نظریه را تأیید کند."],
+      ["disparate","/ˈdɪspərət/","دیسپِرِت","adjective","ناهمگون و متفاوت","very different from one another","The study combines disparate sources.","پژوهش منابع ناهمگونی را ترکیب می‌کند."],
+      ["equivocal","/ɪˈkwɪvəkəl/","ایکوویکِل","adjective","دوپهلو و مبهم","open to more than one interpretation","His answer was equivocal.","پاسخ او دوپهلو بود."],
+      ["exhaustive","/ɪɡˈzɔːstɪv/","اِگزاستیو","adjective","جامع و فراگیر","including every possible detail","The report provides an exhaustive review.","گزارش بررسی جامعی ارائه می‌دهد."],
+      ["fastidious","/fæˈstɪdiəs/","فَستیدیِس","adjective","بسیار سخت‌گیر در جزئیات","giving great attention to detail","She is fastidious about grammar.","او درباره دستور زبان بسیار سخت‌گیر است."],
+      ["incongruous","/ɪnˈkɑːŋɡruəs/","اینکانگروئِس","adjective","ناهمخوان","strange because of not matching","The building looked incongruous there.","ساختمان آنجا ناهمخوان به نظر می‌رسید."],
+      ["indispensable","/ˌɪndɪˈspensəbəl/","ایندی‌سپِنسِبُل","adjective","ضروری و غیرقابل‌جایگزین","absolutely necessary","Trust is indispensable in teamwork.","اعتماد در کار گروهی ضروری است."],
+      ["ostensible","/ɑːˈstensəbəl/","آستِنسِبُل","adjective","ظاهری؛ ادعایی","appearing to be true but possibly not","The ostensible reason was cost.","دلیل ظاهری، هزینه بود."],
+      ["reconcile","/ˈrekənsaɪl/","رِکِن‌سایل","verb","آشتی دادن؛ سازگار کردن","to make two ideas or situations agree","It is hard to reconcile the findings.","سازگار کردن یافته‌ها دشوار است."],
+      ["tenuous","/ˈtenjuəs/","تِنیوئِس","adjective","سست و ضعیف","weak or not well supported","The claim has tenuous support.","این ادعا پشتوانه ضعیفی دارد."]
     ]
   };
 
@@ -197,11 +281,15 @@
     {title:"Planning a weekend",level:"A2",text:"Mina wanted to visit a museum on Saturday, but she discovered that it was closed. She checked the website and found an art exhibition that opened on Sunday afternoon.",qs:[["Why couldn't Mina visit the museum on Saturday?",["It was closed","She was ill","It was too far"],0,"موزه شنبه تعطیل بود."],["When does the exhibition open?",["Saturday morning","Sunday afternoon","Monday evening"],1,"نمایشگاه یکشنبه بعدازظهر باز می‌شود."]]},
     {title:"Learning a new skill",level:"B1",text:"When Daniel started learning to code, he found it difficult to understand basic concepts. Instead of giving up, he divided each problem into smaller tasks and practised for thirty minutes every day. After a few months, he became more confident.",qs:[["What did Daniel do when coding felt difficult?",["He stopped studying","He broke problems into smaller tasks","He changed his teacher"],1,"او مسئله‌ها را به کارهای کوچک‌تر تقسیم کرد."],["What changed after a few months?",["He became more confident","He forgot the basics","He stopped practising"],0,"بعد از چند ماه اعتمادبه‌نفس بیشتری پیدا کرد."]]},
     {title:"A community project",level:"B2",text:"The local council has introduced a project to reduce food waste. Restaurants can donate unused meals to community centres, where volunteers distribute them to families. The organisers say the programme will be evaluated after six months.",qs:[["What is the main aim of the project?",["To increase restaurant profits","To reduce food waste","To build more restaurants"],1,"هدف اصلی کاهش دورریز غذاست."],["When will the programme be evaluated?",["After six months","After one year","Every week"],0,"پس از شش ماه ارزیابی می‌شود."]]},
-    {title:"The value of curiosity",level:"C1",text:"Curiosity is often treated as a personal trait, yet it can also be cultivated through deliberate habits. Asking precise questions, examining unfamiliar viewpoints, and remaining open to contradictory evidence can deepen understanding. Intellectual humility is essential because confidence should never replace careful investigation.",qs:[["How can curiosity be developed?",["By avoiding unfamiliar ideas","Through deliberate habits and questioning","By accepting every claim"],1,"کنجکاوی با عادت‌های آگاهانه و پرسشگری پرورش می‌یابد."],["What should confidence not replace?",["Careful investigation","Open discussion","Creative thinking"],0,"اعتمادبه‌نفس نباید جای بررسی دقیق را بگیرد."]]}
+    {title:"The value of curiosity",level:"C1",text:"Curiosity is often treated as a personal trait, yet it can also be cultivated through deliberate habits. Asking precise questions, examining unfamiliar viewpoints, and remaining open to contradictory evidence can deepen understanding. Intellectual humility is essential because confidence should never replace careful investigation.",qs:[["How can curiosity be developed?",["By avoiding unfamiliar ideas","Through deliberate habits and questioning","By accepting every claim"],1,"کنجکاوی با عادت‌های آگاهانه و پرسشگری پرورش می‌یابد."],["What should confidence not replace?",["Careful investigation","Open discussion","Creative thinking"],0,"اعتمادبه‌نفس نباید جای بررسی دقیق را بگیرد."]]},
+    {title:"A helpful neighbour",level:"A2",text:"Last week, our new neighbour moved into the flat next door. She was carrying several boxes, so my brother and I offered to help. After we finished, she invited us in for tea.",qs:[["Why did they help their neighbour?",["She was carrying boxes","She had lost her keys","She needed a taxi"],0,"She was carrying several boxes."],["What did she do after they helped?",["She went shopping","She invited them for tea","She called a friend"],1,"She invited them in for tea."]]},
+    {title:"A useful invention",level:"B2",text:"Many inventions begin with a simple observation. A designer notices a problem in everyday life and tries to develop a practical solution. However, a successful invention must be reliable, affordable, and easy for people to use.",qs:[["How do many inventions begin?",["With a simple observation","With a large company","With expensive materials"],0,"They begin with a simple observation."],["What qualities should a successful invention have?",["It should be complicated","It should be reliable and affordable","It should be difficult to use"],1,"It should be reliable and affordable."]]},
+    {title:"The limits of prediction",level:"C2",text:"Although predictive models can reveal patterns that would otherwise remain obscure, their conclusions are only as dependable as the assumptions and evidence on which they rest. Responsible interpretation therefore requires scrutiny of uncertainty, potential bias, and the context in which the data were collected.",qs:[["What determines how dependable model conclusions are?",["The popularity of the model","The assumptions and evidence behind them","The length of the report"],1,"Their assumptions and evidence determine reliability."],["What should responsible interpretation examine?",["Only the final prediction","Uncertainty, bias, and data context","The model's appearance"],1,"It should examine uncertainty, bias, and context."]]}
   ];
 
   let userLevel=localStorage.getItem("eh_level")||"B1";
   let activeUtterance=null;
+  let activeAudio=null;
   function panel(title,intro,html){
     $("#page-heading").textContent=title;$("#current-section").textContent=title;
     $(".content-grid").innerHTML='<section class="learn-panel"><h2>'+esc(title)+'</h2><p class="learn-muted">'+esc(intro||"")+'</p>'+html+'</section>';
@@ -230,13 +318,34 @@
   }
   function showFeedback(target,answer){target.innerHTML='<div class="learn-result feedback-block">'+esc(answer).replace(/\n/g,"<br>")+'</div>';}
   function speak(text,rate=.9){
+    const phrase=String(text||"").trim();
+    if(!phrase)throw new Error("متنی برای پخش وجود ندارد.");
     const synth=window.speechSynthesis;
-    if(!synth || typeof window.SpeechSynthesisUtterance!=="function") throw new Error("پخش گفتار در این مرورگر پشتیبانی نمی‌شود؛ Chrome یا Edge را به‌روز کن.");
-    if(!String(text||"").trim()) throw new Error("متنی برای پخش وجود ندارد.");
-    try{synth.cancel();synth.resume();}catch(e){}
-    const u=new SpeechSynthesisUtterance(String(text));u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=1;u.volume=1;activeUtterance=u;
-    const launch=()=>{try{const voices=synth.getVoices()||[];const v=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;synth.speak(u);setTimeout(()=>{if(synth.paused)synth.resume();},300);}catch(e){if(u.onerror)u.onerror({error:"synthesis-failed"});}};
-    if(!synth.getVoices().length){let done=false;const ready=()=>{if(done)return;done=true;synth.removeEventListener("voiceschanged",ready);launch();};synth.addEventListener("voiceschanged",ready);setTimeout(ready,800);}else launch();
+    if(activeAudio){activeAudio.pause();activeAudio=null;}
+    if(synth)try{synth.cancel();synth.resume();}catch(e){}
+    const u=typeof window.SpeechSynthesisUtterance==="function"?new SpeechSynthesisUtterance(phrase):{onstart:null,onend:null,onerror:null};
+    activeUtterance=u;u.__started=false;u.__finished=false;let fallbackStarted=false;
+    const notify=(event,arg)=>{const fn=u["on"+event];if(typeof fn==="function")fn(arg||{});};
+    const fallback=()=>{
+      if(fallbackStarted||u.__finished)return;fallbackStarted=true;
+      if(synth)try{synth.cancel();}catch(e){}
+      const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(phrase));
+      activeAudio=audio;audio.playbackRate=Math.max(.7,Math.min(1.2,rate));
+      audio.onplaying=()=>{u.__started=true;notify("start");};
+      audio.onended=()=>{u.__finished=true;notify("end");};
+      audio.onerror=()=>{u.__finished=true;notify("error",{error:"audio-failed"});};
+      const p=audio.play();if(p&&p.catch)p.catch(()=>{u.__finished=true;notify("error",{error:"audio-blocked"});});
+    };
+    if(!synth||typeof window.SpeechSynthesisUtterance!=="function"){fallback();return u;}
+    u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=1;u.volume=1;
+    u.onstart=()=>{u.__started=true;notify("start");};
+    u.onend=()=>{if(!fallbackStarted){u.__finished=true;notify("end");}};
+    u.onerror=e=>{if(!fallbackStarted)fallback();else notify("error",e);};
+    const launch=()=>{try{
+      const voices=synth.getVoices()||[];const v=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
+      synth.speak(u);setTimeout(()=>{if(!u.__started&&!u.__finished)fallback();},1800);
+    }catch(e){fallback();}};
+    if(!synth.getVoices().length){let done=false;const ready=()=>{if(done)return;done=true;synth.removeEventListener("voiceschanged",ready);launch();};synth.addEventListener("voiceschanged",ready);setTimeout(ready,600);}else launch();
     return u;
   }
 
@@ -293,10 +402,10 @@
       const status=$("#listen-status");
       const play=(txt,rate)=>{try{status.textContent="در حال آماده‌سازی صدا…";const u=speak(txt,rate);u.onstart=()=>status.textContent="🔊 صدا در حال پخش است…";u.onend=()=>status.textContent="پخش تمام شد؛ حالا به سؤال‌ها پاسخ بده.";u.onerror=e=>status.textContent="خطای پخش صدا: "+(e.error||"نامشخص")+"؛ صدای دستگاه را بررسی کن.";}catch(e){status.textContent=e.message;}};
       $("#listen-play").onclick=()=>play(x.text,.92);$("#listen-slow").onclick=()=>play(x.text,.68);
-      $("#listen-stop").onclick=()=>{window.speechSynthesis?.cancel();status.textContent="پخش متوقف شد.";};
+      $("#listen-stop").onclick=()=>{window.speechSynthesis?.cancel();if(activeAudio){activeAudio.pause();activeAudio=null;}status.textContent="پخش متوقف شد."};
       document.querySelectorAll("[data-sentence]").forEach(b=>b.onclick=()=>play(x.text.split(/(?<=[.!?])\\s+/)[Number(b.dataset.sentence)],.82));
       $("#listen-quiz").onclick=()=>quizPage("listening-"+x.level,x.qs,"سؤال‌های شنیداری","بر اساس چیزی که شنیدی پاسخ بده.");
-      $("#listen-next").onclick=()=>{window.speechSynthesis?.cancel();i=(i+1)%listeningSets.length;draw();};
+      $("#listen-next").onclick=()=>{window.speechSynthesis?.cancel();if(activeAudio){activeAudio.pause();activeAudio=null;}i=(i+1)%listeningSets.length;draw();};
     }draw();
   }
   function pronunciationPage(){
