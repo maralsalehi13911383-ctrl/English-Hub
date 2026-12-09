@@ -17,7 +17,7 @@ for (const src of ["js/supabase.js", "js/auth.js", "js/app.js", "js/chat.js", "j
 }
 assert.ok(bootstrap.includes("unpkg.com") && bootstrap.includes("cdn.jsdelivr.net"), "Supabase CDN fallback must be configured");
 for (const route of ["grammar", "vocabulary", "reading", "listening", "writing", "speaking", "tests", "placement", "progress", "profile"]) {
-  assert.ok(learning.includes(`p==='${route}'`) || learning.includes(`p === '${route}'`), `learning route missing: ${route}`);
+  assert.ok(learning.includes("p===\"" + route + "\"") || learning.includes("p===\x27" + route + "\x27") || learning.includes("p === \x27" + route + "\x27"), "learning route missing: " + route);
 }
 assert.ok(learning.includes("window.openPage=function"), "learning.js must provide the page router");
 assert.ok(app.includes("window.openPage(link.dataset.page)"), "sidebar navigation must call the overridable router");
@@ -34,3 +34,9 @@ assert.ok(auth.includes("signInWithPassword"), "email/password login handler mus
 assert.ok(api.includes("process.env.GAPGPT_API_KEY"), "AI API key must be read from server environment");
 assert.ok(api.includes("https://api.gapgpt.app/v1/chat/completions"), "GapGPT endpoint must be configured");
 console.log("English Hub static smoke checks passed.");
+
+assert.ok(learning.includes("const grammar=["), "CEFR grammar curriculum must be present");
+assert.ok(learning.includes("const words={"), "CEFR vocabulary banks must be present");
+assert.ok(learning.includes("speechSynthesis.speak"), "Audio playback must use browser speech synthesis");
+assert.ok(learning.includes("const placement=["), "Placement assessment must be present");
+assert.ok(api.includes("writing_review") && api.includes("speaking_review"), "AI writing and speaking review must be supported");
