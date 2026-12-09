@@ -719,16 +719,17 @@
       catch(e){status.textContent=e.message;}
     }
     function getWordsForCategory(category){
+      // Topic vocabulary is the category source of truth. Never let a sparse
+      // keyword match in the general level bank shrink a category to 1–3 items.
       const levelBank=[...(words[selectedLevel]||[]),...(extraWords[selectedLevel]||[])];
+      const baseTopic=(topicVocabulary[category.title]||[]);
+      const extraTopic=(topicVocabularyExtra[category.title]||[]);
+      const topic=[...baseTopic,...extraTopic].map(toWord);
       const terms=topicTerms[category.title.split(" (")[0]]||[];
       const matches=levelBank.filter(w=>{
         const hay=(w[0]+" "+w[4]+" "+w[5]+" "+w[6]+" "+w[7]).toLowerCase();
         return terms.some(term=>hay.includes(term));
       });
-      // Keep the full topic list as a category-specific foundation so a weak
-      // keyword match cannot leave a category with only one or two entries.
-      // Add level-bank matches first, then fill with the topic vocabulary.
-      const topic=(category.list||[]).map(toWord);
       const combined=[...matches,...topic];
       const seen=new Set();
       return combined.filter(w=>{
