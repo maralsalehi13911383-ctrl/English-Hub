@@ -354,7 +354,7 @@
   let activeUtterance=null;
   let activeAudio=null;
   let audioRunId=0;
-  const bilingualTitles={"مکالمه":"Speaking","گرامر":"Grammar","واژگان":"Vocabulary","درک مطلب":"Reading","شنیداری":"Listening","تلفظ":"Pronunciation","نوشتن":"Writing","کارگاه نوشتن":"Writing Workshop","آزمون‌ها":"Tests","آزمون جامع گرامر":"Grammar Test","آزمون تعیین سطح CEFR":"CEFR Placement Test","پیشرفت من":"My Progress","پروفایل من":"My Profile","سؤال‌های شنیداری":"Listening Questions"};
+  const bilingualTitles={"مکالمه":"Speaking","گرامر":"Grammar","واژگان":"Vocabulary","درک مطلب":"Reading","شنیداری":"Listening","تلفظ":"Pronunciation","نوشتن":"Writing","کارگاه نوشتن":"Writing Workshop","آزمون‌ها":"Tests","آزمون جامع گرامر":"Grammar Test","آزمون تعیین سطح (Placement Test) CEFR":"CEFR Placement Test","پیشرفت من":"My Progress","پروفایل من":"My Profile","سؤال‌های شنیداری":"Listening Questions","سؤال‌های درک مطلب":"Reading Questions","تمرین مکالمه و پاسخ آزاد":"Speaking Practice","تمرین تلفظ":"Pronunciation Practice"};
   function panel(title,intro,html){
     const english=bilingualTitles[title]||"";
     const displayTitle=english?title+" ("+english+")":title;
@@ -477,10 +477,10 @@
     await loadLevel();
     window.__ehPage="grammar";
     const list=grammar.filter(g=>levels.indexOf(g[1])<=levels.indexOf(userLevel));
-    panel("گرامر","مسیر جامع گرامر از A1 تا C1؛ درس‌ها بر اساس سطح تعیین‌شده مرتب شده‌اند.",'<p>سطح فعلی: <b>'+userLevel+' — '+levelNames[userLevel]+'</b></p><div class="learn-grid">'+list.map((g,i)=>'<article class="learn-card"><span class="learn-chip">'+g[1]+'</span><h3>'+esc(g[0])+'</h3><p>'+esc(g[2])+'</p><button class="learn-btn" data-grammar="'+i+'">مشاهده درس کامل</button></article>').join("")+'</div>');
+    panel("گرامر","مسیر جامع گرامر از A1 تا C1؛ درس‌ها بر اساس سطح تعیین‌شده مرتب شده‌اند.",'<p>سطح فعلی: <b>'+userLevel+' — '+levelNames[userLevel]+'</b></p><div class="learn-grid">'+list.map((g,i)=>'<article class="learn-card"><span class="learn-chip">'+g[1]+'</span><h3>'+esc(g[0])+'</h3><p>'+esc(g[2])+'</p><button class="learn-btn" data-grammar="'+i+'">مشاهده درس کامل (View full lesson)</button></article>').join("")+'</div>');
     document.querySelectorAll("[data-grammar]").forEach(b=>b.onclick=()=>{
       const g=list[Number(b.dataset.grammar)];
-      panel(g[0],"سطح "+g[1]+" | "+levelNames[g[1]],'<h3>کاربرد</h3><p>'+esc(g[2])+'</p><h3>ساختار (Structure)</h3><div class="grammar-structure">'+esc(g[3])+'</div><h3>مثال‌ها</h3><div class="learn-english">'+esc(g[4])+'</div><h3>معنی فارسی</h3><p>'+esc(g[5])+'</p><h3>نکته مهم</h3><p>'+esc(g[6])+'</p><button class="learn-btn" id="grammar-practice">تمرین این مبحث</button><button class="learn-btn secondary" id="grammar-back">بازگشت به فهرست</button>');
+      panel(g[0],"سطح "+g[1]+" | "+levelNames[g[1]],'<h3>کاربرد</h3><p>'+esc(g[2])+'</p><h3>ساختار (Structure)</h3><div class="grammar-structure">'+esc(g[3])+'</div><h3>مثال‌ها</h3><div class="learn-english">'+esc(g[4])+'</div><h3>معنی فارسی</h3><p>'+esc(g[5])+'</p><h3>نکته مهم</h3><p>'+esc(g[6])+'</p><button class="learn-btn" id="grammar-practice">تمرین این مبحث (Practice)</button><button class="learn-btn secondary" id="grammar-back">بازگشت به فهرست</button>');
       $("#grammar-back").onclick=grammarPage;$("#grammar-practice").onclick=()=>freeAnswer("grammar",g[0],"Write three original English sentences using "+g[0]+".");
     });
   }
@@ -489,15 +489,15 @@
     window.__ehPage="vocabulary";
     const bank=words[userLevel]||words.B1;
     const render=items=>{
-      const cards=items.map((w,n)=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری</small><br>'+esc(w[3])+'</div><div><small>معنی</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال</button></article>').join("");
-      panel("واژگان","تمام "+bank.length+" واژه سطح "+userLevel+" در این فهرست آمده‌اند. می‌توانی تلفظ هر واژه و مثالش را جداگانه پخش کنی.",'<label for="vocab-search">جست‌وجوی واژه یا معنی</label><input class="learn-input" id="vocab-search" type="search" placeholder="Search words..."><p class="learn-muted" id="vocab-count">'+items.length+' واژه</p><div id="vocab-list">'+cards+'</div><div id="vocab-status" class="learn-muted" aria-live="polite"></div>');
+      const cards=items.map((w,n)=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی (Persian pronunciation)</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری (Part of speech)</small><br>'+esc(w[3])+'</div><div><small>معنی (Meaning)</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه (Play word)</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال (Play example)</button></article>').join("");
+      panel("واژگان","تمام "+bank.length+" واژه سطح "+userLevel+" در این فهرست آمده‌اند. می‌توانی تلفظ هر واژه و مثالش را جداگانه پخش کنی.",'<label for="vocab-search">جست‌وجوی واژه یا معنی (Search words or meanings)</label><input class="learn-input" id="vocab-search" type="search" placeholder="Search words..."><p class="learn-muted" id="vocab-count">'+items.length+' واژه</p><div id="vocab-list">'+cards+'</div><div id="vocab-status" class="learn-muted" aria-live="polite"></div>');
       const search=$("#vocab-search");
       search.value=search.dataset.query||"";
       search.oninput=()=>{
         const q=search.value.trim().toLowerCase();
         const filtered=bank.map((w,n)=>({w,n})).filter(x=>x.w.slice(0,8).join(" ").toLowerCase().includes(q));
         $("#vocab-count").textContent=filtered.length+" واژه";
-        $("#vocab-list").innerHTML=filtered.map(({w,n})=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری</small><br>'+esc(w[3])+'</div><div><small>معنی</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال</button></article>').join("")||'<p class="learn-muted">واژه‌ای پیدا نشد.</p>';
+        $("#vocab-list").innerHTML=filtered.map(({w,n})=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی (Persian pronunciation)</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری (Part of speech)</small><br>'+esc(w[3])+'</div><div><small>معنی (Meaning)</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه (Play word)</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال (Play example)</button></article>').join("")||'<p class="learn-muted">واژه‌ای پیدا نشد.</p>';
         bindAudio();
       };
       function bindAudio(){
@@ -518,7 +518,7 @@
 
   function quizPage(key,qs,title,intro){
     window.__ehPage=key==="placement"?"placement":key.startsWith("listening-")?"listening":"tests";
-    panel(title,intro,'<form id="eh-quiz">'+qs.map((q,i)=>'<div class="learn-question"><strong>'+(i+1)+'. '+esc(q[0])+'</strong>'+q[1].map((a,j)=>'<label class="learn-option"><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(a)+'</label>').join("")+'</div>').join("")+'<button class="learn-btn" type="submit">ثبت و بررسی پاسخ‌ها</button></form><div id="eh-result"></div>');
+    panel(title,intro,'<form id="eh-quiz">'+qs.map((q,i)=>'<div class="learn-question"><strong>'+(i+1)+'. '+esc(q[0])+'</strong>'+q[1].map((a,j)=>'<label class="learn-option"><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(a)+'</label>').join("")+'</div>').join("")+'<button class="learn-btn" type="submit">ثبت و بررسی پاسخ‌ها (Submit answers)</button></form><div id="eh-result"></div>');
     $("#eh-quiz").onsubmit=async e=>{
       e.preventDefault();const answers=qs.map((q,i)=>Number(new FormData(e.currentTarget).get("q"+i)));
       const wrong=qs.map((q,i)=>({q:q[0],selected:q[1][answers[i]],correct:q[1][q[2]],why:q[4]||q[3]||""})).filter((x,i)=>answers[i]!==qs[i][2]);
@@ -534,7 +534,7 @@
       }
     };
   }
-  function placementPage(){quizPage("placement",placement,"آزمون تعیین سطح CEFR","۲۴ سؤال از آسان به دشوار. بدون کمک پاسخ بده؛ سطح A1 تا C2 پس از پایان تخمین زده می‌شود.");}
+  function placementPage(){quizPage("placement",placement,"آزمون تعیین سطح (Placement Test) CEFR","۲۴ سؤال از آسان به دشوار. بدون کمک پاسخ بده؛ سطح A1 تا C2 پس از پایان تخمین زده می‌شود.");}
   function testsPage(){quizPage("tests",exams,"آزمون جامع گرامر","۱۰ سؤال از مباحث مختلف. پس از ثبت، پاسخ درست و دلیل تمام پاسخ‌های اشتباه نمایش داده می‌شود.");}
 
   function listeningPage(){
@@ -561,7 +561,7 @@
       {title:"تفاوت /w/ و /v/",items:[["west","/west/","غرب"],["vest","/vest/","جلیقه"],["wine","/waɪn/","شراب"],["vine","/vaɪn/","تاک"]],tip:"برای /w/ لب‌ها گرد می‌شوند؛ برای /v/ دندان بالا به لب پایین نزدیک می‌شود."},
       {title:"تکیه کلمه و جمله",items:[["PHOtograph","/ˈfoʊtəɡræf/","عکس"],["phoTOgrapher","/fəˈtɑːɡrəfər/","عکاس"],["I WANT to learn English.","sentence stress","می‌خواهم انگلیسی یاد بگیرم."],["She bought a NEW phone.","sentence stress","او یک گوشی جدید خرید."]],tip:"بخش یا واژه مهم را برجسته‌تر ادا کن؛ همه هجاها به یک اندازه قوی نیستند."}
     ];
-    function draw(){const d=drills[i];panel("تلفظ","به نمونه گوش بده و سپس با صدای بلند تکرار کن. این بخش صدای نمونه را پخش می‌کند؛ ارزیابی خودکار صدای زبان‌آموز هنوز فعال نیست.",'<div class="learn-card"><span class="learn-chip">تمرین '+(i+1)+' از '+drills.length+'</span><h3>'+esc(d.title)+'</h3><p>'+esc(d.tip)+'</p>'+d.items.map((w,n)=>'<div class="learn-question"><div class="vocab-word">'+esc(w[0])+'</div><p>'+esc(w[1])+' · '+esc(w[2])+'</p><button class="learn-btn" data-pron="'+n+'">🔊 شنیدن تلفظ</button></div>').join("")+'<div id="pron-status" class="learn-muted" aria-live="polite"></div><button class="learn-btn secondary" id="pron-prev">قبلی</button><button class="learn-btn" id="pron-next">تمرین بعدی</button></div>');
+    function draw(){const d=drills[i];panel("تلفظ","به نمونه گوش بده و سپس با صدای بلند تکرار کن. این بخش صدای نمونه را پخش می‌کند؛ ارزیابی خودکار صدای زبان‌آموز هنوز فعال نیست.",'<div class="learn-card"><span class="learn-chip">تمرین '+(i+1)+' از '+drills.length+'</span><h3>'+esc(d.title)+'</h3><p>'+esc(d.tip)+'</p>'+d.items.map((w,n)=>'<div class="learn-question"><div class="vocab-word">'+esc(w[0])+'</div><p>'+esc(w[1])+' · '+esc(w[2])+'</p><button class="learn-btn" data-pron="'+n+'">🔊 شنیدن تلفظ (Listen)</button></div>').join("")+'<div id="pron-status" class="learn-muted" aria-live="polite"></div><button class="learn-btn secondary" id="pron-prev">قبلی (Previous)</button><button class="learn-btn" id="pron-next">تمرین بعدی (Next exercise)</button></div>');
       document.querySelectorAll("[data-pron]").forEach(b=>b.onclick=()=>{const w=d.items[Number(b.dataset.pron)][0];try{$("#pron-status").textContent="در حال آماده‌سازی…";speak(w,.78,{start:()=>$("#pron-status").textContent="🔊 در حال پخش: "+w,end:()=>$("#pron-status").textContent="حالا خودت تکرار کن: "+w,error:e=>$("#pron-status").textContent="خطای پخش: "+(e.error||"نامشخص")+"؛ اتصال اینترنت یا صدای مرورگر را بررسی کن."});}catch(e){$("#pron-status").textContent=e.message;}});
       $("#pron-prev").onclick=()=>{i=(i-1+drills.length)%drills.length;draw();};$("#pron-next").onclick=()=>{i=(i+1)%drills.length;draw();};
     }draw();
@@ -570,16 +570,16 @@
     btn.disabled=true;btn.textContent="در حال بررسی…";out.textContent="هوش مصنوعی در حال بررسی پاسخ است…";
     try{const answer=await askAI(task,text,extra);showFeedback(out,answer);await saveLesson(task==="writing_review"?"writing":"speaking",task+"-"+Date.now());}
     catch(e){out.innerHTML='<div class="learn-error">'+esc(e.message)+'</div>';}
-    finally{btn.disabled=false;btn.textContent="تصحیح کامل";}
+    finally{btn.disabled=false;btn.textContent="تصحیح کامل (Check and correct)";}
   }
   function writingPage(){
     window.__ehPage="writing";
-    panel("کارگاه نوشتن","متنت را بنویس؛ خطاهای گرامری، واژگانی، املایی، جمله‌بندی و انسجام بررسی و اصلاح می‌شوند.",'<label>موضوع</label><input class="learn-input" id="write-topic" value="My goals for the future"><label>نوع نوشته</label><select class="learn-input" id="write-kind"><option value="paragraph">پاراگراف</option><option value="essay">مقاله</option><option value="email">ایمیل</option><option value="story">داستان</option></select><label>متن انگلیسی</label><textarea class="learn-textarea" id="write-text" placeholder="Write your paragraph or essay in English..."></textarea><button class="learn-btn" id="write-review">تصحیح کامل</button><div id="write-feedback"></div>');
+    panel("کارگاه نوشتن","متنت را بنویس؛ خطاهای گرامری، واژگانی، املایی، جمله‌بندی و انسجام بررسی و اصلاح می‌شوند.",'<label>موضوع</label><input class="learn-input" id="write-topic" value="My goals for the future"><label>نوع نوشته</label><select class="learn-input" id="write-kind"><option value="paragraph">پاراگراف</option><option value="essay">مقاله</option><option value="email">ایمیل</option><option value="story">داستان</option></select><label>متن انگلیسی</label><textarea class="learn-textarea" id="write-text" placeholder="Write your paragraph or essay in English..."></textarea><button class="learn-btn" id="write-review">تصحیح کامل (Check and correct)</button><div id="write-feedback"></div>');
     $("#write-review").onclick=()=>{const t=$("#write-text").value.trim(),out=$("#write-feedback"),btn=$("#write-review");if(!t){out.innerHTML='<div class="learn-error">اول متن انگلیسی‌ات را بنویس.</div>';return;}reviewText("writing_review",t,{topic:$("#write-topic").value,writingType:$("#write-kind").value},out,btn);};
   }
   function freeAnswer(kind,title,prompt){
     window.__ehPage=kind==="speaking"?"speaking":"reading";
-    panel(title,"پاسخت را به انگلیسی بنویس؛ سامانه خطاها را پیدا می‌کند و شکل درست را همراه دلیل نشان می‌دهد.",'<p>'+esc(prompt)+'</p><textarea class="learn-textarea" id="free-text" placeholder="Write your answer in English..."></textarea><button class="learn-btn" id="free-check">تصحیح کامل</button><div id="free-feedback"></div>');
+    panel(title,"پاسخت را به انگلیسی بنویس؛ سامانه خطاها را پیدا می‌کند و شکل درست را همراه دلیل نشان می‌دهد.",'<p>'+esc(prompt)+'</p><textarea class="learn-textarea" id="free-text" placeholder="Write your answer in English..."></textarea><button class="learn-btn" id="free-check">تصحیح کامل (Check and correct)</button><div id="free-feedback"></div>');
     $("#free-check").onclick=()=>{const t=$("#free-text").value.trim(),out=$("#free-feedback"),btn=$("#free-check");if(!t){out.innerHTML='<div class="learn-error">اول پاسخ خودت را بنویس.</div>';return;}reviewText(kind==="speaking"?"speaking_review":"answer_review",t,{prompt},out,btn);};
   }
   function speakingPage(){freeAnswer("speaking","تمرین مکالمه و پاسخ آزاد","Answer in English: What are your plans for the next five years? Explain your reasons and give examples.");}
@@ -642,7 +642,7 @@
     }catch(e){panel("پیشرفت من","خطا در دریافت اطلاعات.",'<div class="learn-error">'+esc(e.message)+'</div>');}
   }
   async function profilePage(){
-    window.__ehPage="profile";await loadLevel();panel("پروفایل من","اطلاعات سطح و مسیر یادگیری.",'<div class="learn-card"><h3>سطح فعلی</h3><p>'+userLevel+' — '+levelNames[userLevel]+'</p><p>برای به‌روزرسانی سطح، آزمون تعیین سطح را دوباره انجام بده.</p><button class="learn-btn" id="profile-placement">آزمون تعیین سطح</button></div>');$("#profile-placement").onclick=placementPage;
+    window.__ehPage="profile";await loadLevel();panel("پروفایل من","اطلاعات سطح و مسیر یادگیری.",'<div class="learn-card"><h3>سطح فعلی</h3><p>'+userLevel+' — '+levelNames[userLevel]+'</p><p>برای به‌روزرسانی سطح، آزمون تعیین سطح (Placement Test) را دوباره انجام بده.</p><button class="learn-btn" id="profile-placement">آزمون تعیین سطح (Placement Test)</button></div>');$("#profile-placement").onclick=placementPage;
   }
 
   window.openPage=function(p){
