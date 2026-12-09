@@ -648,17 +648,34 @@
   async function vocabularyPage(){
     await loadLevel();
     window.__ehPage="vocabulary";
-    const levelBank=[...(words[userLevel]||words.B1),...(extraWords[userLevel]||[])];
+    const levels=["A1","A2","B1","B2","C1","C2"];
+    const categories=Object.entries(topicVocabulary).map(([title,list])=>({title,list:[...list,...(topicVocabularyExtra[title]||[])]}));
     const toWord=w=>[w[0],w[6],w[5],w[7],w[1],w[2],w[3],w[4]];
-    const topicBanks=Object.entries(topicVocabulary).map(([title,list])=>({title,words:[...list,...(topicVocabularyExtra[title]||[])].map(toWord)}));
-    let activeTitle="سطح "+userLevel+" (CEFR "+userLevel+")";
-    let activeBank=levelBank;
+    const levelSlices={A1:[0,3],A2:[3,6],B1:[6,9],B2:[9,12],C1:[12,16],C2:[16,30]};
+    const topicTerms={
+      "خانواده و روابط":["family","friend","relative","relationship","neighbour","colleague","generation","supportive","trust","argument","ancestor","sibling","guardian","household","affection","loyalty","companion"],
+      "مدرسه و آموزش":["school","student","teacher","lesson","class","education","study","learn","exam","course","research","knowledge","academic","curriculum","scholar","lecture"],
+      "خانه و وسایل":["home","house","room","kitchen","bedroom","furniture","door","window","household","apartment","residence","shelter"],
+      "غذا و آشپزی":["food","cook","eat","meal","drink","bread","rice","fruit","vegetable","delicious","recipe","ingredient","nutrition","cuisine","flavour","taste"],
+      "سفر و حمل‌ونقل":["travel","trip","journey","holiday","visit","arrive","depart","airport","train","bus","car","transport","vehicle","destination","passenger","route"],
+      "سلامت و بدن":["health","body","head","hand","foot","doctor","hospital","medicine","ill","sick","healthy","disease","treatment","patient","symptom","wellbeing"],
+      "فناوری و اینترنت":["technology","computer","internet","website","online","digital","device","software","data","network","artificial","intelligence","algorithm","innovation","cyber"],
+      "محیط زیست و طبیعت":["environment","nature","weather","rain","sun","tree","forest","river","animal","pollution","climate","ecosystem","biodiversity","conservation","sustainable"],
+      "کار و کسب‌وکار":["work","job","business","office","career","colleague","manager","employee","company","salary","profit","market","employer","internship","profession","entrepreneur"],
+      "احساسات و شخصیت":["happy","sad","angry","afraid","feel","feeling","personality","kind","friendly","confident","anxious","emotion","attitude","generous","reliable","ambitious"],
+      "هنر و سرگرمی":["art","music","movie","film","book","read","game","sport","hobby","painting","performance","theatre","creative","literature","audience","entertainment"],
+      "شهر و مکان‌ها":["city","town","street","park","shop","store","bank","station","building","village","neighbourhood","facility","urban","rural","architecture"],
+      "علم و پژوهش":["science","research","experiment","theory","evidence","analysis","data","laboratory","scientific","hypothesis","method","discovery","observation","scholar","investigate"]
+    };
+    let selectedLevel=levels.includes(userLevel)?userLevel:"B1";
+    let activeCategory=null;
+    let activeBank=[];
     const card=w=>'<article class="learn-question"><div class="vocab-word">'+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری</small><br>'+esc(w[3])+'</div><div><small>معنی</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word="'+esc(w[0])+'">🔊 شنیدن واژه</button><button class="learn-btn secondary" type="button" data-example="'+esc(w[0])+'">شنیدن مثال</button></article>';
-    function draw(items){
+    function drawWords(items){
       const q=$("#vocab-search")?.value.trim().toLowerCase()||"";
       const filtered=items.filter(w=>w.slice(0,8).join(" ").toLowerCase().includes(q));
       $("#vocab-count").textContent=filtered.length+" واژه از "+items.length;
-      $("#vocab-list").innerHTML=filtered.map(card).join("")||'<p class="learn-muted">واژه‌ای پیدا نشد.</p>';
+      $("#vocab-list").innerHTML=filtered.map(card).join("")||'<p class="learn-muted">برای این دسته در این سطح هنوز واژه‌ای ثبت نشده است.</p>';
       document.querySelectorAll("[data-word]").forEach(b=>b.onclick=()=>play(b.dataset.word));
       document.querySelectorAll("[data-example]").forEach(b=>b.onclick=()=>play(activeBank.find(w=>w[0]===b.dataset.example)?.[6]||""));
     }
@@ -667,16 +684,50 @@
       try{speak(value,.88,{start:()=>status.textContent="🔊 در حال پخش…",end:()=>status.textContent="پخش تمام شد.",error:e=>status.textContent="پخش صدا ناموفق بود: "+(e.error||"خطای صوتی")});}
       catch(e){status.textContent=e.message;}
     }
-    const options='<option value="level">واژگان سطح '+userLevel+' (CEFR)</option>'+topicBanks.map((t,i)=>'<option value="topic-'+i+'">'+esc(t.title)+' ('+t.words.length+' واژه)</option>').join("");
-    panel("واژگان","واژه‌ها را بر اساس سطح CEFR یا موضوع انتخاب کن. هر واژه معنی، تلفظ، نقش دستوری و مثال دارد.",'<div class="learn-card"><label for="vocab-topic">دسته‌بندی واژگان (Vocabulary categories)</label><select class="learn-input" id="vocab-topic">'+options+'</select><p class="learn-muted">موضوع‌ها شامل خانواده، آموزش، خانه، غذا، سفر، سلامت، فناوری، محیط زیست، کار، شخصیت، هنر، شهر و علم هستند.</p></div><label for="vocab-search">جست‌وجوی واژه یا معنی</label><input class="learn-input" id="vocab-search" type="search" placeholder="Search words or meanings..."><p class="learn-muted" id="vocab-count"></p><div id="vocab-list"></div><div id="vocab-status" class="learn-muted" aria-live="polite"></div>');
-    $("#vocab-topic").onchange=()=>{
-      const v=$("#vocab-topic").value;
-      if(v==="level"){activeBank=levelBank;activeTitle="سطح "+userLevel;}
-      else{const t=topicBanks[Number(v.slice(6))];activeBank=t.words;activeTitle=t.title;}
-      $("#vocab-search").value="";draw(activeBank);
+    function getWordsForCategory(category){
+      const [from,to]=levelSlices[selectedLevel];
+      const themed=category.list.slice(from,to).map(toWord);
+      const levelBank=[...(words[selectedLevel]||[]),...(extraWords[selectedLevel]||[])];
+      const terms=topicTerms[category.title]||[];
+      const matched=levelBank.filter(w=>{
+        const hay=(w[0]+" "+w[4]+" "+w[5]).toLowerCase();
+        return terms.some(term=>hay.includes(term));
+      });
+      const seen=new Set();
+      return [...themed,...matched].filter(w=>{
+        const key=w[0].toLowerCase();
+        if(seen.has(key))return false;
+        seen.add(key);return true;
+      });
+    }
+    function showCategories(){
+      activeCategory=null;
+      $("#vocab-search-wrap").hidden=true;
+      $("#vocab-count").textContent="";
+      $("#vocab-list").innerHTML='<div class="learn-grid">'+categories.map((c,i)=>{
+        const count=getWordsForCategory(c).length;
+        return '<button type="button" class="learn-card" data-vocab-category="'+i+'" style="text-align:right;cursor:pointer"><h3>'+esc(c.title)+'</h3><p class="learn-muted">'+count+' واژه در سطح '+selectedLevel+'</p><span class="learn-chip">مشاهده واژه‌ها ←</span></button>';
+      }).join("")+'</div>';
+      document.querySelectorAll("[data-vocab-category]").forEach(b=>b.onclick=()=>showCategory(Number(b.dataset.vocabCategory)));
+    }
+    function showCategory(index){
+      activeCategory=categories[index];
+      activeBank=getWordsForCategory(activeCategory);
+      $("#vocab-search-wrap").hidden=false;
+      $("#vocab-category-title").textContent=activeCategory.title+" — سطح "+selectedLevel;
+      $("#vocab-back").hidden=false;
+      $("#vocab-search").value="";
+      drawWords(activeBank);
+    }
+    panel("واژگان","ابتدا سطح CEFR را انتخاب کن، سپس یکی از دسته‌بندی‌ها را بزن تا واژه‌های همان موضوع و همان سطح را ببینی.",'<div class="learn-card"><label for="vocab-level">سطح زبان (CEFR)</label><select class="learn-input" id="vocab-level">'+levels.map(l=>'<option value="'+l+'" '+(l===selectedLevel?"selected":"")+'>'+l+' — '+esc(levelNames[l]||"")+'</option>').join("")+'</select><p class="learn-muted">تمام دسته‌بندی‌ها در همه سطح‌ها در دسترس‌اند؛ واژه‌ها با سطح انتخاب‌شده تغییر می‌کنند.</p></div><div id="vocab-category-heading" class="learn-card"><h3 id="vocab-category-title">دسته‌بندی‌های سطح '+selectedLevel+'</h3><button class="learn-btn secondary" id="vocab-back" type="button" hidden>← بازگشت به دسته‌بندی‌ها</button></div><div id="vocab-search-wrap" hidden><label for="vocab-search">جست‌وجوی واژه یا معنی</label><input class="learn-input" id="vocab-search" type="search" placeholder="Search words or meanings..."></div><p class="learn-muted" id="vocab-count"></p><div id="vocab-list"></div><div id="vocab-status" class="learn-muted" aria-live="polite"></div>');
+    $("#vocab-level").onchange=()=>{
+      selectedLevel=$("#vocab-level").value;
+      $("#vocab-category-title").textContent="دسته‌بندی‌های سطح "+selectedLevel;
+      showCategories();
     };
-    $("#vocab-search").oninput=()=>draw(activeBank);
-    draw(activeBank);
+    $("#vocab-back").onclick=showCategories;
+    $("#vocab-search").oninput=()=>drawWords(activeBank);
+    showCategories();
   }
 
   function quizPage(key,qs,title,intro){
