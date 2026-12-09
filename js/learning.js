@@ -660,7 +660,9 @@
     const levels=["A1","A2","B1","B2","C1","C2"];
     const categories=Object.entries(topicVocabulary).map(([title,list])=>({title,list:[...list,...(topicVocabularyExtra[title]||[])]}));
     const toWord=w=>[w[0],w[6],w[5],w[7],w[1],w[2],w[3],w[4]];
-    const levelSlices={B1:[0,5],B2:[5,10],C1:[0,5],C2:[5,10]};
+    // Keep the complete topic bank available at every CEFR level.
+    // Level-specific words are added from the matching CEFR bank below.
+    const levelSlices={};
     const topicTerms={
       "خانواده و روابط":["family","friend","relative","relationship","neighbour","colleague","generation","supportive","trust","argument","ancestor","sibling","guardian","household","affection","loyalty","companion","invite","invitation","bond","acquaintance","care","kind"],
       "مدرسه و آموزش":["school","student","teacher","lesson","class","education","study","learn","exam","course","research","knowledge","academic","curriculum","scholar","lecture","homework","answer","question","assignment","scholarship","deadline","revise","concentrate","qualification","comprehension","important"],
@@ -695,9 +697,10 @@
     }
     function getWordsForCategory(category){
       const levelBank=[...(words[selectedLevel]||[]),...(extraWords[selectedLevel]||[])];
-      let themed=[];
-      if(selectedLevel==="B1"||selectedLevel==="B2") themed=category.list.slice(...levelSlices[selectedLevel]).map(toWord);
-      if(selectedLevel==="C1"||selectedLevel==="C2") themed=(topicVocabularyExtra[category.title]||[]).slice(...levelSlices[selectedLevel]).map(toWord);
+      // The shared topic vocabulary must not be split into tiny five-word
+      // slices: every topic is available at every level, then level-bank
+      // matches supplement it with vocabulary from the selected CEFR band.
+      const themed=category.list.map(toWord);
       const terms=topicTerms[category.title.split(" (")[0]]||[];
       const matched=levelBank.filter(w=>{
         const hay=(w[0]+" "+w[4]+" "+w[5]).toLowerCase();
