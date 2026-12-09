@@ -584,7 +584,7 @@
       ["scarcity","کمیابی","a situation in which there is not enough of something","Water scarcity affects dry regions.","کمبود آب بر مناطق خشک اثر می‌گذارد.","اِسکِرسِتی","/ˈskersəti/","noun"]
     ],
     "کار و کسب‌وکار (Work & Business)":[
-      [" ಉದ್ಯ","کارآموزی","a period of work experience for training","She applied for an internship.","او برای یک دوره کارآموزی درخواست داد.","اینترن‌شیپ","/ˈɪntɜːrnʃɪp/","noun"],
+      ["internship","کارآموزی","a period of work experience for training","She applied for an internship.","او برای یک دوره کارآموزی درخواست داد.","اینترن‌شیپ","/ˈɪntɜːrnʃɪp/","noun"],
       ["promotion","ارتقای شغلی","a move to a more senior job","He received a promotion last year.","او سال گذشته ارتقای شغلی گرفت.","پروموشِن","/prəˈmoʊʃən/","noun"],
       ["workload","حجم کار","the amount of work someone has","My workload is manageable this week.","حجم کارم این هفته قابل‌کنترل است.","وِرک‌لود","/ˈwɜːrkloʊd/","noun"],
       ["freelance","آزادکاری","working independently for different clients","She works as a freelance designer.","او به‌عنوان طراح آزادکار فعالیت می‌کند.","فریلَنس","/ˈfriːlæns/","adjective/verb"],
