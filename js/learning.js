@@ -800,8 +800,16 @@
     panel("آزمون‌ها","هر بار یک آزمون تازه بساز! سؤال‌ها و ترتیب گزینه‌ها تصادفی انتخاب می‌شوند.",'<div class="learn-grid">'+types.map(t=>'<article class="learn-card"><span class="learn-chip">'+t.bank.length+' سؤال در بانک</span><h3>'+t.title+'</h3><p>'+t.desc+'</p><button class="learn-btn" data-exam-type="'+t.id+'">شروع آزمون جدید</button></article>').join("")+'</div><p class="learn-muted">هر آزمون شامل ۱۰ سؤال تصادفی است و با شروع دوباره، ترکیب سؤال‌ها تغییر می‌کند.</p>');
     document.querySelectorAll("[data-exam-type]").forEach(button=>button.onclick=()=>{
       const type=types.find(t=>t.id===button.dataset.examType);
-      const shuffled=type.bank.slice().sort(()=>Math.random()-.5).slice(0,10).map(q=>{
-        const pairs=q[1].map((option,index)=>({option,index})).sort(()=>Math.random()-.5);
+      const shuffle=items=>{
+        const copy=items.slice();
+        for(let i=copy.length-1;i>0;i--){
+          const j=Math.floor(Math.random()*(i+1));
+          [copy[i],copy[j]]=[copy[j],copy[i]];
+        }
+        return copy;
+      };
+      const shuffled=shuffle(type.bank).slice(0,Math.min(10,type.bank.length)).map(q=>{
+        const pairs=shuffle(q[1].map((option,index)=>({option,index})));
         return [q[0],pairs.map(p=>p.option),pairs.findIndex(p=>p.index===q[2]),q[3],q[4]];
       });
       quizPage("tests-"+type.id+"-"+Date.now(),shuffled,type.title,"۱۰ سؤال تصادفی — پاسخ درست و توضیح اشتباه‌ها پس از پایان نمایش داده می‌شود.");
