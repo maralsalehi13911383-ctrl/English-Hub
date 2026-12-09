@@ -330,12 +330,17 @@
     const fallback=()=>{
       if(fallbackStarted||u.__finished)return;fallbackStarted=true;
       if(synth)try{synth.cancel();}catch(e){}
-      const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(phrase));
-      activeAudio=audio;audio.playbackRate=Math.max(.7,Math.min(1.2,rate));
-      audio.onplaying=()=>{u.__started=true;notify("start");};
-      audio.onended=()=>{u.__finished=true;notify("end");};
-      audio.onerror=()=>{u.__finished=true;notify("error",{error:"audio-failed"});};
-      const p=audio.play();if(p&&p.catch)p.catch(()=>{u.__finished=true;notify("error",{error:"audio-blocked"});});
+      const chunks=(phrase.match(/[^.!?]+[.!?]?/g)||[phrase]).map(x=>x.trim()).filter(Boolean);
+      let chunkIndex=0;
+      const playChunk=()=>{
+        const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(chunks[chunkIndex]));
+        activeAudio=audio;audio.playbackRate=Math.max(.7,Math.min(1.2,rate));
+        audio.onplaying=()=>{if(!u.__started){u.__started=true;notify("start");}};
+        audio.onended=()=>{if(chunkIndex<chunks.length-1){chunkIndex++;playChunk();}else{u.__finished=true;notify("end");}};
+        audio.onerror=()=>{u.__finished=true;notify("error",{error:"audio-failed"});};
+        const p=audio.play();if(p&&p.catch)p.catch(()=>{u.__finished=true;notify("error",{error:"audio-blocked"});});
+      };
+      playChunk();
     };
     if(!hasNative){fallback();return u;}
     u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=1;u.volume=1;
