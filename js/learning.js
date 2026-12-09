@@ -489,7 +489,7 @@
     await loadLevel();
     window.__ehPage="vocabulary";
     const levelBank=[...(words[userLevel]||words.B1),...(extraWords[userLevel]||[])];
-    const toWord=w=>[w[0],w[6],w[5],w[7],w[1],"",w[3],w[4]];
+    const toWord=w=>[w[0],w[6],w[5],w[7],w[1],w[2],w[3],w[4]];
     const topicBanks=Object.entries(topicVocabulary).map(([title,list])=>({title,words:list.map(toWord)}));
     let activeTitle="سطح "+userLevel+" (CEFR "+userLevel+")";
     let activeBank=levelBank;
