@@ -505,7 +505,7 @@ function loadLearningPage(pageName) {
   }
   learningLoadPromise = new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "/js/learning.js?v=20261210-01";
+    script.src = "/js/learning.js?v=20261210-02";
     script.async = true;
     script.onload = () => {
       if (typeof window.__englishHubLearningOpenPage === "function") resolve();
