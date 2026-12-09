@@ -653,19 +653,19 @@
     const toWord=w=>[w[0],w[6],w[5],w[7],w[1],w[2],w[3],w[4]];
     const levelSlices={B1:[0,5],B2:[5,10],C1:[0,5],C2:[5,10]};
     const topicTerms={
-      "خانواده و روابط":["family","friend","relative","relationship","neighbour","colleague","generation","supportive","trust","argument","ancestor","sibling","guardian","household","affection","loyalty","companion"],
-      "مدرسه و آموزش":["school","student","teacher","lesson","class","education","study","learn","exam","course","research","knowledge","academic","curriculum","scholar","lecture"],
-      "خانه و وسایل":["home","house","room","kitchen","bedroom","furniture","door","window","household","apartment","residence","shelter"],
-      "غذا و آشپزی":["food","cook","eat","meal","drink","bread","rice","fruit","vegetable","delicious","recipe","ingredient","nutrition","cuisine","flavour","taste"],
-      "سفر و حمل‌ونقل":["travel","trip","journey","holiday","visit","arrive","depart","airport","train","bus","car","transport","vehicle","destination","passenger","route"],
-      "سلامت و بدن":["health","body","head","hand","foot","doctor","hospital","medicine","ill","sick","healthy","disease","treatment","patient","symptom","wellbeing"],
-      "فناوری و اینترنت":["technology","computer","internet","website","online","digital","device","software","data","network","artificial","intelligence","algorithm","innovation","cyber"],
-      "محیط زیست و طبیعت":["environment","nature","weather","rain","sun","tree","forest","river","animal","pollution","climate","ecosystem","biodiversity","conservation","sustainable"],
-      "کار و کسب‌وکار":["work","job","business","office","career","colleague","manager","employee","company","salary","profit","market","employer","internship","profession","entrepreneur"],
-      "احساسات و شخصیت":["happy","sad","angry","afraid","feel","feeling","personality","kind","friendly","confident","anxious","emotion","attitude","generous","reliable","ambitious"],
-      "هنر و سرگرمی":["art","music","movie","film","book","read","game","sport","hobby","painting","performance","theatre","creative","literature","audience","entertainment"],
-      "شهر و مکان‌ها":["city","town","street","park","shop","store","bank","station","building","village","neighbourhood","facility","urban","rural","architecture"],
-      "علم و پژوهش":["science","research","experiment","theory","evidence","analysis","data","laboratory","scientific","hypothesis","method","discovery","observation","scholar","investigate"]
+      "خانواده و روابط":["family","friend","relative","relationship","neighbour","colleague","generation","supportive","trust","argument","ancestor","sibling","guardian","household","affection","loyalty","companion","invite","invitation","bond","acquaintance","care","kind"],
+      "مدرسه و آموزش":["school","student","teacher","lesson","class","education","study","learn","exam","course","research","knowledge","academic","curriculum","scholar","lecture","homework","answer","question","assignment","scholarship","deadline","revise","concentrate","qualification","comprehension","important"],
+      "خانه و وسایل":["home","house","room","kitchen","bedroom","furniture","door","window","household","apartment","residence","shelter","clean","empty","carry","shelf","drawer","ceiling","appliance","laundry","spacious","maintenance","renovate","clutter"],
+      "غذا و آشپزی":["food","cook","eat","meal","drink","bread","rice","fruit","vegetable","delicious","recipe","ingredient","nutrition","cuisine","flavour","taste","hungry","breakfast","thirsty","raw","boil","chop","nutritious","portion","consume","preserve"],
+      "سفر و حمل‌ونقل":["travel","trip","journey","holiday","visit","arrive","depart","airport","train","bus","car","transport","vehicle","destination","passenger","route","return","direction","luggage","commute","platform","delay","explore","scenic","itinerary","accommodation"],
+      "سلامت و بدن":["health","body","head","hand","foot","doctor","hospital","medicine","ill","sick","healthy","disease","treatment","patient","symptom","wellbeing","appointment","recover","balanced","dizzy","prevent","diagnosis","care","pain"],
+      "فناوری و اینترنت":["technology","computer","internet","website","online","digital","device","software","data","network","artificial","intelligence","algorithm","innovation","cyber","phone","screen","mobile","privacy","hardware","database","efficient"],
+      "محیط زیست و طبیعت":["environment","nature","weather","rain","sun","tree","forest","river","animal","pollution","climate","ecosystem","biodiversity","conservation","sustainable","wildlife","habitat","drought","renewable","emission","contaminate","depletion","clean"],
+      "کار و کسب‌وکار":["work","job","business","office","career","colleague","manager","employee","company","salary","profit","market","employer","internship","profession","entrepreneur","interview","negotiate","recruit","productivity","revenue","opportunity","achievement","manage"],
+      "احساسات و شخصیت":["happy","sad","angry","afraid","feel","feeling","personality","kind","friendly","confident","anxious","emotion","attitude","generous","reliable","ambitious","surprised","careful","curious","stubborn","resilient","compassionate","reluctant","empathetic","apprehensive"],
+      "هنر و سرگرمی":["art","music","movie","film","book","read","game","sport","hobby","painting","performance","theatre","creative","literature","audience","entertainment","favorite","popular","exhibition","genre","masterpiece","inspiration","depict","critique","aesthetic"],
+      "شهر و مکان‌ها":["city","town","street","park","shop","store","bank","station","building","village","neighbourhood","facility","intersection","pedestrian","suburb","landmark","urban","rural","architecture","crowded","direction","available"],
+      "علم و پژوهش":["science","research","experiment","theory","evidence","analysis","data","laboratory","scientific","hypothesis","method","discovery","observation","scholar","investigate","variable","analyse","significant","correlation","methodology","replicate","question","answer","different"]
     };
     let selectedLevel=levels.includes(userLevel)?userLevel:"B1";
     let activeCategory=null;
