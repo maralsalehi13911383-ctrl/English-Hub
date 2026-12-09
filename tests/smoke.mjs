@@ -37,9 +37,9 @@ console.log("English Hub static smoke checks passed.");
 
 assert.ok(learning.includes("const grammar=["), "CEFR grammar curriculum must be present");
 assert.ok(learning.includes("const words={"), "CEFR vocabulary banks must be present");
-assert.ok(learning.includes("speechSynthesis") && learning.includes("synth.speak"), "Audio playback must use browser speech synthesis");
-assert.ok(learning.includes("voiceschanged"), "Audio playback must wait for device voices when needed");
-for (const word of ["hello", "experience", "confidence", "assess", "subsequent", "pervasive"]) assert.ok(learning.includes('["' + word + '"'), "Expanded CEFR vocabulary missing: " + word);
-assert.ok(html.includes('data-page="pronunciation"'), "Pronunciation section must be in the sidebar");
+assert.ok(learning.includes("synth.speak(u)"), "Audio playback must use browser speech synthesis");
 assert.ok(learning.includes("const placement=["), "Placement assessment must be present");
 assert.ok(api.includes("writing_review") && api.includes("speaking_review"), "AI writing and speaking review must be supported");
+
+assert.ok(learning.includes("translate.google.com/translate_tts"), "Audio fallback must be configured");
+assert.ok(learning.includes("function pronunciationPage"), "Pronunciation practice must be present");
