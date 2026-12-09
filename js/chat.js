@@ -168,7 +168,14 @@
     const box=document.getElementById("ai-error");
     if(box)box.textContent=message;
   }
-  function openChat(showHistory=false){
+  async function openChat(showHistory=false){
+    // Resolve the Supabase session before loading cross-device history.
+    try {
+      currentUser = await getUser();
+    } catch (error) {
+      console.warn("Could not load the signed-in user:", error);
+      currentUser = null;
+    }
     heading.textContent="AI Assistant";section.textContent=showHistory?"تاریخچه چت":"هوش مصنوعی";
     document.querySelectorAll(".nav-link").forEach(a=>a.classList.toggle("active",a.dataset.page===(showHistory?"chat-history":"ai-chat")));
     if(welcome)welcome.style.display="none";if(stats)stats.style.display="none";contentArea.style.display="";
@@ -185,7 +192,7 @@
           </div>
         </div>
       </div></div>`;
-    renderMessages();loadConversations();
+    renderMessages();await loadConversations();
     document.getElementById("ai-new-chat").addEventListener("click",()=>{
       if(busy)return;
       activeConversationId=null;messages=[];saveLocal();renderMessages();renderHistory();showError("");
