@@ -290,6 +290,7 @@
   let userLevel=localStorage.getItem("eh_level")||"B1";
   let activeUtterance=null;
   let activeAudio=null;
+  let audioRunId=0;
   function panel(title,intro,html){
     $("#page-heading").textContent=title;$("#current-section").textContent=title;
     $(".content-grid").innerHTML='<section class="learn-panel"><h2>'+esc(title)+'</h2><p class="learn-muted">'+esc(intro||"")+'</p>'+html+'</section>';
@@ -317,54 +318,79 @@
     return j.answer;
   }
   function showFeedback(target,answer){target.innerHTML='<div class="learn-result feedback-block">'+esc(answer).replace(/\n/g,"<br>")+'</div>';}
+  function stopAudio(){
+    audioRunId++;
+    const synth=window.speechSynthesis;
+    if(synth)try{synth.cancel();synth.resume();}catch(e){}
+    if(activeAudio){try{activeAudio.pause();activeAudio.currentTime=0;}catch(e){}}
+    activeAudio=null;
+    activeUtterance=null;
+  }
   function speak(text,rate=.9,handlers={}){
     const phrase=String(text||"").trim();
     if(!phrase)throw new Error("متنی برای پخش وجود ندارد.");
+    const runId=++audioRunId;
     const synth=window.speechSynthesis;
-    if(activeAudio){activeAudio.pause();activeAudio=null;}
+    if(activeAudio){try{activeAudio.pause();activeAudio.currentTime=0;}catch(e){}activeAudio=null;}
     if(synth)try{synth.cancel();synth.resume();}catch(e){}
     const hasNative=!!synth&&typeof window.SpeechSynthesisUtterance==="function";
     const u=hasNative?new SpeechSynthesisUtterance(phrase):{onstart:null,onend:null,onerror:null};
     activeUtterance=u;
-    let started=false,finished=false,fallbackStarted=false;
-    const notify=(event,arg)=>{const data=arg||{};const callback=handlers[event];if(typeof callback==="function")callback(data);const fn=u["on"+event];if(typeof fn==="function")fn(data);};
+    let started=false,finished=false,fallbackStarted=false,launchTimer=null;
+    const current=()=>runId===audioRunId;
+    const notify=(event,arg)=>{
+      if(!current())return;
+      const data=arg||{};
+      const callback=handlers[event];
+      if(typeof callback==="function")callback(data);
+      const fn=u["on"+event];
+      if(typeof fn==="function")fn(data);
+    };
     const fallback=()=>{
-      if(fallbackStarted||finished)return;
+      if(!current()||fallbackStarted||finished)return;
       fallbackStarted=true;
+      if(launchTimer)clearTimeout(launchTimer);
       if(synth)try{synth.cancel();}catch(e){}
       const chunks=(phrase.match(/[^.!?]+[.!?]?/g)||[phrase]).map(x=>x.trim()).filter(Boolean);
       let chunkIndex=0;
       const playChunk=()=>{
+        if(!current())return;
         const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(chunks[chunkIndex]));
         activeAudio=audio;
         audio.playbackRate=Math.max(.7,Math.min(1.2,rate));
         audio.onplaying=()=>{if(!started){started=true;notify("start");}};
-        audio.onended=()=>{if(chunkIndex<chunks.length-1){chunkIndex++;playChunk();}else{finished=true;notify("end");}};
-        audio.onerror=()=>{finished=true;notify("error",{error:"audio-failed"});};
+        audio.onended=()=>{
+          if(!current())return;
+          if(chunkIndex<chunks.length-1){chunkIndex++;playChunk();}
+          else{finished=true;activeAudio=null;notify("end");}
+        };
+        audio.onerror=()=>{if(!current())return;finished=true;activeAudio=null;notify("error",{error:"audio-failed"});};
         const p=audio.play();
-        if(p&&p.catch)p.catch(()=>{if(!finished){finished=true;notify("error",{error:"audio-blocked"});}});
+        if(p&&p.catch)p.catch(()=>{if(current()&&!finished){finished=true;activeAudio=null;notify("error",{error:"audio-blocked"});}});
       };
       playChunk();
     };
     if(!hasNative){fallback();return u;}
     u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=1;u.volume=1;
-    u.addEventListener("start",()=>{if(fallbackStarted)return;started=true;notify("start");});
-    u.addEventListener("end",()=>{if(fallbackStarted)return;finished=true;notify("end");});
-    u.addEventListener("error",()=>{if(!fallbackStarted&&!finished)fallback();});
+    u.addEventListener("start",()=>{if(!current()||fallbackStarted)return;started=true;if(launchTimer)clearTimeout(launchTimer);notify("start");});
+    u.addEventListener("end",()=>{if(!current()||fallbackStarted)return;finished=true;if(launchTimer)clearTimeout(launchTimer);activeUtterance=null;notify("end");});
+    u.addEventListener("error",event=>{if(current()&&!fallbackStarted&&!finished)fallback();});
     const launch=()=>{
+      if(!current()||finished||fallbackStarted)return;
       try{
         const voices=synth.getVoices()||[];
         const voice=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));
         if(voice)u.voice=voice;
+        synth.resume();
         synth.speak(u);
-        setTimeout(()=>{if(!started&&!finished&&!fallbackStarted)fallback();},1800);
+        launchTimer=setTimeout(()=>{if(current()&&!started&&!finished&&!fallbackStarted)fallback();},5000);
       }catch(e){fallback();}
     };
     if(!synth.getVoices().length){
       let done=false;
-      const ready=()=>{if(done)return;done=true;synth.removeEventListener("voiceschanged",ready);launch();};
+      const ready=()=>{if(done||!current())return;done=true;synth.removeEventListener("voiceschanged",ready);launch();};
       synth.addEventListener("voiceschanged",ready);
-      setTimeout(ready,600);
+      setTimeout(ready,1200);
     }else launch();
     return u;
   }
@@ -403,8 +429,8 @@
       function play(text){
         const status=$("#vocab-status");
         try{
-          speak(text,.88,{start:()=>status.textContent="🔊 صدا در حال پخش است…",end:()=>status.textContent="پخش تمام شد.",error:e=>status.textContent="پخش صدا ناموفق بود: "+(e.error||"خطای صوتی")});
           status.textContent="در حال آماده‌سازی صدای انگلیسی…";
+          speak(text,.88,{start:()=>status.textContent="🔊 صدا در حال پخش است…",end:()=>status.textContent="پخش تمام شد.",error:e=>status.textContent="پخش صدا ناموفق بود: "+(e.error||"خطای صوتی")});
         }catch(e){status.textContent=e.message;}
       }
       bindAudio();
@@ -437,14 +463,14 @@
     window.__ehPage="listening";let i=0;
     function draw(){
       const x=listeningSets[i];
-      panel("شنیداری","ابتدا بدون دیدن متن گوش بده؛ امکان پخش آهسته، تکرار و شنیدن جمله‌به‌جمله وجود دارد.",'<div class="learn-card"><span class="learn-chip">'+x.level+' · تمرین '+(i+1)+' از '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>برای شروع دکمه پخش را بزن.</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش کامل</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته</button><button class="learn-btn secondary" id="listen-stop">توقف</button></div><div id="listen-status" class="learn-muted" aria-live="polite">آماده پخش</div><details><summary>نمایش متن و پخش جمله‌ای</summary><p class="learn-english">'+esc(x.text)+'</p>'+x.text.split(/(?<=[.!?])\\s+/).map((s,n)=>'<button class="learn-btn secondary" data-sentence="'+n+'">▶ جمله '+(n+1)+'</button>').join("")+'</details><button class="learn-btn" id="listen-quiz">شروع سؤال‌های شنیداری</button><button class="learn-btn secondary" id="listen-next">تمرین بعدی</button></div>');
+      panel("شنیداری","ابتدا بدون دیدن متن گوش بده؛ امکان پخش آهسته، تکرار و شنیدن جمله‌به‌جمله وجود دارد.",'<div class="learn-card"><span class="learn-chip">'+x.level+' · تمرین '+(i+1)+' از '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>برای شروع دکمه پخش را بزن.</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش کامل</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته</button><button class="learn-btn secondary" id="listen-stop">توقف</button></div><div id="listen-status" class="learn-muted" aria-live="polite">آماده پخش</div><details><summary>نمایش متن و پخش جمله‌ای</summary><p class="learn-english">'+esc(x.text)+'</p>'+x.text.split(/(?<=[.!?])\s+/).map((s,n)=>'<button class="learn-btn secondary" data-sentence="'+n+'">▶ جمله '+(n+1)+'</button>').join("")+'</details><button class="learn-btn" id="listen-quiz">شروع سؤال‌های شنیداری</button><button class="learn-btn secondary" id="listen-next">تمرین بعدی</button></div>');
       const status=$("#listen-status");
       const play=(txt,rate)=>{try{status.textContent="در حال آماده‌سازی صدا…";speak(txt,rate,{start:()=>status.textContent="🔊 صدا در حال پخش است…",end:()=>status.textContent="پخش تمام شد؛ حالا به سؤال‌ها پاسخ بده.",error:e=>status.textContent="خطای پخش صدا: "+(e.error||"نامشخص")+"؛ صدای دستگاه یا اتصال اینترنت را بررسی کن."});}catch(e){status.textContent=e.message;}};
       $("#listen-play").onclick=()=>play(x.text,.92);$("#listen-slow").onclick=()=>play(x.text,.68);
-      $("#listen-stop").onclick=()=>{window.speechSynthesis?.cancel();if(activeAudio){activeAudio.pause();activeAudio=null;}status.textContent="پخش متوقف شد."};
-      document.querySelectorAll("[data-sentence]").forEach(b=>b.onclick=()=>play(x.text.split(/(?<=[.!?])\\s+/)[Number(b.dataset.sentence)],.82));
+      $("#listen-stop").onclick=()=>{stopAudio();status.textContent="پخش متوقف شد."};
+      document.querySelectorAll("[data-sentence]").forEach(b=>b.onclick=()=>play(x.text.split(/(?<=[.!?])\s+/)[Number(b.dataset.sentence)],.82));
       $("#listen-quiz").onclick=()=>quizPage("listening-"+x.level,x.qs,"سؤال‌های شنیداری","بر اساس چیزی که شنیدی پاسخ بده.");
-      $("#listen-next").onclick=()=>{window.speechSynthesis?.cancel();if(activeAudio){activeAudio.pause();activeAudio=null;}i=(i+1)%listeningSets.length;draw();};
+      $("#listen-next").onclick=()=>{stopAudio();i=(i+1)%listeningSets.length;draw();};
     }draw();
   }
   function pronunciationPage(){
