@@ -134,8 +134,8 @@
       ["prevent","/prɪˈvent/","پریوِنت","verb","جلوگیری کردن","to stop something from happening","Exercise can help prevent illness.","ورزش می‌تواند به پیشگیری از بیماری کمک کند."],
       ["realize","/ˈriːəlaɪz/","ریِلایز","verb","متوجه شدن","to become aware of something","I realized my mistake.","متوجه اشتباهم شدم."],
       ["solution","/səˈluːʃən/","سِلوشِن","noun","راه‌حل","an answer to a problem","We need to find a solution.","باید راه‌حلی پیدا کنیم."],
-      ["reliable","/rɪˈlaɪəbəl/","ریلایِبُل","adjective","قابل‌اعتماد","able to be trusted","She is a reliable teammate.","او هم‌تیمی قابل‌اعتمادی است."],
-      ["suggest","/səˈdʒest/","سَجِست","verb","پیشنهاد دادن","to offer an idea","I suggest taking a short break.","پیشنهاد می‌کنم کمی استراحت کنیم."],
+      ["recommend","/ˌrekəˈmend/","رِکِمِند","verb","توصیه کردن","to suggest that someone should do something","I recommend this book.","این کتاب را توصیه می‌کنم."],
+      ["depend","/dɪˈpend/","دیپِند","verb","بستگی داشتن","to be affected or decided by something","The result depends on your effort.","نتیجه به تلاش تو بستگی دارد."],
       ["achieve","/əˈtʃiːv/","اَچیو","verb","به دست آوردن","to succeed in doing something","You can achieve your goals.","می‌توانی به هدف‌هایت برسی."]
     ],
     B2:[
