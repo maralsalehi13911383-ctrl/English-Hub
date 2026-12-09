@@ -1,5 +1,5 @@
 (() => {
-  const version = "20261209-14";
+  const version = "20261209-15";
   const sources = [
     "https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js",
     "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"
@@ -37,11 +37,11 @@
     }
 
     const localScripts = [
-      "js/supabase.js",
-      "js/auth.js",
-      "js/app.js",
-      "js/chat.js",
-      "js/learning.js"
+      "/js/supabase.js",
+      "/js/auth.js",
+      "/js/app.js",
+      "/js/chat.js",
+      "/js/learning.js"
     ];
 
     for (const src of localScripts) {
