@@ -48,7 +48,7 @@
       ["usually","/ˈjuːʒuəli/","یوژوئِلی","adverb","معمولاً","in most situations; most of the time","I usually walk to school.","من معمولاً پیاده به مدرسه می‌روم."],
       ["hungry","/ˈhʌŋɡri/","هانگری","adjective","گرسنه","needing or wanting food","The children are hungry.","بچه‌ها گرسنه‌اند."],
       ["borrow","/ˈbɑːroʊ/","بارو","verb","قرض گرفتن","to take and use something and return it later","Can I borrow your pen?","می‌توانم خودکارت را قرض بگیرم؟"],
-      ["weather","/ˈweðər/","وِذِر","noun","آب‌وهوا","the condition of the air outside","The weather is sunny today.","امروز هوا آفتابی است."]
+      ["weather","/ˈweðər/","وِذِر","noun","آب‌وهوا","the condition of the air outside","The weather is sunny today.","امروز هوا آفتابی است."],
       ["hello","/həˈloʊ/","هِلو","interjection","سلام","used when meeting someone","Hello, how are you?","سلام، حالت چطور است؟"],
       ["friend","/frend/","فِرِند","noun","دوست","a person you know and like","My friend is kind.","دوستم مهربان است."],
       ["school","/skuːl/","اِسکول","noun","مدرسه","a place where students learn","Our school is near my home.","مدرسه ما نزدیک خانه‌ام است."],
@@ -66,7 +66,7 @@
       ["improve","/ɪmˈpruːv/","ایمپروو","verb","بهبود دادن","to become or make something better","I want to improve my English.","می‌خواهم انگلیسی‌ام را بهتر کنم."],
       ["appointment","/əˈpɔɪntmənt/","اَپوینتمِنت","noun","قرار ملاقات","an arrangement to meet someone","I have a doctor's appointment.","با پزشک وقت ملاقات دارم."],
       ["careful","/ˈkerfəl/","کِرفُل","adjective","مراقب، بادقت","giving attention to avoid mistakes or danger","Be careful when you cross the road.","هنگام عبور از خیابان مراقب باش."],
-      ["available","/əˈveɪləbəl/","اَوِیلِبُل","adjective","در دسترس، موجود","able to be used or obtained","Is this room available?","این اتاق در دسترس است؟"]
+      ["available","/əˈveɪləbəl/","اَوِیلِبُل","adjective","در دسترس، موجود","able to be used or obtained","Is this room available?","این اتاق در دسترس است؟"],
       ["experience","/ɪkˈspɪriəns/","اکسپیریِنس","noun","تجربه","knowledge gained by doing something","It was a great experience.","تجربه خوبی بود."],
       ["healthy","/ˈhelθi/","هِلاثی","adjective","سالم","good for your health","Exercise keeps us healthy.","ورزش ما را سالم نگه می‌دارد."],
       ["prepare","/prɪˈper/","پریپِر","verb","آماده کردن","to make something ready","I must prepare for the exam.","باید برای امتحان آماده شوم."],
@@ -84,7 +84,7 @@
       ["opportunity","/ˌɑːpərˈtuːnəti/","آپِرتونِتی","noun","فرصت","a situation that makes it possible to do something","This is a great opportunity.","این فرصت فوق‌العاده‌ای است."],
       ["achievement","/əˈtʃiːvmənt/","اَچیومِنت","noun","دستاورد","something important that you succeed in doing","Winning was a great achievement.","برنده شدن دستاورد بزرگی بود."],
       ["enthusiasm","/ɪnˈθuːziæzəm/","اِنثوزیَزِم","noun","اشتیاق","strong interest and excitement","She speaks with enthusiasm.","او با اشتیاق صحبت می‌کند."],
-      ["environment","/ɪnˈvaɪrənmənt/","اِن‌وایرِنمِنت","noun","محیط زیست، محیط","the natural world or conditions around us","We should protect the environment.","باید از محیط زیست محافظت کنیم."]
+      ["environment","/ɪnˈvaɪrənmənt/","اِن‌وایرِنمِنت","noun","محیط زیست، محیط","the natural world or conditions around us","We should protect the environment.","باید از محیط زیست محافظت کنیم."],
       ["consider","/kənˈsɪdər/","کِنسیدِر","verb","در نظر گرفتن","to think carefully about","Consider every option.","هر گزینه‌ای را در نظر بگیر."],
       ["avoid","/əˈvɔɪd/","اَوُید","verb","اجتناب کردن","to stay away from","Avoid making the same mistake.","از تکرار همان اشتباه دوری کن."],
       ["confidence","/ˈkɑːnfɪdəns/","کانفیدِنس","noun","اعتمادبه‌نفس","belief in your own ability","Practice builds confidence.","تمرین اعتمادبه‌نفس می‌سازد."],
@@ -102,7 +102,7 @@
       ["consequence","/ˈkɑːnsəkwens/","کانسِکوِنس","noun","پیامد","a result of an action or situation","Every choice has a consequence.","هر انتخابی پیامدی دارد."],
       ["maintain","/meɪnˈteɪn/","مِینتِین","verb","حفظ کردن","to keep something at the same level or condition","It is hard to maintain focus.","حفظ تمرکز دشوار است."],
       ["perspective","/pərˈspektɪv/","پِرسپِکتیو","noun","دیدگاه","a way of thinking about something","Try to see it from her perspective.","سعی کن از دیدگاه او نگاه کنی."],
-      ["efficient","/ɪˈfɪʃənt/","اِفیشِنت","adjective","کارآمد","working well without wasting time or resources","This is an efficient method.","این روش کارآمدی است."]
+      ["efficient","/ɪˈfɪʃənt/","اِفیشِنت","adjective","کارآمد","working well without wasting time or resources","This is an efficient method.","این روش کارآمدی است."],
       ["assess","/əˈses/","اَسِس","verb","ارزیابی کردن","to judge quality or importance","Teachers assess progress.","معلمان پیشرفت را ارزیابی می‌کنند."],
       ["considerable","/kənˈsɪdərəbəl/","کِنسیدِرِبُل","adjective","قابل‌توجه","large enough to notice","It needs considerable effort.","به تلاش قابل‌توجهی نیاز دارد."],
       ["interpret","/ɪnˈtɜːrprɪt/","اینتِرپریت","verb","تفسیر کردن","to explain meaning","Interpret the results carefully.","نتایج را با دقت تفسیر کن."],
@@ -120,7 +120,7 @@
       ["undermine","/ˌʌndərˈmaɪn/","آندِرماین","verb","تضعیف کردن","to make someone or something weaker","Criticism can undermine confidence.","انتقاد می‌تواند اعتمادبه‌نفس را تضعیف کند."],
       ["inevitable","/ɪnˈevɪtəbəl/","اِنِوِیتِبُل","adjective","اجتناب‌ناپذیر","certain to happen and impossible to avoid","Change is inevitable.","تغییر اجتناب‌ناپذیر است."],
       ["persuasive","/pərˈsweɪsɪv/","پِرسوِیسیو","adjective","متقاعدکننده","good at making someone agree","She gave a persuasive argument.","او استدلالی متقاعدکننده ارائه کرد."],
-      ["substantial","/səbˈstænʃəl/","سابستَنشِل","adjective","قابل‌توجه، چشمگیر","large in amount, value or importance","The project requires substantial investment.","این پروژه به سرمایه‌گذاری قابل‌توجه نیاز دارد."]
+      ["substantial","/səbˈstænʃəl/","سابستَنشِل","adjective","قابل‌توجه، چشمگیر","large in amount, value or importance","The project requires substantial investment.","این پروژه به سرمایه‌گذاری قابل‌توجه نیاز دارد."],
       ["subsequent","/ˈsʌbsɪkwənt/","سابسیکوِنت","adjective","بعدی","happening after something","The subsequent discussion was useful.","بحث بعدی مفید بود."],
       ["undoubtedly","/ʌnˈdaʊtɪdli/","آندَوتِدلی","adverb","بی‌تردید","certainly","She is undoubtedly talented.","او بی‌تردید بااستعداد است."],
       ["notion","/ˈnoʊʃən/","نوشِن","noun","مفهوم؛ تصور","an idea or belief","I reject that notion.","آن تصور را رد می‌کنم."],
@@ -138,7 +138,7 @@
       ["scrutinize","/ˈskruːtənaɪz/","اسکروتِنایز","verb","موشکافانه بررسی کردن","to examine something very carefully","The committee scrutinized the proposal.","کمیته پیشنهاد را موشکافانه بررسی کرد."],
       ["eloquent","/ˈeləkwənt/","اِلِکوِنت","adjective","شیوا و فصیح","able to express ideas clearly and effectively","He delivered an eloquent speech.","او سخنرانی شیوایی ارائه کرد."],
       ["pragmatic","/præɡˈmætɪk/","پِرَگمَتیک","adjective","عمل‌گرا","dealing with problems in a practical way","We need a pragmatic solution.","به راه‌حلی عمل‌گرایانه نیاز داریم."],
-      ["resilient","/rɪˈzɪliənt/","ریزِیلیِنت","adjective","تاب‌آور","able to recover quickly from difficulties","The community proved resilient.","جامعه تاب‌آوری خود را نشان داد."]
+      ["resilient","/rɪˈzɪliənt/","ریزِیلیِنت","adjective","تاب‌آور","able to recover quickly from difficulties","The community proved resilient.","جامعه تاب‌آوری خود را نشان داد."],
       ["pervasive","/pərˈveɪsɪv/","پِروِیسیو","adjective","فراگیر","spreading throughout","Technology has a pervasive influence.","فناوری تأثیر فراگیری دارد."],
       ["scrupulous","/ˈskruːpjələs/","اِسکروپیولِس","adjective","بسیار دقیق و اصولی","very careful to do what is right","She is scrupulous about details.","او درباره جزئیات بسیار دقیق است."],
       ["exacerbate","/ɪɡˈzæsərbeɪt/","اِگزَسِربِیت","verb","تشدید کردن","to make a problem worse","Delays exacerbate the problem.","تأخیرها مشکل را تشدید می‌کنند."],
