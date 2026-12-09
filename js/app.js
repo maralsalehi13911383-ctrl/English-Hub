@@ -537,7 +537,7 @@ document.querySelectorAll(".navigation").forEach(navigation => {
     if (!link) return;
 
     event.preventDefault();
-    openPage(link.dataset.page);
+    window.openPage(link.dataset.page);
   });
 });
 
@@ -547,7 +547,7 @@ content.addEventListener("click", event => {
 
   if (!button) return;
 
-  openPage(button.dataset.open);
+  window.openPage(button.dataset.open);
 });
 
 // Start the application.
