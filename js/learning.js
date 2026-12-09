@@ -103,7 +103,7 @@
       ["successful","/səkˈsesfəl/","ساکسِسفُل","adjective","موفق","achieving what you wanted","The event was successful.","رویداد موفق بود."],
       ["advice","/ədˈvaɪs/","اَدوایس","noun","توصیه","an opinion about what someone should do","Can you give me some advice?","می‌توانی به من توصیه‌ای بکنی؟"],
       ["immediately","/ɪˈmiːdiətli/","ایمیدیِتلی","adverb","فوراً","without waiting","Please reply immediately.","لطفاً فوراً پاسخ بده."],
-      ["neighbour","/ˈneɪbər/","نِیبِر","noun","همسایه","a person who lives near you","Our neighbour is very friendly.","همسایه ما بسیار خوش‌برخورد است."],
+      ["repair","/rɪˈper/","ریپِر","verb","تعمیر کردن","to fix something that is broken","Can you repair this chair?","می‌توانی این صندلی را تعمیر کنی؟"],
       ["probably","/ˈprɑːbəbli/","پرابِبلی","adverb","احتمالاً","very likely","He will probably come later.","او احتمالاً بعداً می‌آید."]
     ],
     B1:[
@@ -323,7 +323,8 @@
     const synth=window.speechSynthesis;
     if(activeAudio){activeAudio.pause();activeAudio=null;}
     if(synth)try{synth.cancel();synth.resume();}catch(e){}
-    const u=typeof window.SpeechSynthesisUtterance==="function"?new SpeechSynthesisUtterance(phrase):{onstart:null,onend:null,onerror:null};
+    const hasNative=!!synth&&typeof window.SpeechSynthesisUtterance==="function";
+    const u=hasNative?new SpeechSynthesisUtterance(phrase):{onstart:null,onend:null,onerror:null};
     activeUtterance=u;u.__started=false;u.__finished=false;let fallbackStarted=false;
     const notify=(event,arg)=>{const fn=u["on"+event];if(typeof fn==="function")fn(arg||{});};
     const fallback=()=>{
@@ -336,11 +337,12 @@
       audio.onerror=()=>{u.__finished=true;notify("error",{error:"audio-failed"});};
       const p=audio.play();if(p&&p.catch)p.catch(()=>{u.__finished=true;notify("error",{error:"audio-blocked"});});
     };
-    if(!synth||typeof window.SpeechSynthesisUtterance!=="function"){fallback();return u;}
+    if(!hasNative){fallback();return u;}
     u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=1;u.volume=1;
-    u.onstart=()=>{u.__started=true;notify("start");};
-    u.onend=()=>{if(!fallbackStarted){u.__finished=true;notify("end");}};
-    u.onerror=e=>{if(!fallbackStarted)fallback();else notify("error",e);};
+    u.addEventListener("start",()=>{u.__started=true;});
+    u.addEventListener("end",()=>{u.__finished=true;});
+    u.addEventListener("error",()=>{if(!fallbackStarted)fallback();});
+    u.onstart=()=>notify("start");u.onend=()=>notify("end");u.onerror=()=>fallback();
     const launch=()=>{try{
       const voices=synth.getVoices()||[];const v=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
       synth.speak(u);setTimeout(()=>{if(!u.__started&&!u.__finished)fallback();},1800);
