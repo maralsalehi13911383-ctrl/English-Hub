@@ -16,7 +16,7 @@ for (const src of ["js/supabase.js", "js/auth.js", "js/app.js", "js/chat.js", "j
   assert.ok(bootstrap.includes(src), `bootstrap.js must load ${src}`);
 }
 assert.ok(bootstrap.includes("unpkg.com") && bootstrap.includes("cdn.jsdelivr.net"), "Supabase CDN fallback must be configured");
-for (const route of ["grammar", "vocabulary", "reading", "listening", "writing", "speaking", "tests", "placement", "progress", "profile"]) {
+for (const route of ["grammar", "vocabulary", "reading", "listening", "pronunciation", "writing", "speaking", "tests", "placement", "progress", "profile"]) {
   assert.ok(learning.includes("p===\"" + route + "\"") || learning.includes("p===\x27" + route + "\x27") || learning.includes("p === \x27" + route + "\x27"), "learning route missing: " + route);
 }
 assert.ok(learning.includes("window.openPage=function"), "learning.js must provide the page router");
@@ -37,6 +37,9 @@ console.log("English Hub static smoke checks passed.");
 
 assert.ok(learning.includes("const grammar=["), "CEFR grammar curriculum must be present");
 assert.ok(learning.includes("const words={"), "CEFR vocabulary banks must be present");
-assert.ok(learning.includes("speechSynthesis.speak"), "Audio playback must use browser speech synthesis");
+assert.ok(learning.includes("speechSynthesis") && learning.includes("synth.speak"), "Audio playback must use browser speech synthesis");
+assert.ok(learning.includes("voiceschanged"), "Audio playback must wait for device voices when needed");
+for (const word of ["hello", "experience", "confidence", "assess", "subsequent", "pervasive"]) assert.ok(learning.includes('["' + word + '"'), "Expanded CEFR vocabulary missing: " + word);
+assert.ok(html.includes('data-page="pronunciation"'), "Pronunciation section must be in the sidebar");
 assert.ok(learning.includes("const placement=["), "Placement assessment must be present");
 assert.ok(api.includes("writing_review") && api.includes("speaking_review"), "AI writing and speaking review must be supported");
