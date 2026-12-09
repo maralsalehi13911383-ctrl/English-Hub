@@ -104,7 +104,7 @@
       ["advice","/ədˈvaɪs/","اَدوایس","noun","توصیه","an opinion about what someone should do","Can you give me some advice?","می‌توانی به من توصیه‌ای بکنی؟"],
       ["immediately","/ɪˈmiːdiətli/","ایمیدیِتلی","adverb","فوراً","without waiting","Please reply immediately.","لطفاً فوراً پاسخ بده."],
       ["repair","/rɪˈper/","ریپِر","verb","تعمیر کردن","to fix something that is broken","Can you repair this chair?","می‌توانی این صندلی را تعمیر کنی؟"],
-      ["probably","/ˈprɑːbəbli/","پرابِبلی","adverb","احتمالاً","very likely","He will probably come later.","او احتمالاً بعداً می‌آید."]
+      ["patient","/ˈpeɪʃənt/","پِیشِنت","adjective","صبور","able to wait without becoming annoyed","Please be patient with yourself.","لطفاً با خودت صبور باش."]
     ],
     B1:[
       ["ambitious","/æmˈbɪʃəs/","اَمبیشِس","adjective","بلندپرواز","having a strong desire to succeed","She is an ambitious student.","او دانش‌آموزی بلندپرواز است."],
