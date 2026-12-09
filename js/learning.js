@@ -651,7 +651,7 @@
     const levels=["A1","A2","B1","B2","C1","C2"];
     const categories=Object.entries(topicVocabulary).map(([title,list])=>({title,list:[...list,...(topicVocabularyExtra[title]||[])]}));
     const toWord=w=>[w[0],w[6],w[5],w[7],w[1],w[2],w[3],w[4]];
-    const levelSlices={A1:[0,3],A2:[3,6],B1:[6,9],B2:[9,12],C1:[12,16],C2:[16,30]};
+    const levelSlices={B1:[0,5],B2:[5,10],C1:[0,5],C2:[5,10]};
     const topicTerms={
       "خانواده و روابط":["family","friend","relative","relationship","neighbour","colleague","generation","supportive","trust","argument","ancestor","sibling","guardian","household","affection","loyalty","companion"],
       "مدرسه و آموزش":["school","student","teacher","lesson","class","education","study","learn","exam","course","research","knowledge","academic","curriculum","scholar","lecture"],
@@ -685,9 +685,10 @@
       catch(e){status.textContent=e.message;}
     }
     function getWordsForCategory(category){
-      const [from,to]=levelSlices[selectedLevel];
-      const themed=category.list.slice(from,to).map(toWord);
       const levelBank=[...(words[selectedLevel]||[]),...(extraWords[selectedLevel]||[])];
+      let themed=[];
+      if(selectedLevel==="B1"||selectedLevel==="B2") themed=category.list.slice(...levelSlices[selectedLevel]).map(toWord);
+      if(selectedLevel==="C1"||selectedLevel==="C2") themed=(topicVocabularyExtra[category.title]||[]).slice(...levelSlices[selectedLevel]).map(toWord);
       const terms=topicTerms[category.title]||[];
       const matched=levelBank.filter(w=>{
         const hay=(w[0]+" "+w[4]+" "+w[5]).toLowerCase();
