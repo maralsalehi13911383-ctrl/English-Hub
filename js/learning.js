@@ -426,14 +426,30 @@
     const runId=++audioRunId;
     const synth=window.speechSynthesis;
     if(activeAudio){try{activeAudio.pause();activeAudio.currentTime=0;}catch(e){}activeAudio=null;}
-    // A conversation speaks one line after the previous line's onend event.
-    // Cancelling the speech queue here would cancel that previous utterance and
-    // recursively advance through every line without actually playing it.
     if(synth&&!handlers.keepQueue)try{synth.cancel();synth.resume();}catch(e){}
     const current=()=>runId===audioRunId;
     const notify=(event,arg={})=>{
       if(!current())return;
       if(typeof handlers[event]==="function")handlers[event](arg);
+    };
+    let fallbackStarted=false;
+    let started=false;
+    let startTimer=null;
+    const startRemote=(reason)=>{
+      if(!current()||fallbackStarted)return;
+      fallbackStarted=true;
+      if(startTimer)clearTimeout(startTimer);
+      if(synth)try{synth.cancel();}catch(e){}
+      activeUtterance=null;
+      const fallback=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(phrase.slice(0,180)));
+      activeAudio=fallback;
+      fallback.preload="auto";
+      fallback.playbackRate=Math.max(.7,Math.min(1.2,rate));
+      fallback.onplaying=()=>{started=true;notify("start");};
+      fallback.onended=()=>{if(!current())return;activeAudio=null;notify("end");};
+      fallback.onerror=()=>{if(!current())return;activeAudio=null;notify("error",{error:reason||"audio-failed",message:"صدای مرورگر و صدای جایگزین هر دو ناموفق بودند. اتصال اینترنت و اجازه پخش صدا را بررسی کن."});};
+      const p=fallback.play();
+      if(p&&p.catch)p.catch(()=>{if(current()){activeAudio=null;notify("error",{error:"audio-blocked",message:"مرورگر پخش صدای جایگزین را مسدود کرد. صفحه را تازه‌سازی کن و دوباره امتحان کن."});}});
     };
     const hasNative=!!synth&&typeof window.SpeechSynthesisUtterance==="function";
     if(hasNative){
@@ -443,47 +459,25 @@
       utterance.rate=Math.max(.55,Math.min(1.15,rate));
       utterance.pitch=Number.isFinite(handlers.pitch)?handlers.pitch:1;
       utterance.volume=1;
-      const voices=synth.getVoices();
-      const englishVoices=voices.filter(v=>/^en([-_]|$)/i.test(v.lang));
-      const preferredVoice=englishVoices.find(v=>/^en[-_]US/i.test(v.lang))||englishVoices.find(v=>/^en[-_]GB/i.test(v.lang))||englishVoices[0];
+      const englishVoices=synth.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+      const requested=Number.isInteger(handlers.voiceIndex)?Math.abs(handlers.voiceIndex)%Math.max(1,englishVoices.length):0;
+      const preferredVoice=englishVoices.length>1?englishVoices[requested]:englishVoices.find(v=>/^en[-_]US/i.test(v.lang))||englishVoices.find(v=>/^en[-_]GB/i.test(v.lang))||englishVoices[0];
       if(preferredVoice)utterance.voice=preferredVoice;
-      utterance.onstart=()=>notify("start");
-      utterance.onend=()=>{if(!current())return;activeUtterance=null;notify("end");};
-      utterance.onerror=(event)=>{
-        if(!current())return;
-        activeUtterance=null;
-        // Some browsers expose SpeechSynthesis but fail to provide a working voice.
-        // Retry with the remote TTS fallback instead of silently ending playback.
-        const fallback=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(phrase.slice(0,180)));
-        activeAudio=fallback;
-        fallback.playbackRate=Math.max(.7,Math.min(1.2,rate));
-        fallback.onplaying=()=>notify("start");
-        fallback.onended=()=>{if(!current())return;activeAudio=null;notify("end");};
-        fallback.onerror=()=>{if(!current())return;activeAudio=null;notify("error",{error:event.error||"speech-and-remote-audio-failed",message:"صدای مرورگر و صدای جایگزین هر دو ناموفق بودند."});};
-        const fallbackPromise=fallback.play();
-        if(fallbackPromise&&fallbackPromise.catch)fallbackPromise.catch(()=>{if(current()){activeAudio=null;notify("error",{error:"audio-blocked",message:"مرورگر پخش صدای جایگزین را مسدود کرد."});}});
-      };
-      // Start synchronously inside the user's click; do not defer until voiceschanged.
-      try{synth.resume();synth.speak(utterance);}
-      catch(error){activeUtterance=null;notify("error",{error:"speech-start-failed",message:error.message||"شروع پخش صدا ناموفق بود."});}
+      utterance.onstart=()=>{if(!current())return;started=true;if(startTimer)clearTimeout(startTimer);notify("start");};
+      utterance.onend=()=>{if(!current()||fallbackStarted)return;if(startTimer)clearTimeout(startTimer);activeUtterance=null;notify("end");};
+      utterance.onerror=(event)=>{if(!current()||fallbackStarted)return;startRemote(event.error||"speech-error");};
+      try{
+        synth.resume();
+        synth.speak(utterance);
+        // Some desktop browsers expose speechSynthesis but never start an utterance.
+        // Fall back to an audio stream instead of leaving the controls stuck forever.
+        startTimer=setTimeout(()=>{if(current()&&!started)startRemote("speech-start-timeout");},4000);
+      }catch(error){startRemote(error.message||"speech-start-failed");}
       return utterance;
     }
-    // Fallback only on browsers without Web Speech support.
-    const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(phrase.slice(0,180)));
-    activeAudio=audio;
-    audio.playbackRate=Math.max(.7,Math.min(1.2,rate));
-    audio.onplaying=()=>notify("start");
-    audio.onended=()=>{if(!current())return;activeAudio=null;notify("end");};
-    audio.onerror=()=>{if(!current())return;activeAudio=null;notify("error",{error:"audio-failed",message:"فایل صوتی از سرویس اینترنتی دریافت نشد."});};
-    const playPromise=audio.play();
-    if(playPromise&&playPromise.catch)playPromise.catch(error=>{
-      if(!current())return;
-      activeAudio=null;
-      notify("error",{error:"audio-blocked",message:"مرورگر پخش صدا را مسدود کرد. صفحه را یک بار تازه‌سازی کن و دوباره روی پخش بزن."});
-    });
-    return audio;
+    startRemote("speech-not-supported");
+    return activeAudio;
   }
-
   function pauseAudio(){
     const synth=window.speechSynthesis;
     if(synth&&synth.speaking&&!synth.paused)try{synth.pause();}catch(e){}
