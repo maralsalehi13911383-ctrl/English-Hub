@@ -317,7 +317,7 @@
     return j.answer;
   }
   function showFeedback(target,answer){target.innerHTML='<div class="learn-result feedback-block">'+esc(answer).replace(/\n/g,"<br>")+'</div>';}
-  function speak(text,rate=.9){
+  function speak(text,rate=.9,handlers={}){
     const phrase=String(text||"").trim();
     if(!phrase)throw new Error("متنی برای پخش وجود ندارد.");
     const synth=window.speechSynthesis;
@@ -327,7 +327,7 @@
     const u=hasNative?new SpeechSynthesisUtterance(phrase):{onstart:null,onend:null,onerror:null};
     activeUtterance=u;
     let started=false,finished=false,fallbackStarted=false;
-    const notify=(event,arg)=>{const fn=u["on"+event];if(typeof fn==="function")fn(arg||{});};
+    const notify=(event,arg)=>{const data=arg||{};const callback=handlers[event];if(typeof callback==="function")callback(data);const fn=u["on"+event];if(typeof fn==="function")fn(data);};
     const fallback=()=>{
       if(fallbackStarted||finished)return;
       fallbackStarted=true;
@@ -403,11 +403,8 @@
       function play(text){
         const status=$("#vocab-status");
         try{
-          const u=speak(text,.88);
+          speak(text,.88,{start:()=>status.textContent="🔊 صدا در حال پخش است…",end:()=>status.textContent="پخش تمام شد.",error:e=>status.textContent="پخش صدا ناموفق بود: "+(e.error||"خطای صوتی")});
           status.textContent="در حال آماده‌سازی صدای انگلیسی…";
-          u.onstart=()=>status.textContent="🔊 صدا در حال پخش است…";
-          u.onend=()=>status.textContent="پخش تمام شد.";
-          u.onerror=e=>status.textContent="پخش صدا ناموفق بود: "+(e.error||"خطای صوتی");
         }catch(e){status.textContent=e.message;}
       }
       bindAudio();
@@ -442,7 +439,7 @@
       const x=listeningSets[i];
       panel("شنیداری","ابتدا بدون دیدن متن گوش بده؛ امکان پخش آهسته، تکرار و شنیدن جمله‌به‌جمله وجود دارد.",'<div class="learn-card"><span class="learn-chip">'+x.level+' · تمرین '+(i+1)+' از '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>برای شروع دکمه پخش را بزن.</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش کامل</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته</button><button class="learn-btn secondary" id="listen-stop">توقف</button></div><div id="listen-status" class="learn-muted" aria-live="polite">آماده پخش</div><details><summary>نمایش متن و پخش جمله‌ای</summary><p class="learn-english">'+esc(x.text)+'</p>'+x.text.split(/(?<=[.!?])\\s+/).map((s,n)=>'<button class="learn-btn secondary" data-sentence="'+n+'">▶ جمله '+(n+1)+'</button>').join("")+'</details><button class="learn-btn" id="listen-quiz">شروع سؤال‌های شنیداری</button><button class="learn-btn secondary" id="listen-next">تمرین بعدی</button></div>');
       const status=$("#listen-status");
-      const play=(txt,rate)=>{try{status.textContent="در حال آماده‌سازی صدا…";const u=speak(txt,rate);u.onstart=()=>status.textContent="🔊 صدا در حال پخش است…";u.onend=()=>status.textContent="پخش تمام شد؛ حالا به سؤال‌ها پاسخ بده.";u.onerror=e=>status.textContent="خطای پخش صدا: "+(e.error||"نامشخص")+"؛ صدای دستگاه را بررسی کن.";}catch(e){status.textContent=e.message;}};
+      const play=(txt,rate)=>{try{status.textContent="در حال آماده‌سازی صدا…";speak(txt,rate,{start:()=>status.textContent="🔊 صدا در حال پخش است…",end:()=>status.textContent="پخش تمام شد؛ حالا به سؤال‌ها پاسخ بده.",error:e=>status.textContent="خطای پخش صدا: "+(e.error||"نامشخص")+"؛ صدای دستگاه یا اتصال اینترنت را بررسی کن."});}catch(e){status.textContent=e.message;}};
       $("#listen-play").onclick=()=>play(x.text,.92);$("#listen-slow").onclick=()=>play(x.text,.68);
       $("#listen-stop").onclick=()=>{window.speechSynthesis?.cancel();if(activeAudio){activeAudio.pause();activeAudio=null;}status.textContent="پخش متوقف شد."};
       document.querySelectorAll("[data-sentence]").forEach(b=>b.onclick=()=>play(x.text.split(/(?<=[.!?])\\s+/)[Number(b.dataset.sentence)],.82));
@@ -460,7 +457,7 @@
       {title:"تکیه کلمه و جمله",items:[["PHOtograph","/ˈfoʊtəɡræf/","عکس"],["phoTOgrapher","/fəˈtɑːɡrəfər/","عکاس"],["I WANT to learn English.","sentence stress","می‌خواهم انگلیسی یاد بگیرم."],["She bought a NEW phone.","sentence stress","او یک گوشی جدید خرید."]],tip:"بخش یا واژه مهم را برجسته‌تر ادا کن؛ همه هجاها به یک اندازه قوی نیستند."}
     ];
     function draw(){const d=drills[i];panel("تلفظ","به نمونه گوش بده و سپس با صدای بلند تکرار کن. این بخش صدای نمونه را پخش می‌کند؛ ارزیابی خودکار صدای زبان‌آموز هنوز فعال نیست.",'<div class="learn-card"><span class="learn-chip">تمرین '+(i+1)+' از '+drills.length+'</span><h3>'+esc(d.title)+'</h3><p>'+esc(d.tip)+'</p>'+d.items.map((w,n)=>'<div class="learn-question"><div class="vocab-word">'+esc(w[0])+'</div><p>'+esc(w[1])+' · '+esc(w[2])+'</p><button class="learn-btn" data-pron="'+n+'">🔊 شنیدن تلفظ</button></div>').join("")+'<div id="pron-status" class="learn-muted" aria-live="polite"></div><button class="learn-btn secondary" id="pron-prev">قبلی</button><button class="learn-btn" id="pron-next">تمرین بعدی</button></div>');
-      document.querySelectorAll("[data-pron]").forEach(b=>b.onclick=()=>{const w=d.items[Number(b.dataset.pron)][0];try{const u=speak(w,.78);$("#pron-status").textContent="در حال آماده‌سازی…";u.onstart=()=>$("#pron-status").textContent="🔊 در حال پخش: "+w;u.onend=()=>$("#pron-status").textContent="حالا خودت تکرار کن: "+w;u.onerror=e=>$("#pron-status").textContent="خطای پخش: "+(e.error||"نامشخص");}catch(e){$("#pron-status").textContent=e.message;}});
+      document.querySelectorAll("[data-pron]").forEach(b=>b.onclick=()=>{const w=d.items[Number(b.dataset.pron)][0];try{$("#pron-status").textContent="در حال آماده‌سازی…";speak(w,.78,{start:()=>$("#pron-status").textContent="🔊 در حال پخش: "+w,end:()=>$("#pron-status").textContent="حالا خودت تکرار کن: "+w,error:e=>$("#pron-status").textContent="خطای پخش: "+(e.error||"نامشخص")+"؛ اتصال اینترنت یا صدای مرورگر را بررسی کن."});}catch(e){$("#pron-status").textContent=e.message;}});
       $("#pron-prev").onclick=()=>{i=(i-1+drills.length)%drills.length;draw();};$("#pron-next").onclick=()=>{i=(i+1)%drills.length;draw();};
     }draw();
   }
