@@ -720,17 +720,20 @@
     }
     function getWordsForCategory(category){
       const levelBank=[...(words[selectedLevel]||[]),...(extraWords[selectedLevel]||[])];
-      // Only use words authored for the selected CEFR level. This prevents
-      // the same 20 shared topic words from appearing in A1, A2, B1, B2, C1 and C2.
       const terms=topicTerms[category.title.split(" (")[0]]||[];
-      const matched=levelBank.filter(w=>{
-        const hay=(w[0]+" "+w[4]+" "+w[5]).toLowerCase();
+      const matches=levelBank.filter(w=>{
+        const hay=(w[0]+" "+w[4]+" "+w[5]+" "+w[6]+" "+w[7]).toLowerCase();
         return terms.some(term=>hay.includes(term));
       });
+      // Keep the full topic list as a category-specific foundation so a weak
+      // keyword match cannot leave a category with only one or two entries.
+      // Add level-bank matches first, then fill with the topic vocabulary.
+      const topic=(category.list||[]).map(toWord);
+      const combined=[...matches,...topic];
       const seen=new Set();
-      return matched.filter(w=>{
-        const key=w[0].toLowerCase();
-        if(seen.has(key))return false;
+      return combined.filter(w=>{
+        const key=String(w[0]||"").toLowerCase();
+        if(!key||seen.has(key))return false;
         seen.add(key);return true;
       });
     }
