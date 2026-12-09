@@ -9,10 +9,13 @@ const auth = read("js/auth.js");
 const app = read("js/app.js");
 const schema = read("supabase/migrations/001_core_learning_schema.sql");
 const api = read("api/chat.js");
+const bootstrap = read("js/bootstrap.js");
 
+assert.ok(html.includes("js/bootstrap.js"), "index.html must load the app bootstrap");
 for (const src of ["js/supabase.js", "js/auth.js", "js/app.js", "js/chat.js", "js/learning.js"]) {
-  assert.ok(html.includes(src), `index.html must load ${src}`);
+  assert.ok(bootstrap.includes(src), `bootstrap.js must load ${src}`);
 }
+assert.ok(bootstrap.includes("unpkg.com") && bootstrap.includes("cdn.jsdelivr.net"), "Supabase CDN fallback must be configured");
 for (const route of ["grammar", "vocabulary", "reading", "listening", "writing", "speaking", "tests", "placement", "progress", "profile"]) {
   assert.ok(learning.includes(`p==='${route}'`) || learning.includes(`p === '${route}'`), `learning route missing: ${route}`);
 }
@@ -25,8 +28,8 @@ for (const table of ["profiles", "chat_conversations", "chat_messages", "lesson_
 for (const table of ["chat_conversations", "chat_messages"]) {
   assert.ok(chat.includes(table), `chat history must use ${table}`);
 }
-assert.ok(chat.includes("data-page=\\"chat-history\\""), "chat history navigation must be registered");
-assert.ok(auth.includes("signInWithOAuth"), "Google OAuth handler must exist");
+assert.ok(chat.includes('dataset.page = "chat-history"'), "chat history navigation must be registered");
+assert.ok(app.includes("signInWithOAuth"), "Google OAuth handler must exist");
 assert.ok(auth.includes("signInWithPassword"), "email/password login handler must exist");
 assert.ok(api.includes("process.env.GAPGPT_API_KEY"), "AI API key must be read from server environment");
 assert.ok(api.includes("https://api.gapgpt.app/v1/chat/completions"), "GapGPT endpoint must be configured");
