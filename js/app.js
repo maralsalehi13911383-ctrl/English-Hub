@@ -309,6 +309,9 @@ const googleLoginButton = document.getElementById("google-login-button");
 
 googleLoginButton.addEventListener("click", async () => {
   try {
+    if (!window.supabaseClient) {
+      throw new Error("اتصال Supabase برقرار نیست. بارگذاری کتابخانه ناموفق بوده است.");
+    }
     googleLoginButton.disabled = true;
     showMessage("در حال انتقال به صفحه ورود گوگل...", "success");
 
@@ -381,6 +384,10 @@ switchButton.addEventListener("click", () => {
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
 
+  if (!window.supabaseClient) {
+    showMessage("اتصال پایگاه داده برقرار نیست. لطفاً چند لحظه بعد صفحه را تازه‌سازی کن.");
+    return;
+  }
   authSubmit.disabled = true;
   showMessage("");
 
