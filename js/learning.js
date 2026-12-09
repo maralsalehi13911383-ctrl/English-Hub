@@ -469,7 +469,7 @@
       if(index>=lines.length){status.textContent="مکالمه تمام شد؛ حالا به سؤال‌ها پاسخ بده. / Conversation finished.";if(onComplete)onComplete();return;}
       const line=lines[index];
       status.textContent=line[0]+" is speaking…";
-      speak(line[1],rate,{voiceIndex:index%2,pitch:index%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0]+" / در حال پخش…",end:()=>{index++;next();},error:e=>status.textContent="خطای پخش: "+(e.error||"نامشخص")});
+      speak(line[1],rate,{voiceIndex:index%2,pitch:index%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0]+" / در حال پخش…",end:()=>{index++;next();},error:e=>{status.textContent="خطای پخش: "+(e.error||"نامشخص");if(onComplete)onComplete();}});
     };next();
   }
 
@@ -621,7 +621,8 @@
       ["What should robust evaluation combine?",["A single score — فقط یک امتیاز","Numerical indicators and contextual evidence — شاخص عددی و شواهد زمینه‌ای","Opinions without data — نظر بدون داده"],1,"جمله پایانی دو نوع شواهد را کنار هم قرار می‌دهد."]
     ]}
   ];
-  function readingPage(){
+  async function readingPage(){
+    await loadLevel();
     window.__ehPage="reading";
     let index=Math.max(0,readingSets.findIndex(x=>x.level===userLevel));
     function draw(){
