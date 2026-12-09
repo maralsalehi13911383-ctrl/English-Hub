@@ -479,7 +479,7 @@
       if(index>=lines.length){status.textContent="مکالمه تمام شد؛ حالا به سؤال‌ها پاسخ بده. / Conversation finished.";if(onComplete)onComplete();return;}
       const line=lines[index];
       status.textContent=line[0]+" is speaking…";
-      speak(line[1],rate,{voiceIndex:index%2,pitch:index%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0]+" / در حال پخش…",end:()=>{index++;next();},error:e=>{status.textContent="خطای پخش: "+(e.error||"نامشخص")+" / Audio playback failed.";if(onComplete)onComplete();}});
+      speak(line[1],rate,{voiceIndex:index%2,pitch:index%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0]+" / در حال پخش…",end:()=>{index++;next();},error:e=>{status.textContent="خطای پخش: "+(e.error||"نامشخص")+" / Audio playback failed. روی «پخش مجدد» بزن یا متن مکالمه را باز کن.";}});
     };next();
   }
 
