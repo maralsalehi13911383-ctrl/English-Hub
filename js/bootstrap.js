@@ -1,5 +1,5 @@
 (() => {
-  const version = "20261209-6";
+  const version = "20261209-5";
   const sources = [
     "https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js",
     "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"
