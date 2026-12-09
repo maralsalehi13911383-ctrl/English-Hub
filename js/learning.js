@@ -398,7 +398,10 @@
     const runId=++audioRunId;
     const synth=window.speechSynthesis;
     if(activeAudio){try{activeAudio.pause();activeAudio.currentTime=0;}catch(e){}activeAudio=null;}
-    if(synth)try{synth.cancel();synth.resume();}catch(e){}
+    // A conversation speaks one line after the previous line's onend event.
+    // Cancelling the speech queue here would cancel that previous utterance and
+    // recursively advance through every line without actually playing it.
+    if(synth&&!handlers.keepQueue)try{synth.cancel();synth.resume();}catch(e){}
     const current=()=>runId===audioRunId;
     const notify=(event,arg={})=>{
       if(!current())return;
@@ -460,7 +463,7 @@
       if(index>=lines.length){status.textContent="مکالمه تمام شد؛ حالا به سؤال‌ها پاسخ بده. / Conversation finished.";if(onComplete)onComplete();return;}
       const line=lines[index];
       status.textContent=line[0]+" is speaking…";
-      speak(line[1],rate,{voiceIndex:index%2,pitch:index%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0]+" / در حال پخش…",end:()=>{index++;next();},error:e=>{status.textContent="خطای پخش: "+(e.error||"نامشخص")+" / Audio playback failed. روی «پخش مجدد» بزن یا متن مکالمه را باز کن.";}});
+      speak(line[1],rate,{keepQueue:true,voiceIndex:index%2,pitch:index%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0]+" / در حال پخش…",end:()=>{index++;next();},error:e=>{status.textContent="خطای پخش: "+(e.error||"نامشخص")+" / Audio playback failed. روی «پخش مجدد» بزن یا متن مکالمه را باز کن.";}});
     };next();
   }
 
