@@ -16,7 +16,7 @@ for (const src of ["js/supabase.js", "js/auth.js", "js/app.js", "js/chat.js", "j
   assert.ok(bootstrap.includes(src), `bootstrap.js must load ${src}`);
 }
 assert.ok(bootstrap.includes("unpkg.com") && bootstrap.includes("cdn.jsdelivr.net"), "Supabase CDN fallback must be configured");
-for (const route of ["grammar", "vocabulary", "reading", "listening", "writing", "speaking", "tests", "placement", "progress", "profile"]) {
+for (const route of ["grammar", "vocabulary", "reading", "listening", "pronunciation", "writing", "speaking", "tests", "placement", "progress", "profile"]) {
   assert.ok(learning.includes("p===\"" + route + "\"") || learning.includes("p===\x27" + route + "\x27") || learning.includes("p === \x27" + route + "\x27"), "learning route missing: " + route);
 }
 assert.ok(learning.includes("window.openPage=function"), "learning.js must provide the page router");
@@ -40,3 +40,6 @@ assert.ok(learning.includes("const words={"), "CEFR vocabulary banks must be pre
 assert.ok(learning.includes("speechSynthesis.speak"), "Audio playback must use browser speech synthesis");
 assert.ok(learning.includes("const placement=["), "Placement assessment must be present");
 assert.ok(api.includes("writing_review") && api.includes("speaking_review"), "AI writing and speaking review must be supported");
+
+assert.ok(learning.includes("translate.google.com/translate_tts"), "Audio fallback must be configured");
+assert.ok(learning.includes("function pronunciationPage"), "Pronunciation practice must be present");
