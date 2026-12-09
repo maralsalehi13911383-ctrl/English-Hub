@@ -684,9 +684,8 @@
     const levels=["A1","A2","B1","B2","C1","C2"];
     const categories=Object.entries(topicVocabulary).map(([title,list])=>({title,list:[...list,...(topicVocabularyExtra[title]||[])]}));
     const toWord=w=>[w[0],w[6],w[5],w[7],w[1],w[2],w[3],w[4]];
-    // Keep the complete topic bank available at every CEFR level.
-    // Level-specific words are added from the matching CEFR bank below.
-    const levelSlices={};
+    // Vocabulary is sourced from the selected CEFR bank only.
+    // Shared topic lists are deliberately not injected into every level.
     const topicTerms={
       "خانواده و روابط":["family","friend","relative","relationship","neighbour","colleague","generation","supportive","trust","argument","ancestor","sibling","guardian","household","affection","loyalty","companion","invite","invitation","bond","acquaintance","care","kind"],
       "مدرسه و آموزش":["school","student","teacher","lesson","class","education","study","learn","exam","course","research","knowledge","academic","curriculum","scholar","lecture","homework","answer","question","assignment","scholarship","deadline","revise","concentrate","qualification","comprehension","important"],
@@ -721,17 +720,15 @@
     }
     function getWordsForCategory(category){
       const levelBank=[...(words[selectedLevel]||[]),...(extraWords[selectedLevel]||[])];
-      // The shared topic vocabulary must not be split into tiny five-word
-      // slices: every topic is available at every level, then level-bank
-      // matches supplement it with vocabulary from the selected CEFR band.
-      const themed=category.list.map(toWord);
+      // Only use words authored for the selected CEFR level. This prevents
+      // the same 20 shared topic words from appearing in A1, A2, B1, B2, C1 and C2.
       const terms=topicTerms[category.title.split(" (")[0]]||[];
       const matched=levelBank.filter(w=>{
         const hay=(w[0]+" "+w[4]+" "+w[5]).toLowerCase();
         return terms.some(term=>hay.includes(term));
       });
       const seen=new Set();
-      return [...themed,...matched].filter(w=>{
+      return matched.filter(w=>{
         const key=w[0].toLowerCase();
         if(seen.has(key))return false;
         seen.add(key);return true;
