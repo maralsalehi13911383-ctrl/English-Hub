@@ -37,7 +37,7 @@ console.log("English Hub static smoke checks passed.");
 
 assert.ok(learning.includes("const grammar=["), "CEFR grammar curriculum must be present");
 assert.ok(learning.includes("const words={"), "CEFR vocabulary banks must be present");
-assert.ok(learning.includes("speechSynthesis.speak"), "Audio playback must use browser speech synthesis");
+assert.ok(learning.includes("synth.speak(u)"), "Audio playback must use browser speech synthesis");
 assert.ok(learning.includes("const placement=["), "Placement assessment must be present");
 assert.ok(api.includes("writing_review") && api.includes("speaking_review"), "AI writing and speaking review must be supported");
 
