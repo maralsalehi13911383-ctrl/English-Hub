@@ -275,25 +275,91 @@
     ["Not only ___ late, but he also forgot the documents.",["he was","was he","he is","is he"],1,"پس از Not only در ابتدای جمله، وارونگی رخ می‌دهد."]
   ];
   const listeningSets=[
-    {title:"Daily routine",level:"A1",text:"I usually wake up at seven o'clock. I have breakfast with my family and then I walk to school. My classes start at eight.",qs:[["What time does the speaker usually wake up?",["At six","At seven","At eight"],1,"او می‌گوید ساعت هفت بیدار می‌شود."],["How does the speaker go to school?",["By bus","By car","On foot"],2,"walk to school یعنی پیاده به مدرسه رفتن."]]},
-    {title:"A change of plans",level:"B1",text:"We had planned to have a picnic on Saturday, but the weather forecast said it would rain heavily. Instead, we booked a table at a small restaurant near the station.",qs:[["Why did they change their plan?",["Someone was ill","Heavy rain was expected","The restaurant was closed"],1,"دلیل تغییر برنامه، پیش‌بینی باران شدید بود."],["Where did they book a table?",["Near the station","At the park","At home"],0,"رستوران نزدیک ایستگاه بود."]]},
-    {title:"A busy morning",level:"A1",text:"Tom gets up at six thirty. He takes a shower, eats eggs for breakfast, and leaves home at seven thirty. He walks to the bus stop with his sister.",qs:[["What time does Tom get up?",["Six thirty","Seven thirty","Eight"],0,"تام ساعت شش و نیم بیدار می‌شود."],["Who walks with Tom?",["His brother","His sister","His friend"],1,"او با خواهرش تا ایستگاه می‌رود."]]},
-    {title:"Planning a weekend",level:"A2",text:"Mina wanted to visit a museum on Saturday, but she discovered that it was closed. She checked the website and found an art exhibition that opened on Sunday afternoon.",qs:[["Why couldn't Mina visit the museum on Saturday?",["It was closed","She was ill","It was too far"],0,"موزه شنبه تعطیل بود."],["When does the exhibition open?",["Saturday morning","Sunday afternoon","Monday evening"],1,"نمایشگاه یکشنبه بعدازظهر باز می‌شود."]]},
-    {title:"Learning a new skill",level:"B1",text:"When Daniel started learning to code, he found it difficult to understand basic concepts. Instead of giving up, he divided each problem into smaller tasks and practised for thirty minutes every day. After a few months, he became more confident.",qs:[["What did Daniel do when coding felt difficult?",["He stopped studying","He broke problems into smaller tasks","He changed his teacher"],1,"او مسئله‌ها را به کارهای کوچک‌تر تقسیم کرد."],["What changed after a few months?",["He became more confident","He forgot the basics","He stopped practising"],0,"بعد از چند ماه اعتمادبه‌نفس بیشتری پیدا کرد."]]},
-    {title:"A community project",level:"B2",text:"The local council has introduced a project to reduce food waste. Restaurants can donate unused meals to community centres, where volunteers distribute them to families. The organisers say the programme will be evaluated after six months.",qs:[["What is the main aim of the project?",["To increase restaurant profits","To reduce food waste","To build more restaurants"],1,"هدف اصلی کاهش دورریز غذاست."],["When will the programme be evaluated?",["After six months","After one year","Every week"],0,"پس از شش ماه ارزیابی می‌شود."]]},
-    {title:"The value of curiosity",level:"C1",text:"Curiosity is often treated as a personal trait, yet it can also be cultivated through deliberate habits. Asking precise questions, examining unfamiliar viewpoints, and remaining open to contradictory evidence can deepen understanding. Intellectual humility is essential because confidence should never replace careful investigation.",qs:[["How can curiosity be developed?",["By avoiding unfamiliar ideas","Through deliberate habits and questioning","By accepting every claim"],1,"کنجکاوی با عادت‌های آگاهانه و پرسشگری پرورش می‌یابد."],["What should confidence not replace?",["Careful investigation","Open discussion","Creative thinking"],0,"اعتمادبه‌نفس نباید جای بررسی دقیق را بگیرد."]]},
-    {title:"A helpful neighbour",level:"A2",text:"Last week, our new neighbour moved into the flat next door. She was carrying several boxes, so my brother and I offered to help. After we finished, she invited us in for tea.",qs:[["Why did they help their neighbour?",["She was carrying boxes","She had lost her keys","She needed a taxi"],0,"She was carrying several boxes."],["What did she do after they helped?",["She went shopping","She invited them for tea","She called a friend"],1,"She invited them in for tea."]]},
-    {title:"A useful invention",level:"B2",text:"Many inventions begin with a simple observation. A designer notices a problem in everyday life and tries to develop a practical solution. However, a successful invention must be reliable, affordable, and easy for people to use.",qs:[["How do many inventions begin?",["With a simple observation","With a large company","With expensive materials"],0,"They begin with a simple observation."],["What qualities should a successful invention have?",["It should be complicated","It should be reliable and affordable","It should be difficult to use"],1,"It should be reliable and affordable."]]},
-    {title:"The limits of prediction",level:"C2",text:"Although predictive models can reveal patterns that would otherwise remain obscure, their conclusions are only as dependable as the assumptions and evidence on which they rest. Responsible interpretation therefore requires scrutiny of uncertainty, potential bias, and the context in which the data were collected.",qs:[["What determines how dependable model conclusions are?",["The popularity of the model","The assumptions and evidence behind them","The length of the report"],1,"Their assumptions and evidence determine reliability."],["What should responsible interpretation examine?",["Only the final prediction","Uncertainty, bias, and data context","The model's appearance"],1,"It should examine uncertainty, bias, and context."]]}
+    {title:"At the café",level:"A1",lines:[
+      ["Emma","Hi, Daniel. Is this seat free?"],["Daniel","Yes, of course. Are you waiting for someone?"],
+      ["Emma","I am meeting my sister, but her bus is late."],["Daniel","Would you like to order something while you wait?"],
+      ["Emma","Yes, please. Can I have a cup of tea and a cheese sandwich?"],["Daniel","Good choice. I usually get coffee here. It is very good."],
+      ["Emma","Do you come here often?"],["Daniel","Almost every Friday. It is quiet, and the staff are friendly."],
+      ["Emma","Oh, there is my sister. Thanks for the conversation!"],["Daniel","You are welcome. Enjoy your afternoon!"]
+    ],qs:[
+      ["Why is Emma waiting?",["Her sister is late — خواهرش دیر کرده","Her friend is working — دوستش سر کار است","Her bus is late — اتوبوس خودش دیر کرده"],0,"اتوبوس خواهر Emma دیر کرده است."],
+      ["What does Emma order?",["Coffee and cake — قهوه و کیک","Tea and a cheese sandwich — چای و ساندویچ پنیر","Juice and salad — آبمیوه و سالاد"],1,"او چای و ساندویچ پنیر سفارش می‌دهد."],
+      ["What does Daniel usually drink?",["Tea — چای","Juice — آبمیوه","Coffee — قهوه"],2,"Daniel معمولاً قهوه می‌گیرد."],
+      ["When does Daniel visit the café?",["Every Friday — هر جمعه","Every Monday — هر دوشنبه","Every evening — هر عصر"],0,"او تقریباً هر جمعه به کافه می‌آید."]
+    ]},
+    {title:"Making weekend plans",level:"A2",lines:[
+      ["Lily","Have you decided what to do this weekend?"],["Sam","Not yet. I wanted to go hiking, but it may rain on Saturday."],
+      ["Lily","We could visit the science museum. There is a new exhibition about space."],["Sam","That sounds interesting. Is it open on Sunday?"],
+      ["Lily","Yes. It opens at ten, and the guided tour starts at eleven thirty."],["Sam","How much are the tickets?"],
+      ["Lily","Students pay half price, but we need our school cards."],["Sam","I will bring mine. Shall we meet outside at half past ten?"],
+      ["Lily","Perfect. We can have lunch nearby after the tour."],["Sam","I will check the bus times and message you tonight."]
+    ],qs:[
+      ["Why does Sam change his original plan?",["Rain is expected — انتظار باران می‌رود","He has homework — تکلیف دارد","The trail is closed — مسیر بسته است"],0,"احتمال باران برنامه پیاده‌روی را تغییر می‌دهد."],
+      ["What is the exhibition about?",["Ancient history — تاریخ باستان","Space — فضا","Modern art — هنر مدرن"],1,"نمایشگاه درباره فضاست."],
+      ["When does the guided tour start?",["At ten — ساعت ده","At ten thirty — ده و نیم","At eleven thirty — یازده و نیم"],2,"تور ساعت ۱۱:۳۰ شروع می‌شود."],
+      ["What will Sam do tonight?",["Buy lunch — ناهار بخرد","Check the bus times — زمان اتوبوس را بررسی کند","Visit the museum — به موزه برود"],1,"او زمان اتوبوس‌ها را بررسی می‌کند."]
+    ]},
+    {title:"A school project",level:"B1",lines:[
+      ["Nora","We need to finish our presentation about renewable energy by Thursday."],["Alex","I collected information about solar and wind power, but I am not sure how to organise it."],
+      ["Nora","Let's explain why clean energy matters, then compare the two sources."],["Alex","Solar panels work well in sunny areas, while wind turbines need steady wind."],
+      ["Nora","We should mention disadvantages too. Solar panels can be expensive to install."],["Alex","Wind farms may affect the landscape and produce noise for nearby residents."],
+      ["Nora","I can create the slides if you prepare a comparison chart."],["Alex","I will do that tonight. We should include reliable sources."],
+      ["Nora","Let's meet in the library tomorrow to practise and check the timing."],["Alex","Good idea. I think we can make the presentation clear and balanced."]
+    ],qs:[
+      ["What is the deadline?",["Wednesday — چهارشنبه","Thursday — پنجشنبه","Friday — جمعه"],1,"مهلت ارائه پنجشنبه است."],
+      ["What will Nora prepare?",["The slides — اسلایدها","The chart — نمودار","The source list — منابع"],0,"Nora اسلایدها را آماده می‌کند."],
+      ["What is one disadvantage of solar panels?",["They need steady wind — باد ثابت لازم دارند","They are expensive to install — نصبشان گران است","They make too much noise — صدای زیادی دارند"],1,"هزینه نصب پنل‌های خورشیدی بالاست."],
+      ["Where will they meet?",["At the library — کتابخانه","At a café — کافه","At the school gate — جلوی مدرسه"],0,"قرار است در کتابخانه تمرین کنند."]
+    ]},
+    {title:"A job interview",level:"B2",lines:[
+      ["Interviewer","Good morning, Priya. What attracted you to this position?"],["Priya","It combines problem solving with teamwork, and I enjoy learning new technologies."],
+      ["Interviewer","Can you describe a difficult project you worked on?"],["Priya","Our team had a tight deadline. I divided the work into smaller tasks and arranged short check-ins."],
+      ["Interviewer","How did you handle disagreements?"],["Priya","I encouraged everyone to explain their concerns. We compared the evidence and chose a solution that met our goals."],
+      ["Interviewer","What skill would you like to develop?"],["Priya","I want to improve my presentation skills, especially when explaining technical ideas to non-experts."],
+      ["Interviewer","Do you have any questions about the team?"],["Priya","How does the team share feedback and support professional development?"],
+      ["Interviewer","We hold monthly reviews and offer training. We will be in touch next week."]
+    ],qs:[
+      ["Why is Priya interested in the position?",["It combines problem solving and teamwork — ترکیب حل مسئله و کار تیمی","It requires no learning — نیازی به یادگیری ندارد","It is close to home — نزدیک خانه است"],0,"او از ترکیب حل مسئله و کار تیمی خوشش می‌آید."],
+      ["How did she manage the deadline?",["She worked alone — تنها کار کرد","She divided work into smaller tasks — کار را خرد کرد","She changed the deadline — مهلت را تغییر داد"],1,"او کار را به وظایف کوچک تقسیم کرد."],
+      ["How did the team resolve disagreements?",["By ignoring concerns — نادیده گرفتن نگرانی‌ها","By comparing evidence and goals — مقایسه شواهد و اهداف","By voting without discussion — رأی‌گیری بدون بحث"],1,"آن‌ها نگرانی‌ها و شواهد را بررسی کردند."],
+      ["Which skill does Priya want to improve?",["Presentation skills — مهارت ارائه","Programming speed — سرعت برنامه‌نویسی","Time management — مدیریت زمان"],0,"او می‌خواهد مهارت ارائه را بهتر کند."]
+    ]},
+    {title:"Designing a sustainable city",level:"C1",lines:[
+      ["Maya","The city is growing rapidly, but our transport system has not kept pace with the population."],["Owen","Expanding roads alone could encourage more driving and make congestion worse."],
+      ["Maya","We should prioritise reliable public transport, safe cycling routes, and walkable neighbourhoods."],["Owen","That could improve public health, although the initial investment would be substantial."],
+      ["Maya","We should compare those costs with the long-term effects of pollution, traffic injuries, and lost working hours."],["Owen","We also need to consult residents. A plan may not work for people with limited mobility."],
+      ["Maya","Accessibility should be part of the design from the beginning, not added as an afterthought."],["Owen","We could test the idea in one district and collect feedback before expanding it."],
+      ["Maya","A pilot programme would help us identify unexpected problems."],["Owen","Then our proposal needs measurable targets, a realistic budget, and a clear evaluation plan."]
+    ],qs:[
+      ["What is the concern about expanding roads?",["It may increase driving and congestion — ممکن است رانندگی و ترافیک را بیشتر کند","It reduces pollution immediately — فوراً آلودگی را کم می‌کند","It improves every bus route — همه مسیرهای اتوبوس را بهتر می‌کند"],0,"Owen درباره افزایش رانندگی و ترافیک هشدار می‌دهد."],
+      ["Why consult residents with limited mobility?",["Their needs must be considered — نیازهایشان باید در نظر گرفته شود","They should avoid transport — باید از حمل‌ونقل دوری کنند","They do not use public spaces — از فضاهای عمومی استفاده نمی‌کنند"],0,"او بر دسترس‌پذیری برای همه تأکید دارد."],
+      ["What is the purpose of a pilot programme?",["To test the plan and find problems — آزمایش طرح و یافتن مشکلات","To avoid feedback — جلوگیری از بازخورد","To replace the budget — جایگزینی بودجه"],0,"طرح آزمایشی مشکلات احتمالی را روشن می‌کند."],
+      ["What should the proposal include?",["Only attractive images — فقط تصاویر زیبا","Targets, budget, and evaluation — هدف، بودجه و ارزیابی","A promise without evidence — وعده بدون شواهد"],1,"سه مورد در جمله پایانی ذکر می‌شوند."]
+    ]},
+    {title:"Research and reliable evidence",level:"C2",lines:[
+      ["Dr. Lee","The preliminary results look promising, but I would hesitate to draw a firm conclusion from such a small sample."],["Professor Grant","That is sensible. A noticeable pattern does not necessarily establish a meaningful effect."],
+      ["Dr. Lee","We should examine how participants were recruited. The sample may overrepresent people already interested in the subject."],["Professor Grant","Exactly. That would introduce selection bias and limit how widely we can generalise the findings."],
+      ["Dr. Lee","I suggest repeating the study with a more diverse group and publishing the method in advance."],["Professor Grant","Pre-registration helps distinguish planned analyses from explanations developed after seeing the results."],
+      ["Dr. Lee","We should report uncertainty intervals. A single average could conceal substantial variation."],["Professor Grant","Transparency will clarify precisely what the findings can and cannot support."],
+      ["Dr. Lee","Our report should separate observed results, limitations, and questions requiring further investigation."],["Professor Grant","Strong research is not about sounding certain; it is about matching claims to evidence."]
+    ],qs:[
+      ["Why is Dr. Lee cautious?",["The sample is small — نمونه کوچک است","The report is too long — گزارش طولانی است","The topic is unimportant — موضوع بی‌اهمیت است"],0,"او به اندازه کوچک نمونه اشاره می‌کند."],
+      ["What could cause selection bias?",["Recruiting people already interested — انتخاب افراد علاقه‌مند از قبل","Publishing the method — انتشار روش","Reporting uncertainty — گزارش عدم قطعیت"],0,"نمونه ممکن است افراد علاقه‌مند را بیش از حد شامل شود."],
+      ["What is the purpose of pre-registration?",["To hide the method — پنهان کردن روش","To distinguish planned analyses from later explanations — تمایز تحلیل‌های از پیش تعیین‌شده","To guarantee positive results — تضمین نتیجه مثبت"],1,"ثبت قبلی تحلیل‌های برنامه‌ریزی‌شده را مشخص می‌کند."],
+      ["What is the central message?",["Confidence matters more than evidence — قطعیت مهم‌تر از شواهد است","Claims should match evidence — ادعاها باید با شواهد هماهنگ باشند","Research should avoid limitations — پژوهش نباید محدودیت داشته باشد"],1,"جمله پایانی بر هماهنگی ادعا و شواهد تأکید دارد."]
+    ]}
   ];
 
   let userLevel=localStorage.getItem("eh_level")||"B1";
   let activeUtterance=null;
   let activeAudio=null;
   let audioRunId=0;
+  const bilingualTitles={"مکالمه":"Speaking","گرامر":"Grammar","واژگان":"Vocabulary","درک مطلب":"Reading","شنیداری":"Listening","تلفظ":"Pronunciation","نوشتن":"Writing","کارگاه نوشتن":"Writing Workshop","آزمون‌ها":"Tests","آزمون جامع گرامر":"Grammar Test","آزمون تعیین سطح (Placement Test) CEFR":"CEFR Placement Test","پیشرفت من":"My Progress","پروفایل من":"My Profile","سؤال‌های شنیداری":"Listening Questions","سؤال‌های درک مطلب":"Reading Questions","تمرین مکالمه و پاسخ آزاد":"Speaking Practice","تمرین تلفظ":"Pronunciation Practice"};
   function panel(title,intro,html){
-    $("#page-heading").textContent=title;$("#current-section").textContent=title;
-    $(".content-grid").innerHTML='<section class="learn-panel"><h2>'+esc(title)+'</h2><p class="learn-muted">'+esc(intro||"")+'</p>'+html+'</section>';
+    const english=bilingualTitles[title]||"";
+    const displayTitle=english?title+" ("+english+")":title;
+    $("#page-heading").textContent=displayTitle;$("#current-section").textContent=displayTitle;
+    $(".content-grid").innerHTML='<section class="learn-panel"><h2>'+esc(displayTitle)+'</h2><p class="learn-muted">'+esc(intro||"")+'</p>'+html+'</section>';
     $(".welcome-section").style.display="none";$(".stats-grid").style.display="none";
     document.querySelectorAll(".nav-link").forEach(a=>a.classList.toggle("active",a.dataset.page===window.__ehPage));
   }
@@ -371,7 +437,7 @@
       playChunk();
     };
     if(!hasNative){fallback();return u;}
-    u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=1;u.volume=1;
+    u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=Number.isFinite(handlers.pitch)?handlers.pitch:1;u.volume=1;
     u.addEventListener("start",()=>{if(!current()||fallbackStarted)return;started=true;if(launchTimer)clearTimeout(launchTimer);notify("start");});
     u.addEventListener("end",()=>{if(!current()||fallbackStarted)return;finished=true;if(launchTimer)clearTimeout(launchTimer);activeUtterance=null;notify("end");});
     u.addEventListener("error",event=>{if(current()&&!fallbackStarted&&!finished)fallback();});
@@ -379,7 +445,9 @@
       if(!current()||finished||fallbackStarted)return;
       try{
         const voices=synth.getVoices()||[];
-        const voice=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));
+        const englishVoices=voices.filter(x=>/^en/i.test(x.lang));
+        const voicePool=englishVoices.length?englishVoices:voices;
+        const voice=voicePool.length?voicePool[(Number(handlers.voiceIndex)||0)%voicePool.length]:null;
         if(voice)u.voice=voice;
         synth.resume();
         synth.speak(u);
@@ -395,14 +463,24 @@
     return u;
   }
 
+  function playConversation(lines,rate,status,onComplete){
+    stopAudio();let index=0;
+    const next=()=>{
+      if(index>=lines.length){status.textContent="مکالمه تمام شد؛ حالا به سؤال‌ها پاسخ بده. / Conversation finished.";if(onComplete)onComplete();return;}
+      const line=lines[index];
+      status.textContent=line[0]+" is speaking…";
+      speak(line[1],rate,{voiceIndex:index%2,pitch:index%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0]+" / در حال پخش…",end:()=>{index++;next();},error:e=>{status.textContent="خطای پخش: "+(e.error||"نامشخص");if(onComplete)onComplete();}});
+    };next();
+  }
+
   async function grammarPage(){
     await loadLevel();
     window.__ehPage="grammar";
     const list=grammar.filter(g=>levels.indexOf(g[1])<=levels.indexOf(userLevel));
-    panel("گرامر","مسیر جامع گرامر از A1 تا C1؛ درس‌ها بر اساس سطح تعیین‌شده مرتب شده‌اند.",'<p>سطح فعلی: <b>'+userLevel+' — '+levelNames[userLevel]+'</b></p><div class="learn-grid">'+list.map((g,i)=>'<article class="learn-card"><span class="learn-chip">'+g[1]+'</span><h3>'+esc(g[0])+'</h3><p>'+esc(g[2])+'</p><button class="learn-btn" data-grammar="'+i+'">مشاهده درس کامل</button></article>').join("")+'</div>');
+    panel("گرامر","مسیر جامع گرامر از A1 تا C1؛ درس‌ها بر اساس سطح تعیین‌شده مرتب شده‌اند.",'<p>سطح فعلی: <b>'+userLevel+' — '+levelNames[userLevel]+'</b></p><div class="learn-grid">'+list.map((g,i)=>'<article class="learn-card"><span class="learn-chip">'+g[1]+'</span><h3>'+esc(g[0])+'</h3><p>'+esc(g[2])+'</p><button class="learn-btn" data-grammar="'+i+'">مشاهده درس کامل (View full lesson)</button></article>').join("")+'</div>');
     document.querySelectorAll("[data-grammar]").forEach(b=>b.onclick=()=>{
       const g=list[Number(b.dataset.grammar)];
-      panel(g[0],"سطح "+g[1]+" | "+levelNames[g[1]],'<h3>کاربرد</h3><p>'+esc(g[2])+'</p><h3>ساختار (Structure)</h3><div class="grammar-structure">'+esc(g[3])+'</div><h3>مثال‌ها</h3><div class="learn-english">'+esc(g[4])+'</div><h3>معنی فارسی</h3><p>'+esc(g[5])+'</p><h3>نکته مهم</h3><p>'+esc(g[6])+'</p><button class="learn-btn" id="grammar-practice">تمرین این مبحث</button><button class="learn-btn secondary" id="grammar-back">بازگشت به فهرست</button>');
+      panel(g[0],"سطح "+g[1]+" | "+levelNames[g[1]],'<h3>کاربرد</h3><p>'+esc(g[2])+'</p><h3>ساختار (Structure)</h3><div class="grammar-structure">'+esc(g[3])+'</div><h3>مثال‌ها</h3><div class="learn-english">'+esc(g[4])+'</div><h3>معنی فارسی</h3><p>'+esc(g[5])+'</p><h3>نکته مهم</h3><p>'+esc(g[6])+'</p><button class="learn-btn" id="grammar-practice">تمرین این مبحث (Practice)</button><button class="learn-btn secondary" id="grammar-back">بازگشت به فهرست</button>');
       $("#grammar-back").onclick=grammarPage;$("#grammar-practice").onclick=()=>freeAnswer("grammar",g[0],"Write three original English sentences using "+g[0]+".");
     });
   }
@@ -411,15 +489,15 @@
     window.__ehPage="vocabulary";
     const bank=words[userLevel]||words.B1;
     const render=items=>{
-      const cards=items.map((w,n)=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری</small><br>'+esc(w[3])+'</div><div><small>معنی</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال</button></article>').join("");
-      panel("واژگان","تمام "+bank.length+" واژه سطح "+userLevel+" در این فهرست آمده‌اند. می‌توانی تلفظ هر واژه و مثالش را جداگانه پخش کنی.",'<label for="vocab-search">جست‌وجوی واژه یا معنی</label><input class="learn-input" id="vocab-search" type="search" placeholder="Search words..."><p class="learn-muted" id="vocab-count">'+items.length+' واژه</p><div id="vocab-list">'+cards+'</div><div id="vocab-status" class="learn-muted" aria-live="polite"></div>');
+      const cards=items.map((w,n)=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی (Persian pronunciation)</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری (Part of speech)</small><br>'+esc(w[3])+'</div><div><small>معنی (Meaning)</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه (Play word)</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال (Play example)</button></article>').join("");
+      panel("واژگان","تمام "+bank.length+" واژه سطح "+userLevel+" در این فهرست آمده‌اند. می‌توانی تلفظ هر واژه و مثالش را جداگانه پخش کنی.",'<label for="vocab-search">جست‌وجوی واژه یا معنی (Search words or meanings)</label><input class="learn-input" id="vocab-search" type="search" placeholder="Search words..."><p class="learn-muted" id="vocab-count">'+items.length+' واژه</p><div id="vocab-list">'+cards+'</div><div id="vocab-status" class="learn-muted" aria-live="polite"></div>');
       const search=$("#vocab-search");
       search.value=search.dataset.query||"";
       search.oninput=()=>{
         const q=search.value.trim().toLowerCase();
         const filtered=bank.map((w,n)=>({w,n})).filter(x=>x.w.slice(0,8).join(" ").toLowerCase().includes(q));
         $("#vocab-count").textContent=filtered.length+" واژه";
-        $("#vocab-list").innerHTML=filtered.map(({w,n})=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری</small><br>'+esc(w[3])+'</div><div><small>معنی</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال</button></article>').join("")||'<p class="learn-muted">واژه‌ای پیدا نشد.</p>';
+        $("#vocab-list").innerHTML=filtered.map(({w,n})=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی (Persian pronunciation)</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری (Part of speech)</small><br>'+esc(w[3])+'</div><div><small>معنی (Meaning)</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه (Play word)</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال (Play example)</button></article>').join("")||'<p class="learn-muted">واژه‌ای پیدا نشد.</p>';
         bindAudio();
       };
       function bindAudio(){
@@ -440,7 +518,7 @@
 
   function quizPage(key,qs,title,intro){
     window.__ehPage=key==="placement"?"placement":key.startsWith("listening-")?"listening":"tests";
-    panel(title,intro,'<form id="eh-quiz">'+qs.map((q,i)=>'<div class="learn-question"><strong>'+(i+1)+'. '+esc(q[0])+'</strong>'+q[1].map((a,j)=>'<label class="learn-option"><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(a)+'</label>').join("")+'</div>').join("")+'<button class="learn-btn" type="submit">ثبت و بررسی پاسخ‌ها</button></form><div id="eh-result"></div>');
+    panel(title,intro,'<form id="eh-quiz">'+qs.map((q,i)=>'<div class="learn-question"><strong>'+(i+1)+'. '+esc(q[0])+'</strong>'+q[1].map((a,j)=>'<label class="learn-option"><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(a)+'</label>').join("")+'</div>').join("")+'<button class="learn-btn" type="submit">ثبت و بررسی پاسخ‌ها (Submit answers)</button></form><div id="eh-result"></div>');
     $("#eh-quiz").onsubmit=async e=>{
       e.preventDefault();const answers=qs.map((q,i)=>Number(new FormData(e.currentTarget).get("q"+i)));
       const wrong=qs.map((q,i)=>({q:q[0],selected:q[1][answers[i]],correct:q[1][q[2]],why:q[4]||q[3]||""})).filter((x,i)=>answers[i]!==qs[i][2]);
@@ -456,20 +534,21 @@
       }
     };
   }
-  function placementPage(){quizPage("placement",placement,"آزمون تعیین سطح CEFR","۲۴ سؤال از آسان به دشوار. بدون کمک پاسخ بده؛ سطح A1 تا C2 پس از پایان تخمین زده می‌شود.");}
+  function placementPage(){quizPage("placement",placement,"آزمون تعیین سطح (Placement Test) CEFR","۲۴ سؤال از آسان به دشوار. بدون کمک پاسخ بده؛ سطح A1 تا C2 پس از پایان تخمین زده می‌شود.");}
   function testsPage(){quizPage("tests",exams,"آزمون جامع گرامر","۱۰ سؤال از مباحث مختلف. پس از ثبت، پاسخ درست و دلیل تمام پاسخ‌های اشتباه نمایش داده می‌شود.");}
 
   function listeningPage(){
     window.__ehPage="listening";let i=0;
     function draw(){
       const x=listeningSets[i];
-      panel("شنیداری","ابتدا بدون دیدن متن گوش بده؛ امکان پخش آهسته، تکرار و شنیدن جمله‌به‌جمله وجود دارد.",'<div class="learn-card"><span class="learn-chip">'+x.level+' · تمرین '+(i+1)+' از '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>برای شروع دکمه پخش را بزن.</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش کامل</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته</button><button class="learn-btn secondary" id="listen-stop">توقف</button></div><div id="listen-status" class="learn-muted" aria-live="polite">آماده پخش</div><details><summary>نمایش متن و پخش جمله‌ای</summary><p class="learn-english">'+esc(x.text)+'</p>'+x.text.split(/(?<=[.!?])\s+/).map((s,n)=>'<button class="learn-btn secondary" data-sentence="'+n+'">▶ جمله '+(n+1)+'</button>').join("")+'</details><button class="learn-btn" id="listen-quiz">شروع سؤال‌های شنیداری</button><button class="learn-btn secondary" id="listen-next">تمرین بعدی</button></div>');
-      const status=$("#listen-status");
-      const play=(txt,rate)=>{try{status.textContent="در حال آماده‌سازی صدا…";speak(txt,rate,{start:()=>status.textContent="🔊 صدا در حال پخش است…",end:()=>status.textContent="پخش تمام شد؛ حالا به سؤال‌ها پاسخ بده.",error:e=>status.textContent="خطای پخش صدا: "+(e.error||"نامشخص")+"؛ صدای دستگاه یا اتصال اینترنت را بررسی کن."});}catch(e){status.textContent=e.message;}};
-      $("#listen-play").onclick=()=>play(x.text,.92);$("#listen-slow").onclick=()=>play(x.text,.68);
-      $("#listen-stop").onclick=()=>{stopAudio();status.textContent="پخش متوقف شد."};
-      document.querySelectorAll("[data-sentence]").forEach(b=>b.onclick=()=>play(x.text.split(/(?<=[.!?])\s+/)[Number(b.dataset.sentence)],.82));
-      $("#listen-quiz").onclick=()=>quizPage("listening-"+x.level,x.qs,"سؤال‌های شنیداری","بر اساس چیزی که شنیدی پاسخ بده.");
+      const transcript=x.lines.map((line,n)=>'<div class="learn-question"><b>'+esc(line[0])+'</b><p class="learn-english">'+esc(line[1])+'</p><button class="learn-btn secondary" data-listen-line="'+n+'">▶ پخش جمله (Play line)</button></div>').join("");
+      panel("شنیداری","Listening practice: به مکالمه گوش بده، نکات را به خاطر بسپار و بعد به سؤال‌ها پاسخ بده.",'<div class="learn-card"><span class="learn-chip">CEFR '+x.level+' · Conversation '+(i+1)+' / '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>مکالمه انگلیسی دو نفره (Two-speaker conversation)</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش مکالمه (Play)</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته (Slow)</button><button class="learn-btn secondary" id="listen-stop">توقف (Stop)</button></div><div id="listen-status" class="learn-muted" aria-live="polite">برای شروع پخش را بزن. / Press Play to begin.</div><details><summary>نمایش متن مکالمه (Show transcript)</summary>'+transcript+'</details><button class="learn-btn" id="listen-quiz" disabled>شروع سؤال‌ها (Start questions)</button><button class="learn-btn secondary" id="listen-next">مکالمه بعدی (Next conversation)</button></div>');
+      const status=$("#listen-status"),quiz=$("#listen-quiz");
+      $("#listen-play").onclick=()=>playConversation(x.lines,.94,status,()=>{quiz.disabled=false;});
+      $("#listen-slow").onclick=()=>playConversation(x.lines,.72,status,()=>{quiz.disabled=false;});
+      $("#listen-stop").onclick=()=>{stopAudio();status.textContent="پخش متوقف شد. / Playback stopped.";};
+      document.querySelectorAll("[data-listen-line]").forEach(b=>b.onclick=()=>{const line=x.lines[Number(b.dataset.listenLine)];speak(line[1],.82,{voiceIndex:Number(b.dataset.listenLine)%2,pitch:Number(b.dataset.listenLine)%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0],end:()=>status.textContent="جمله تمام شد. / Line finished.",error:e=>status.textContent="خطای پخش: "+(e.error||"نامشخص")});});
+      quiz.onclick=()=>quizPage("listening-"+x.level,x.qs,"سؤال‌های شنیداری","Listening comprehension: بر اساس مکالمه‌ای که شنیدی پاسخ بده.");
       $("#listen-next").onclick=()=>{stopAudio();i=(i+1)%listeningSets.length;draw();};
     }draw();
   }
@@ -482,7 +561,7 @@
       {title:"تفاوت /w/ و /v/",items:[["west","/west/","غرب"],["vest","/vest/","جلیقه"],["wine","/waɪn/","شراب"],["vine","/vaɪn/","تاک"]],tip:"برای /w/ لب‌ها گرد می‌شوند؛ برای /v/ دندان بالا به لب پایین نزدیک می‌شود."},
       {title:"تکیه کلمه و جمله",items:[["PHOtograph","/ˈfoʊtəɡræf/","عکس"],["phoTOgrapher","/fəˈtɑːɡrəfər/","عکاس"],["I WANT to learn English.","sentence stress","می‌خواهم انگلیسی یاد بگیرم."],["She bought a NEW phone.","sentence stress","او یک گوشی جدید خرید."]],tip:"بخش یا واژه مهم را برجسته‌تر ادا کن؛ همه هجاها به یک اندازه قوی نیستند."}
     ];
-    function draw(){const d=drills[i];panel("تلفظ","به نمونه گوش بده و سپس با صدای بلند تکرار کن. این بخش صدای نمونه را پخش می‌کند؛ ارزیابی خودکار صدای زبان‌آموز هنوز فعال نیست.",'<div class="learn-card"><span class="learn-chip">تمرین '+(i+1)+' از '+drills.length+'</span><h3>'+esc(d.title)+'</h3><p>'+esc(d.tip)+'</p>'+d.items.map((w,n)=>'<div class="learn-question"><div class="vocab-word">'+esc(w[0])+'</div><p>'+esc(w[1])+' · '+esc(w[2])+'</p><button class="learn-btn" data-pron="'+n+'">🔊 شنیدن تلفظ</button></div>').join("")+'<div id="pron-status" class="learn-muted" aria-live="polite"></div><button class="learn-btn secondary" id="pron-prev">قبلی</button><button class="learn-btn" id="pron-next">تمرین بعدی</button></div>');
+    function draw(){const d=drills[i];panel("تلفظ","به نمونه گوش بده و سپس با صدای بلند تکرار کن. این بخش صدای نمونه را پخش می‌کند؛ ارزیابی خودکار صدای زبان‌آموز هنوز فعال نیست.",'<div class="learn-card"><span class="learn-chip">تمرین '+(i+1)+' از '+drills.length+'</span><h3>'+esc(d.title)+'</h3><p>'+esc(d.tip)+'</p>'+d.items.map((w,n)=>'<div class="learn-question"><div class="vocab-word">'+esc(w[0])+'</div><p>'+esc(w[1])+' · '+esc(w[2])+'</p><button class="learn-btn" data-pron="'+n+'">🔊 شنیدن تلفظ (Listen)</button></div>').join("")+'<div id="pron-status" class="learn-muted" aria-live="polite"></div><button class="learn-btn secondary" id="pron-prev">قبلی (Previous)</button><button class="learn-btn" id="pron-next">تمرین بعدی (Next exercise)</button></div>');
       document.querySelectorAll("[data-pron]").forEach(b=>b.onclick=()=>{const w=d.items[Number(b.dataset.pron)][0];try{$("#pron-status").textContent="در حال آماده‌سازی…";speak(w,.78,{start:()=>$("#pron-status").textContent="🔊 در حال پخش: "+w,end:()=>$("#pron-status").textContent="حالا خودت تکرار کن: "+w,error:e=>$("#pron-status").textContent="خطای پخش: "+(e.error||"نامشخص")+"؛ اتصال اینترنت یا صدای مرورگر را بررسی کن."});}catch(e){$("#pron-status").textContent=e.message;}});
       $("#pron-prev").onclick=()=>{i=(i-1+drills.length)%drills.length;draw();};$("#pron-next").onclick=()=>{i=(i+1)%drills.length;draw();};
     }draw();
@@ -491,20 +570,69 @@
     btn.disabled=true;btn.textContent="در حال بررسی…";out.textContent="هوش مصنوعی در حال بررسی پاسخ است…";
     try{const answer=await askAI(task,text,extra);showFeedback(out,answer);await saveLesson(task==="writing_review"?"writing":"speaking",task+"-"+Date.now());}
     catch(e){out.innerHTML='<div class="learn-error">'+esc(e.message)+'</div>';}
-    finally{btn.disabled=false;btn.textContent="تصحیح کامل";}
+    finally{btn.disabled=false;btn.textContent="تصحیح کامل (Check and correct)";}
   }
   function writingPage(){
     window.__ehPage="writing";
-    panel("کارگاه نوشتن","متنت را بنویس؛ خطاهای گرامری، واژگانی، املایی، جمله‌بندی و انسجام بررسی و اصلاح می‌شوند.",'<label>موضوع</label><input class="learn-input" id="write-topic" value="My goals for the future"><label>نوع نوشته</label><select class="learn-input" id="write-kind"><option value="paragraph">پاراگراف</option><option value="essay">مقاله</option><option value="email">ایمیل</option><option value="story">داستان</option></select><label>متن انگلیسی</label><textarea class="learn-textarea" id="write-text" placeholder="Write your paragraph or essay in English..."></textarea><button class="learn-btn" id="write-review">تصحیح کامل</button><div id="write-feedback"></div>');
+    panel("کارگاه نوشتن","متنت را بنویس؛ خطاهای گرامری، واژگانی، املایی، جمله‌بندی و انسجام بررسی و اصلاح می‌شوند.",'<label>موضوع</label><input class="learn-input" id="write-topic" value="My goals for the future"><label>نوع نوشته</label><select class="learn-input" id="write-kind"><option value="paragraph">پاراگراف</option><option value="essay">مقاله</option><option value="email">ایمیل</option><option value="story">داستان</option></select><label>متن انگلیسی</label><textarea class="learn-textarea" id="write-text" placeholder="Write your paragraph or essay in English..."></textarea><button class="learn-btn" id="write-review">تصحیح کامل (Check and correct)</button><div id="write-feedback"></div>');
     $("#write-review").onclick=()=>{const t=$("#write-text").value.trim(),out=$("#write-feedback"),btn=$("#write-review");if(!t){out.innerHTML='<div class="learn-error">اول متن انگلیسی‌ات را بنویس.</div>';return;}reviewText("writing_review",t,{topic:$("#write-topic").value,writingType:$("#write-kind").value},out,btn);};
   }
   function freeAnswer(kind,title,prompt){
     window.__ehPage=kind==="speaking"?"speaking":"reading";
-    panel(title,"پاسخت را به انگلیسی بنویس؛ سامانه خطاها را پیدا می‌کند و شکل درست را همراه دلیل نشان می‌دهد.",'<p>'+esc(prompt)+'</p><textarea class="learn-textarea" id="free-text" placeholder="Write your answer in English..."></textarea><button class="learn-btn" id="free-check">تصحیح کامل</button><div id="free-feedback"></div>');
+    panel(title,"پاسخت را به انگلیسی بنویس؛ سامانه خطاها را پیدا می‌کند و شکل درست را همراه دلیل نشان می‌دهد.",'<p>'+esc(prompt)+'</p><textarea class="learn-textarea" id="free-text" placeholder="Write your answer in English..."></textarea><button class="learn-btn" id="free-check">تصحیح کامل (Check and correct)</button><div id="free-feedback"></div>');
     $("#free-check").onclick=()=>{const t=$("#free-text").value.trim(),out=$("#free-feedback"),btn=$("#free-check");if(!t){out.innerHTML='<div class="learn-error">اول پاسخ خودت را بنویس.</div>';return;}reviewText(kind==="speaking"?"speaking_review":"answer_review",t,{prompt},out,btn);};
   }
   function speakingPage(){freeAnswer("speaking","تمرین مکالمه و پاسخ آزاد","Answer in English: What are your plans for the next five years? Explain your reasons and give examples.");}
-  function readingPage(){freeAnswer("reading","تمرین درک مطلب و خلاصه‌نویسی","Read an English article or story, then write a short summary in English. The system will correct your summary.");}
+  const readingSets=[
+    {level:"A1",title:"A Day at the Library",text:"On Saturday morning, Anna went to the town library with her brother. They wanted to find books for a school project. Anna chose a book about animals, while her brother borrowed a book about space. After reading for an hour, they used the computers to search for information. Before leaving, they returned two old books and borrowed three new ones. Anna enjoyed the quiet place because she could concentrate easily.",translation:"صبح شنبه، آنا همراه برادرش به کتابخانه شهر رفت. آن‌ها برای پروژه مدرسه دنبال کتاب بودند. آنا کتابی درباره حیوانات انتخاب کرد و برادرش کتابی درباره فضا امانت گرفت. پس از یک ساعت مطالعه، با رایانه‌ها اطلاعات جست‌وجو کردند. پیش از رفتن، دو کتاب قدیمی را پس دادند و سه کتاب تازه امانت گرفتند. آنا از فضای آرام کتابخانه لذت برد، چون به‌راحتی تمرکز می‌کرد.",qs:[
+      ["When did Anna go to the library?",["On Saturday morning — صبح شنبه","On Friday evening — عصر جمعه","On Sunday afternoon — بعدازظهر یکشنبه"],0,"جمله اول زمان مراجعه را مشخص می‌کند."],
+      ["What kind of book did Anna choose?",["A book about space — کتابی درباره فضا","A book about animals — کتابی درباره حیوانات","A book about history — کتابی درباره تاریخ"],1,"آنا کتابی درباره حیوانات انتخاب کرد."],
+      ["Why did they use the computers?",["To play games — برای بازی","To search for information — برای جست‌وجوی اطلاعات","To send messages — برای پیام دادن"],1,"آن‌ها برای پروژه اطلاعات جست‌وجو کردند."],
+      ["How many new books did they borrow?",["Two — دو","Three — سه","Five — پنج"],1,"سه کتاب جدید امانت گرفتند."]
+    ]},
+    {level:"A2",title:"The Community Garden",text:"A group of neighbours decided to turn an empty piece of land into a community garden. At first, they had only a few tools and some seeds donated by a local shop. Every Saturday, volunteers watered the plants, removed weeds, and repaired the wooden boxes. After several months, the garden produced tomatoes, beans, and fresh herbs. The neighbours shared the vegetables and organised a small event to teach children how plants grow. The project made the area greener and helped people get to know one another.",translation:"گروهی از همسایه‌ها تصمیم گرفتند زمین خالی را به باغچه‌ای محلی تبدیل کنند. ابتدا فقط چند ابزار و مقداری بذر اهدایی از یک مغازه داشتند. هر شنبه داوطلبان به گیاهان آب می‌دادند، علف‌های هرز را جدا می‌کردند و جعبه‌های چوبی را تعمیر می‌کردند. چند ماه بعد باغچه گوجه‌فرنگی، لوبیا و سبزی تازه تولید کرد. همسایه‌ها محصولات را تقسیم کردند و برنامه‌ای برای آموزش رشد گیاهان به کودکان برگزار کردند. این پروژه محله را سرسبزتر کرد و مردم را به هم نزدیک‌تر ساخت.",qs:[
+      ["What did the neighbours create?",["A sports centre — مرکز ورزشی","A community garden — باغچه محلی","A shopping area — مرکز خرید"],1,"آن‌ها زمین خالی را به باغچه محلی تبدیل کردند."],
+      ["Who donated some seeds?",["A local shop — مغازه‌ای محلی","A school teacher — معلم مدرسه","A farmer from another city — کشاورزی از شهر دیگر"],0,"بذرها را یک مغازه محلی اهدا کرد."],
+      ["How often did volunteers work?",["Every day — هر روز","Every Saturday — هر شنبه","Once a month — ماهی یک بار"],1,"داوطلبان هر شنبه به باغچه رسیدگی می‌کردند."],
+      ["What was one social benefit?",["People got to know one another — مردم با هم آشنا شدند","People moved away — مردم نقل مکان کردند","Shops became larger — مغازه‌ها بزرگ‌تر شدند"],0,"پروژه باعث آشنایی بیشتر همسایه‌ها شد."]
+    ]},
+    {level:"B1",title:"Why Sleep Matters for Learning",text:"Sleep plays an important role in learning and memory. During the day, people collect information, solve problems, and practise new skills. While they sleep, the brain continues processing some of this information and strengthening useful connections. This does not mean that sleeping can replace studying. Instead, regular study and enough rest work together. Students who plan short study sessions and keep a consistent sleep schedule may find it easier to concentrate. A quiet evening routine can also help people prepare for a good night's rest.",translation:"خواب در یادگیری و حافظه نقش مهمی دارد. در طول روز افراد اطلاعات جمع می‌کنند، مسئله حل می‌کنند و مهارت‌های تازه را تمرین می‌کنند. هنگام خواب، مغز بخشی از این اطلاعات را پردازش می‌کند و ارتباط‌های مفید را تقویت می‌کند. این به معنی جایگزین شدن خواب با مطالعه نیست؛ مطالعه منظم و استراحت کافی در کنار هم عمل می‌کنند. دانش‌آموزانی که جلسات کوتاه مطالعه و برنامه خواب ثابتی دارند، ممکن است تمرکز بهتری داشته باشند. برنامه‌ای آرام در پایان روز نیز می‌تواند به خواب مناسب کمک کند.",qs:[
+      ["What does the brain do during sleep?",["It stops working — کاملاً متوقف می‌شود","It processes some information — بخشی از اطلاعات را پردازش می‌کند","It forgets everything — همه‌چیز را فراموش می‌کند"],1,"مغز در خواب به پردازش اطلاعات ادامه می‌دهد."],
+      ["Does sleep replace studying?",["Yes, completely — بله، کاملاً","No, they work together — نه، مکمل هم‌اند","Only before exams — فقط پیش از امتحان"],1,"نویسنده می‌گوید خواب جای مطالعه را نمی‌گیرد."],
+      ["What may help students concentrate?",["A consistent sleep schedule — برنامه خواب منظم","Studying all night — تمام شب مطالعه کردن","Changing subjects every minute — تغییر مداوم درس"],0,"برنامه خواب ثابت یکی از پیشنهادهای متن است."],
+      ["What is the main idea?",["Sleep and study both support learning — خواب و مطالعه هر دو به یادگیری کمک می‌کنند","Only sleep creates memory — فقط خواب حافظه می‌سازد","Students should stop practising — تمرین باید متوقف شود"],0,"ایده اصلی رابطه مکمل خواب و مطالعه است."]
+    ]},
+    {level:"B2",title:"The Rise of Repair Cafés",text:"Repair cafés are community events where volunteers help people fix broken household objects instead of throwing them away. Visitors may bring a lamp, a bicycle, or a small appliance and work alongside someone with practical experience. The goal is not simply to save money. Repair cafés also encourage people to understand how everyday products function and to question the habit of replacing items immediately. Although not every object can be repaired, these events can reduce waste and strengthen connections between neighbours. Their success often depends on sharing skills and making tools accessible.",translation:"کافه‌های تعمیر رویدادهایی محلی هستند که در آن داوطلبان به مردم کمک می‌کنند وسایل خراب خانه را به‌جای دور انداختن تعمیر کنند. بازدیدکنندگان ممکن است چراغ، دوچرخه یا وسیله‌ای کوچک بیاورند و کنار فردی باتجربه کار کنند. هدف فقط صرفه‌جویی مالی نیست؛ این رویدادها مردم را تشویق می‌کنند عملکرد وسایل را بشناسند و عادت جایگزین کردن فوری آن‌ها را زیر سؤال ببرند. هرچند همه وسایل قابل تعمیر نیستند، این رویدادها می‌توانند زباله را کاهش دهند و ارتباط همسایه‌ها را تقویت کنند.",qs:[
+      ["What happens at a repair café?",["People exchange new products — محصولات نو مبادله می‌کنند","Volunteers help repair objects — داوطلبان در تعمیر وسایل کمک می‌کنند","People sell appliances — لوازم خانه می‌فروشند"],1,"تعریف ابتدای متن همین است."],
+      ["What is another goal besides saving money?",["Understanding how products work — شناخت عملکرد وسایل","Buying more tools — خرید ابزار بیشتر","Designing buildings — طراحی ساختمان"],0,"متن به شناخت عملکرد وسایل اشاره می‌کند."],
+      ["What does 'throwing them away' mean?",["Repairing objects — تعمیر وسایل","Discarding broken objects — دور انداختن وسایل خراب","Sharing tools — به اشتراک گذاشتن ابزار"],1,"عبارت به دور انداختن وسایل اشاره دارد."],
+      ["What contributes to their success?",["Keeping skills private — پنهان کردن مهارت‌ها","Sharing skills and tools — به اشتراک گذاشتن مهارت و ابزار","Replacing objects quickly — جایگزینی سریع وسایل"],1,"موفقیت به اشتراک مهارت‌ها و ابزار وابسته است."]
+    ]},
+    {level:"C1",title:"When Cities Make Room for Nature",text:"Urban green spaces are sometimes treated as decorative additions, yet their value extends far beyond appearance. Trees can moderate local temperatures, absorb some air pollutants, and provide habitats for wildlife. Parks and green corridors may also encourage walking and create places where residents from different backgrounds meet. Nevertheless, the benefits are not distributed automatically. If improvements raise housing costs, long-term residents may be pushed out of the very neighbourhoods they helped shape. Effective planning therefore requires environmental goals to be considered alongside affordability, accessibility, and meaningful community participation.",translation:"فضاهای سبز شهری گاهی فقط عناصر تزئینی تلقی می‌شوند، اما ارزش آن‌ها فراتر از ظاهر است. درختان می‌توانند دمای محلی را تعدیل کنند، بخشی از آلاینده‌ها را جذب کنند و زیستگاه حیات‌وحش باشند. پارک‌ها ممکن است پیاده‌روی را تشویق کنند و مکانی برای دیدار ساکنان فراهم آورند. با این حال، مزایا خودبه‌خود عادلانه توزیع نمی‌شوند. اگر بهبودها هزینه مسکن را افزایش دهند، ساکنان قدیمی ممکن است از محله رانده شوند. بنابراین برنامه‌ریزی مؤثر باید اهداف زیست‌محیطی را همراه با استطاعت مالی، دسترس‌پذیری و مشارکت واقعی جامعه در نظر بگیرد.",qs:[
+      ["What is the central argument?",["Green spaces are only decorative — فضاهای سبز فقط تزئینی‌اند","Urban nature has environmental and social value — طبیعت شهری ارزش زیست‌محیطی و اجتماعی دارد","Cities should remove parks — شهرها باید پارک‌ها را حذف کنند"],1,"نویسنده ارزش چندبعدی فضاهای سبز را توضیح می‌دهد."],
+      ["How might improvements harm long-term residents?",["By increasing housing costs — با افزایش هزینه مسکن","By reducing tree growth — با کاهش رشد درختان","By closing public spaces — با بستن فضاهای عمومی"],0,"افزایش هزینه مسکن ممکن است ساکنان قدیمی را بیرون براند."],
+      ["What should planners consider?",["Only tourism — فقط گردشگری","Affordability and accessibility — استطاعت مالی و دسترس‌پذیری","Private decoration — تزئینات خصوصی"],1,"جمله پایانی این عوامل را مشخص می‌کند."],
+      ["What is the author's tone?",["Entirely negative — کاملاً منفی","Balanced and analytical — متعادل و تحلیلی","Humorous — طنزآمیز"],1,"متن مزایا و پیامدهای احتمالی را بررسی می‌کند."]
+    ]},
+    {level:"C2",title:"The Limits of Measurement",text:"Quantification can make complex phenomena appear manageable, but the precision of a measurement should not be confused with the completeness of an explanation. A metric captures only those dimensions that its designers have chosen to operationalise. Once institutions begin rewarding the metric itself, participants may adapt their behaviour to improve the score rather than the underlying outcome. This does not render measurement useless; it makes interpretation more demanding. Robust evaluation combines numerical indicators with contextual evidence, acknowledges uncertainty, and remains alert to what the chosen framework leaves out.",translation:"کمّی‌سازی می‌تواند پدیده‌های پیچیده را قابل مدیریت جلوه دهد، اما دقت اندازه‌گیری نباید با کامل بودن توضیح اشتباه گرفته شود. هر شاخص فقط ابعادی را ثبت می‌کند که طراحانش انتخاب کرده‌اند. وقتی نهادها خود شاخص را پاداش می‌دهند، افراد ممکن است رفتارشان را برای بهتر کردن امتیاز تغییر دهند، نه نتیجه واقعی. این موضوع اندازه‌گیری را بی‌فایده نمی‌کند؛ بلکه تفسیر را دشوارتر می‌سازد. ارزیابی نیرومند، شاخص‌های عددی را با شواهد زمینه‌ای ترکیب می‌کند، عدم قطعیت را می‌پذیرد و به چیزهایی که چارچوب انتخاب‌شده نادیده می‌گیرد توجه دارد.",qs:[
+      ["What distinction does the passage emphasise?",["Precision is not explanatory completeness — دقت با کامل بودن توضیح یکسان نیست","Numbers explain everything — اعداد همه‌چیز را توضیح می‌دهند","Measurement should stop — اندازه‌گیری باید متوقف شود"],0,"جمله نخست تمایز اصلی را بیان می‌کند."],
+      ["What may happen when institutions reward a metric?",["People optimise the score, not the outcome — افراد امتیاز را به‌جای نتیجه بهینه می‌کنند","The metric becomes complete — شاخص کامل می‌شود","Uncertainty disappears — عدم قطعیت ناپدید می‌شود"],0,"متن به تغییر رفتار برای بهبود امتیاز اشاره می‌کند."],
+      ["Does the author say measurement is useless?",["Yes — بله","No, interpretation must be careful — نه، تفسیر باید دقیق باشد","Only numbers matter — فقط اعداد مهم‌اند"],1,"نویسنده اندازه‌گیری را بی‌فایده نمی‌داند."],
+      ["What should robust evaluation combine?",["A single score — فقط یک امتیاز","Numerical indicators and contextual evidence — شاخص عددی و شواهد زمینه‌ای","Opinions without data — نظر بدون داده"],1,"جمله پایانی دو نوع شواهد را کنار هم قرار می‌دهد."]
+    ]}
+  ];
+  async function readingPage(){
+    await loadLevel();
+    window.__ehPage="reading";
+    let index=Math.max(0,readingSets.findIndex(x=>x.level===userLevel));
+    function draw(){
+      const item=readingSets[index];
+      panel("درک مطلب","Reading comprehension: متن را بخوان و به پرسش‌های مفهوم، جزئیات و استنباط پاسخ بده.",'<div class="learn-card"><span class="learn-chip">CEFR '+item.level+' · Reading '+(index+1)+' / '+readingSets.length+'</span><h3>'+esc(item.title)+'</h3><article class="learn-english reading-passage">'+esc(item.text)+'</article><details><summary>ترجمه و راهنمای فارسی (Persian translation)</summary><p>'+esc(item.translation)+'</p></details><button class="learn-btn" id="reading-questions">شروع سؤال‌های درک مطلب (Start questions)</button><button class="learn-btn secondary" id="reading-next">متن بعدی (Next reading)</button></div>');
+      $("#reading-questions").onclick=()=>quizPage("reading-"+item.level,item.qs,"سؤال‌های درک مطلب","Reading comprehension: با توجه به متن پاسخ بده.");
+      $("#reading-next").onclick=()=>{index=(index+1)%readingSets.length;draw();};
+    }
+    draw();
+  }
 
   async function progressPage(){
     window.__ehPage="progress";panel("پیشرفت من","نتایج ثبت‌شده در حساب کاربری.",'<p>در حال دریافت آمار…</p>');
@@ -515,7 +643,7 @@
     }catch(e){panel("پیشرفت من","خطا در دریافت اطلاعات.",'<div class="learn-error">'+esc(e.message)+'</div>');}
   }
   async function profilePage(){
-    window.__ehPage="profile";await loadLevel();panel("پروفایل من","اطلاعات سطح و مسیر یادگیری.",'<div class="learn-card"><h3>سطح فعلی</h3><p>'+userLevel+' — '+levelNames[userLevel]+'</p><p>برای به‌روزرسانی سطح، آزمون تعیین سطح را دوباره انجام بده.</p><button class="learn-btn" id="profile-placement">آزمون تعیین سطح</button></div>');$("#profile-placement").onclick=placementPage;
+    window.__ehPage="profile";await loadLevel();panel("پروفایل من","اطلاعات سطح و مسیر یادگیری.",'<div class="learn-card"><h3>سطح فعلی</h3><p>'+userLevel+' — '+levelNames[userLevel]+'</p><p>برای به‌روزرسانی سطح، آزمون تعیین سطح (Placement Test) را دوباره انجام بده.</p><button class="learn-btn" id="profile-placement">آزمون تعیین سطح (Placement Test)</button></div>');$("#profile-placement").onclick=placementPage;
   }
 
   window.openPage=function(p){

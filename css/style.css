@@ -852,3 +852,11 @@ textarea[dir="ltr"] {
     font-size: 19px;
   }
 }
+
+/* Bilingual navigation and learning cards */
+.nav-link{flex-wrap:wrap;row-gap:0}
+.nav-link .nav-en{display:block;flex-basis:calc(100% - 33px);margin-right:33px;margin-top:-3px;color:#858ba9;font:500 10px "DM Sans",sans-serif;direction:ltr;text-align:right}
+.nav-link.active .nav-en,.nav-link:hover .nav-en{color:#c9c9df}
+.sidebar-label .nav-en{display:block;font:500 9px "DM Sans",sans-serif;direction:ltr;text-align:right;color:#777d9e;margin-top:1px}
+.module-en{display:block;color:#9a9ab0;font:600 10px "DM Sans",sans-serif;direction:ltr;text-align:right;margin-top:1px}
+@media(max-width:760px){.nav-link .nav-en{display:none}.sidebar-label .nav-en{display:none}}
