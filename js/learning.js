@@ -290,6 +290,7 @@
   let userLevel=localStorage.getItem("eh_level")||"B1";
   let activeUtterance=null;
   let activeAudio=null;
+  let audioRunId=0;
   function panel(title,intro,html){
     $("#page-heading").textContent=title;$("#current-section").textContent=title;
     $(".content-grid").innerHTML='<section class="learn-panel"><h2>'+esc(title)+'</h2><p class="learn-muted">'+esc(intro||"")+'</p>'+html+'</section>';
@@ -428,8 +429,8 @@
       function play(text){
         const status=$("#vocab-status");
         try{
-          speak(text,.88,{start:()=>status.textContent="🔊 صدا در حال پخش است…",end:()=>status.textContent="پخش تمام شد.",error:e=>status.textContent="پخش صدا ناموفق بود: "+(e.error||"خطای صوتی")});
           status.textContent="در حال آماده‌سازی صدای انگلیسی…";
+          speak(text,.88,{start:()=>status.textContent="🔊 صدا در حال پخش است…",end:()=>status.textContent="پخش تمام شد.",error:e=>status.textContent="پخش صدا ناموفق بود: "+(e.error||"خطای صوتی")});
         }catch(e){status.textContent=e.message;}
       }
       bindAudio();
@@ -462,12 +463,12 @@
     window.__ehPage="listening";let i=0;
     function draw(){
       const x=listeningSets[i];
-      panel("شنیداری","ابتدا بدون دیدن متن گوش بده؛ امکان پخش آهسته، تکرار و شنیدن جمله‌به‌جمله وجود دارد.",'<div class="learn-card"><span class="learn-chip">'+x.level+' · تمرین '+(i+1)+' از '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>برای شروع دکمه پخش را بزن.</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش کامل</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته</button><button class="learn-btn secondary" id="listen-stop">توقف</button></div><div id="listen-status" class="learn-muted" aria-live="polite">آماده پخش</div><details><summary>نمایش متن و پخش جمله‌ای</summary><p class="learn-english">'+esc(x.text)+'</p>'+x.text.split(/(?<=[.!?])\\s+/).map((s,n)=>'<button class="learn-btn secondary" data-sentence="'+n+'">▶ جمله '+(n+1)+'</button>').join("")+'</details><button class="learn-btn" id="listen-quiz">شروع سؤال‌های شنیداری</button><button class="learn-btn secondary" id="listen-next">تمرین بعدی</button></div>');
+      panel("شنیداری","ابتدا بدون دیدن متن گوش بده؛ امکان پخش آهسته، تکرار و شنیدن جمله‌به‌جمله وجود دارد.",'<div class="learn-card"><span class="learn-chip">'+x.level+' · تمرین '+(i+1)+' از '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>برای شروع دکمه پخش را بزن.</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش کامل</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته</button><button class="learn-btn secondary" id="listen-stop">توقف</button></div><div id="listen-status" class="learn-muted" aria-live="polite">آماده پخش</div><details><summary>نمایش متن و پخش جمله‌ای</summary><p class="learn-english">'+esc(x.text)+'</p>'+x.text.split(/(?<=[.!?])\s+/).map((s,n)=>'<button class="learn-btn secondary" data-sentence="'+n+'">▶ جمله '+(n+1)+'</button>').join("")+'</details><button class="learn-btn" id="listen-quiz">شروع سؤال‌های شنیداری</button><button class="learn-btn secondary" id="listen-next">تمرین بعدی</button></div>');
       const status=$("#listen-status");
       const play=(txt,rate)=>{try{status.textContent="در حال آماده‌سازی صدا…";speak(txt,rate,{start:()=>status.textContent="🔊 صدا در حال پخش است…",end:()=>status.textContent="پخش تمام شد؛ حالا به سؤال‌ها پاسخ بده.",error:e=>status.textContent="خطای پخش صدا: "+(e.error||"نامشخص")+"؛ صدای دستگاه یا اتصال اینترنت را بررسی کن."});}catch(e){status.textContent=e.message;}};
       $("#listen-play").onclick=()=>play(x.text,.92);$("#listen-slow").onclick=()=>play(x.text,.68);
       $("#listen-stop").onclick=()=>{stopAudio();status.textContent="پخش متوقف شد."};
-      document.querySelectorAll("[data-sentence]").forEach(b=>b.onclick=()=>play(x.text.split(/(?<=[.!?])\\s+/)[Number(b.dataset.sentence)],.82));
+      document.querySelectorAll("[data-sentence]").forEach(b=>b.onclick=()=>play(x.text.split(/(?<=[.!?])\s+/)[Number(b.dataset.sentence)],.82));
       $("#listen-quiz").onclick=()=>quizPage("listening-"+x.level,x.qs,"سؤال‌های شنیداری","بر اساس چیزی که شنیدی پاسخ بده.");
       $("#listen-next").onclick=()=>{stopAudio();i=(i+1)%listeningSets.length;draw();};
     }draw();
