@@ -399,68 +399,49 @@
     const synth=window.speechSynthesis;
     if(activeAudio){try{activeAudio.pause();activeAudio.currentTime=0;}catch(e){}activeAudio=null;}
     if(synth)try{synth.cancel();synth.resume();}catch(e){}
-    const hasNative=!!synth&&typeof window.SpeechSynthesisUtterance==="function";
-    const u=hasNative?new SpeechSynthesisUtterance(phrase):{onstart:null,onend:null,onerror:null};
-    activeUtterance=u;
-    let started=false,finished=false,fallbackStarted=false,launchTimer=null;
     const current=()=>runId===audioRunId;
-    const notify=(event,arg)=>{
+    const notify=(event,arg={})=>{
       if(!current())return;
-      const data=arg||{};
-      const callback=handlers[event];
-      if(typeof callback==="function")callback(data);
-      const fn=u["on"+event];
-      if(typeof fn==="function")fn(data);
+      if(typeof handlers[event]==="function")handlers[event](arg);
     };
-    const fallback=()=>{
-      if(!current()||fallbackStarted||finished)return;
-      fallbackStarted=true;
-      if(launchTimer)clearTimeout(launchTimer);
-      if(synth)try{synth.cancel();}catch(e){}
-      const chunks=(phrase.match(/[^.!?]+[.!?]?/g)||[phrase]).map(x=>x.trim()).filter(Boolean);
-      let chunkIndex=0;
-      const playChunk=()=>{
+    const hasNative=!!synth&&typeof window.SpeechSynthesisUtterance==="function";
+    if(hasNative){
+      const utterance=new SpeechSynthesisUtterance(phrase);
+      activeUtterance=utterance;
+      utterance.lang="en-US";
+      utterance.rate=Math.max(.55,Math.min(1.15,rate));
+      utterance.pitch=Number.isFinite(handlers.pitch)?handlers.pitch:1;
+      utterance.volume=1;
+      const voices=synth.getVoices();
+      const englishVoices=voices.filter(v=>/^en([-_]|$)/i.test(v.lang));
+      const voicePool=englishVoices.length?englishVoices:voices;
+      if(voicePool.length)utterance.voice=voicePool[(Number(handlers.voiceIndex)||0)%voicePool.length];
+      utterance.onstart=()=>notify("start");
+      utterance.onend=()=>{if(!current())return;activeUtterance=null;notify("end");};
+      utterance.onerror=(event)=>{
         if(!current())return;
-        const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(chunks[chunkIndex]));
-        activeAudio=audio;
-        audio.playbackRate=Math.max(.7,Math.min(1.2,rate));
-        audio.onplaying=()=>{if(!started){started=true;notify("start");}};
-        audio.onended=()=>{
-          if(!current())return;
-          if(chunkIndex<chunks.length-1){chunkIndex++;playChunk();}
-          else{finished=true;activeAudio=null;notify("end");}
-        };
-        audio.onerror=()=>{if(!current())return;finished=true;activeAudio=null;notify("error",{error:"audio-failed"});};
-        const p=audio.play();
-        if(p&&p.catch)p.catch(()=>{if(current()&&!finished){finished=true;activeAudio=null;notify("error",{error:"audio-blocked"});}});
+        activeUtterance=null;
+        notify("error",{error:event.error||"speech-error",message:"مرورگر نتوانست صدای انگلیسی را اجرا کند. تنظیمات صدا و خروجی صوتی دستگاه را بررسی کن."});
       };
-      playChunk();
-    };
-    if(!hasNative){fallback();return u;}
-    u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=Number.isFinite(handlers.pitch)?handlers.pitch:1;u.volume=1;
-    u.addEventListener("start",()=>{if(!current()||fallbackStarted)return;started=true;if(launchTimer)clearTimeout(launchTimer);notify("start");});
-    u.addEventListener("end",()=>{if(!current()||fallbackStarted)return;finished=true;if(launchTimer)clearTimeout(launchTimer);activeUtterance=null;notify("end");});
-    u.addEventListener("error",event=>{if(current()&&!fallbackStarted&&!finished)fallback();});
-    const launch=()=>{
-      if(!current()||finished||fallbackStarted)return;
-      try{
-        const voices=synth.getVoices()||[];
-        const englishVoices=voices.filter(x=>/^en/i.test(x.lang));
-        const voicePool=englishVoices.length?englishVoices:voices;
-        const voice=voicePool.length?voicePool[(Number(handlers.voiceIndex)||0)%voicePool.length]:null;
-        if(voice)u.voice=voice;
-        synth.resume();
-        synth.speak(u);
-        launchTimer=setTimeout(()=>{if(current()&&!started&&!finished&&!fallbackStarted)fallback();},5000);
-      }catch(e){fallback();}
-    };
-    if(!synth.getVoices().length){
-      let done=false;
-      const ready=()=>{if(done||!current())return;done=true;synth.removeEventListener("voiceschanged",ready);launch();};
-      synth.addEventListener("voiceschanged",ready);
-      setTimeout(ready,1200);
-    }else launch();
-    return u;
+      // Start synchronously inside the user's click; do not defer until voiceschanged.
+      try{synth.resume();synth.speak(utterance);}
+      catch(error){activeUtterance=null;notify("error",{error:"speech-start-failed",message:error.message||"شروع پخش صدا ناموفق بود."});}
+      return utterance;
+    }
+    // Fallback only on browsers without Web Speech support.
+    const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(phrase.slice(0,180)));
+    activeAudio=audio;
+    audio.playbackRate=Math.max(.7,Math.min(1.2,rate));
+    audio.onplaying=()=>notify("start");
+    audio.onended=()=>{if(!current())return;activeAudio=null;notify("end");};
+    audio.onerror=()=>{if(!current())return;activeAudio=null;notify("error",{error:"audio-failed",message:"فایل صوتی از سرویس اینترنتی دریافت نشد."});};
+    const playPromise=audio.play();
+    if(playPromise&&playPromise.catch)playPromise.catch(error=>{
+      if(!current())return;
+      activeAudio=null;
+      notify("error",{error:"audio-blocked",message:"مرورگر پخش صدا را مسدود کرد. صفحه را یک بار تازه‌سازی کن و دوباره روی پخش بزن."});
+    });
+    return audio;
   }
 
   function pauseAudio(){
