@@ -325,34 +325,47 @@
     if(synth)try{synth.cancel();synth.resume();}catch(e){}
     const hasNative=!!synth&&typeof window.SpeechSynthesisUtterance==="function";
     const u=hasNative?new SpeechSynthesisUtterance(phrase):{onstart:null,onend:null,onerror:null};
-    activeUtterance=u;u.__started=false;u.__finished=false;let fallbackStarted=false;
+    activeUtterance=u;
+    let started=false,finished=false,fallbackStarted=false;
     const notify=(event,arg)=>{const fn=u["on"+event];if(typeof fn==="function")fn(arg||{});};
     const fallback=()=>{
-      if(fallbackStarted||u.__finished)return;fallbackStarted=true;
+      if(fallbackStarted||finished)return;
+      fallbackStarted=true;
       if(synth)try{synth.cancel();}catch(e){}
       const chunks=(phrase.match(/[^.!?]+[.!?]?/g)||[phrase]).map(x=>x.trim()).filter(Boolean);
       let chunkIndex=0;
       const playChunk=()=>{
         const audio=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(chunks[chunkIndex]));
-        activeAudio=audio;audio.playbackRate=Math.max(.7,Math.min(1.2,rate));
-        audio.onplaying=()=>{if(!u.__started){u.__started=true;notify("start");}};
-        audio.onended=()=>{if(chunkIndex<chunks.length-1){chunkIndex++;playChunk();}else{u.__finished=true;notify("end");}};
-        audio.onerror=()=>{u.__finished=true;notify("error",{error:"audio-failed"});};
-        const p=audio.play();if(p&&p.catch)p.catch(()=>{u.__finished=true;notify("error",{error:"audio-blocked"});});
+        activeAudio=audio;
+        audio.playbackRate=Math.max(.7,Math.min(1.2,rate));
+        audio.onplaying=()=>{if(!started){started=true;notify("start");}};
+        audio.onended=()=>{if(chunkIndex<chunks.length-1){chunkIndex++;playChunk();}else{finished=true;notify("end");}};
+        audio.onerror=()=>{finished=true;notify("error",{error:"audio-failed"});};
+        const p=audio.play();
+        if(p&&p.catch)p.catch(()=>{if(!finished){finished=true;notify("error",{error:"audio-blocked"});}});
       };
       playChunk();
     };
     if(!hasNative){fallback();return u;}
     u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=1;u.volume=1;
-    u.addEventListener("start",()=>{u.__started=true;});
-    u.addEventListener("end",()=>{u.__finished=true;});
-    u.addEventListener("error",()=>{if(!fallbackStarted)fallback();});
-    u.onstart=()=>notify("start");u.onend=()=>notify("end");u.onerror=()=>fallback();
-    const launch=()=>{try{
-      const voices=synth.getVoices()||[];const v=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
-      synth.speak(u);setTimeout(()=>{if(!u.__started&&!u.__finished)fallback();},1800);
-    }catch(e){fallback();}};
-    if(!synth.getVoices().length){let done=false;const ready=()=>{if(done)return;done=true;synth.removeEventListener("voiceschanged",ready);launch();};synth.addEventListener("voiceschanged",ready);setTimeout(ready,600);}else launch();
+    u.addEventListener("start",()=>{if(fallbackStarted)return;started=true;notify("start");});
+    u.addEventListener("end",()=>{if(fallbackStarted)return;finished=true;notify("end");});
+    u.addEventListener("error",()=>{if(!fallbackStarted&&!finished)fallback();});
+    const launch=()=>{
+      try{
+        const voices=synth.getVoices()||[];
+        const voice=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));
+        if(voice)u.voice=voice;
+        synth.speak(u);
+        setTimeout(()=>{if(!started&&!finished&&!fallbackStarted)fallback();},1800);
+      }catch(e){fallback();}
+    };
+    if(!synth.getVoices().length){
+      let done=false;
+      const ready=()=>{if(done)return;done=true;synth.removeEventListener("voiceschanged",ready);launch();};
+      synth.addEventListener("voiceschanged",ready);
+      setTimeout(ready,600);
+    }else launch();
     return u;
   }
 
@@ -369,15 +382,37 @@
   }
   async function vocabularyPage(){
     await loadLevel();
-    window.__ehPage="vocabulary";const bank=words[userLevel]||words.B1;let i=0;
-    function draw(){
-      const w=bank[i];
-      panel("واژگان","واژه‌ها بر اساس سطح "+userLevel+" انتخاب شده‌اند. تلفظ IPA و راهنمای فارسی، تعریف انگلیسی و مثال همراه ترجمه دارد.",'<div class="learn-card"><span class="learn-chip">'+userLevel+' · '+(i+1)+' از '+bank.length+'</span><div class="vocab-word">'+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ تقریبی فارسی</small><br>'+esc(w[2])+'</div><div><small>Part of speech</small><br>'+esc(w[3])+'</div><div><small>معنی</small><br>'+esc(w[4])+'</div></div><h3>Definition</h3><p dir="ltr">'+esc(w[5])+'</p><h3>Example</h3><div class="learn-english">'+esc(w[6])+'</div><h3>ترجمه مثال</h3><p>'+esc(w[7])+'</p><div class="audio-controls"><button class="learn-btn" id="word-audio">🔊 شنیدن تلفظ</button><button class="learn-btn secondary" id="word-slow">پخش آهسته</button><button class="learn-btn secondary" id="word-example">شنیدن مثال</button></div><div id="word-status" class="learn-muted"></div><button class="learn-btn secondary" id="word-prev">قبلی</button><button class="learn-btn" id="word-next">واژه بعدی</button></div>');
-      $("#word-audio").onclick=()=>playWord(w[0],.9);$("#word-slow").onclick=()=>playWord(w[0],.65);$("#word-example").onclick=()=>playWord(w[6],.88);
-      $("#word-prev").onclick=()=>{i=(i-1+bank.length)%bank.length;draw();};$("#word-next").onclick=async()=>{await saveLesson("vocabulary",userLevel+"-"+w[0]);i=(i+1)%bank.length;draw();};
-    }
-    function playWord(text,rate){try{const u=speak(text,rate);$("#word-status").textContent="در حال پخش صدای انگلیسی دستگاه…";u.onend=()=>$("#word-status").textContent="پخش تمام شد.";u.onerror=()=>$("#word-status").textContent="پخش صدا ناموفق بود.";}catch(e){$("#word-status").textContent=e.message;}}
-    draw();
+    window.__ehPage="vocabulary";
+    const bank=words[userLevel]||words.B1;
+    const render=items=>{
+      const cards=items.map((w,n)=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری</small><br>'+esc(w[3])+'</div><div><small>معنی</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال</button></article>').join("");
+      panel("واژگان","تمام "+bank.length+" واژه سطح "+userLevel+" در این فهرست آمده‌اند. می‌توانی تلفظ هر واژه و مثالش را جداگانه پخش کنی.",'<label for="vocab-search">جست‌وجوی واژه یا معنی</label><input class="learn-input" id="vocab-search" type="search" placeholder="Search words..."><p class="learn-muted" id="vocab-count">'+items.length+' واژه</p><div id="vocab-list">'+cards+'</div><div id="vocab-status" class="learn-muted" aria-live="polite"></div>');
+      const search=$("#vocab-search");
+      search.value=search.dataset.query||"";
+      search.oninput=()=>{
+        const q=search.value.trim().toLowerCase();
+        const filtered=bank.map((w,n)=>({w,n})).filter(x=>x.w.slice(0,8).join(" ").toLowerCase().includes(q));
+        $("#vocab-count").textContent=filtered.length+" واژه";
+        $("#vocab-list").innerHTML=filtered.map(({w,n})=>'<article class="learn-question"><div class="vocab-word">'+(n+1)+'. '+esc(w[0])+'</div><div class="vocab-meta"><div><small>IPA</small><br>'+esc(w[1])+'</div><div><small>تلفظ فارسی</small><br>'+esc(w[2])+'</div><div><small>نقش دستوری</small><br>'+esc(w[3])+'</div><div><small>معنی</small><br>'+esc(w[4])+'</div></div><p><b>Definition:</b> <span dir="ltr">'+esc(w[5])+'</span></p><div class="learn-english">'+esc(w[6])+'</div><p>'+esc(w[7])+'</p><button class="learn-btn secondary" type="button" data-word-audio="'+n+'">🔊 شنیدن واژه</button><button class="learn-btn secondary" type="button" data-example-audio="'+n+'">شنیدن مثال</button></article>').join("")||'<p class="learn-muted">واژه‌ای پیدا نشد.</p>';
+        bindAudio();
+      };
+      function bindAudio(){
+        document.querySelectorAll("[data-word-audio]").forEach(b=>b.onclick=()=>play(bank[Number(b.dataset.wordAudio)][0]));
+        document.querySelectorAll("[data-example-audio]").forEach(b=>b.onclick=()=>play(bank[Number(b.dataset.exampleAudio)][6]));
+      }
+      function play(text){
+        const status=$("#vocab-status");
+        try{
+          const u=speak(text,.88);
+          status.textContent="در حال آماده‌سازی صدای انگلیسی…";
+          u.onstart=()=>status.textContent="🔊 صدا در حال پخش است…";
+          u.onend=()=>status.textContent="پخش تمام شد.";
+          u.onerror=e=>status.textContent="پخش صدا ناموفق بود: "+(e.error||"خطای صوتی");
+        }catch(e){status.textContent=e.message;}
+      }
+      bindAudio();
+    };
+    render(bank);
   }
 
   function quizPage(key,qs,title,intro){
