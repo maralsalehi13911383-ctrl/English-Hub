@@ -1,62 +1,62 @@
 
 const pageInfo = {
   dashboard: {
-    title: "داشبورد",
+    title: "داشبورد (Dashboard)",
     description: "مسیر یادگیری زبان انگلیسی تو از اینجا شروع می‌شود.",
     icon: "⌂"
   },
   speaking: {
-    title: "مکالمه",
+    title: "مکالمه (Speaking)",
     description: "مکالمه انگلیسی را تمرین کن و روان‌تر صحبت کن.",
     icon: "◉"
   },
   grammar: {
-    title: "گرامر",
+    title: "گرامر (Grammar)",
     description: "گرامر انگلیسی را مرحله‌به‌مرحله یاد بگیر.",
     icon: "▤"
   },
   vocabulary: {
-    title: "واژگان",
+    title: "واژگان (Vocabulary)",
     description: "واژه‌های جدید یاد بگیر و دایره لغاتت را گسترش بده.",
     icon: "✧"
   },
   reading: {
-    title: "درک مطلب",
+    title: "درک مطلب (Reading)",
     description: "مهارت خواندن و درک متون انگلیسی را تقویت کن.",
     icon: "▥"
   },
   listening: {
-    title: "شنیداری",
+    title: "شنیداری (Listening)",
     description: "مهارت شنیدن زبان انگلیسی را تمرین کن.",
     icon: "♫"
   },
   pronunciation: {
-    title: "تلفظ",
+    title: "تلفظ (Pronunciation)",
     description: "صداهای انگلیسی، تکیه و تلفظ واژه‌ها را تمرین کن.",
     icon: "🔊"
   },
   writing: {
-    title: "نوشتن",
+    title: "نوشتن (Writing)",
     description: "مهارت نوشتن انگلیسی خودت را تقویت کن.",
     icon: "✎"
   },
   tests: {
-    title: "آزمون‌ها",
+    title: "آزمون‌ها (Tests)",
     description: "دانشت را با آزمون‌های انگلیسی ارزیابی کن.",
     icon: "▣"
   },
   progress: {
-    title: "پیشرفت من",
+    title: "پیشرفت من (My Progress)",
     description: "روند پیشرفت یادگیری خودت را دنبال کن.",
     icon: "◷"
   },
   profile: {
-    title: "پروفایل من",
+    title: "پروفایل من (My Profile)",
     description: "اطلاعات حساب و فضای یادگیری خودت را مدیریت کن.",
     icon: "◎"
   },
   placement: {
-    title: "آزمون تعیین سطح",
+    title: "آزمون تعیین سطح (Placement Test)",
     description: "سطح زبان انگلیسی خودت را از A1 تا C2 پیدا کن.",
     icon: "✦"
   }
