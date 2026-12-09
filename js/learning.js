@@ -463,13 +463,23 @@
     return u;
   }
 
+  function pauseAudio(){
+    const synth=window.speechSynthesis;
+    if(synth&&synth.speaking&&!synth.paused)try{synth.pause();}catch(e){}
+    if(activeAudio&&!activeAudio.paused)try{activeAudio.pause();}catch(e){}
+  }
+  function resumeAudio(){
+    const synth=window.speechSynthesis;
+    if(synth&&synth.paused)try{synth.resume();}catch(e){}
+    if(activeAudio&&activeAudio.paused)try{const p=activeAudio.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+  }
   function playConversation(lines,rate,status,onComplete){
     stopAudio();let index=0;
     const next=()=>{
       if(index>=lines.length){status.textContent="مکالمه تمام شد؛ حالا به سؤال‌ها پاسخ بده. / Conversation finished.";if(onComplete)onComplete();return;}
       const line=lines[index];
       status.textContent=line[0]+" is speaking…";
-      speak(line[1],rate,{voiceIndex:index%2,pitch:index%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0]+" / در حال پخش…",end:()=>{index++;next();},error:e=>{status.textContent="خطای پخش: "+(e.error||"نامشخص");if(onComplete)onComplete();}});
+      speak(line[1],rate,{voiceIndex:index%2,pitch:index%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0]+" / در حال پخش…",end:()=>{index++;next();},error:e=>{status.textContent="خطای پخش: "+(e.error||"نامشخص")+" / Audio playback failed.";if(onComplete)onComplete();}});
     };next();
   }
 
@@ -542,9 +552,12 @@
     function draw(){
       const x=listeningSets[i];
       const transcript=x.lines.map((line,n)=>'<div class="learn-question"><b>'+esc(line[0])+'</b><p class="learn-english">'+esc(line[1])+'</p><button class="learn-btn secondary" data-listen-line="'+n+'">▶ پخش جمله (Play line)</button></div>').join("");
-      panel("شنیداری","Listening practice: به مکالمه گوش بده، نکات را به خاطر بسپار و بعد به سؤال‌ها پاسخ بده.",'<div class="learn-card"><span class="learn-chip">CEFR '+x.level+' · Conversation '+(i+1)+' / '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>مکالمه انگلیسی دو نفره (Two-speaker conversation)</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش مکالمه (Play)</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته (Slow)</button><button class="learn-btn secondary" id="listen-stop">توقف (Stop)</button></div><div id="listen-status" class="learn-muted" aria-live="polite">برای شروع پخش را بزن. / Press Play to begin.</div><details><summary>نمایش متن مکالمه (Show transcript)</summary>'+transcript+'</details><button class="learn-btn" id="listen-quiz" disabled>شروع سؤال‌ها (Start questions)</button><button class="learn-btn secondary" id="listen-next">مکالمه بعدی (Next conversation)</button></div>');
+      panel("شنیداری","Listening practice: به مکالمه گوش بده، نکات را به خاطر بسپار و بعد به سؤال‌ها پاسخ بده.",'<div class="learn-card"><span class="learn-chip">CEFR '+x.level+' · Conversation '+(i+1)+' / '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>مکالمه انگلیسی دو نفره (Two-speaker conversation)</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش مکالمه (Play)</button><button class="learn-btn secondary" id="listen-pause">⏸ مکث (Pause)</button><button class="learn-btn secondary" id="listen-resume">▶ ادامه (Resume)</button><button class="learn-btn secondary" id="listen-replay">↻ پخش مجدد (Replay)</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته (Slow)</button><button class="learn-btn secondary" id="listen-stop">توقف (Stop)</button></div><div id="listen-status" class="learn-muted" aria-live="polite">برای شروع پخش را بزن. / Press Play to begin.</div><details><summary>نمایش متن مکالمه (Show transcript)</summary>'+transcript+'</details><button class="learn-btn" id="listen-quiz" disabled>شروع سؤال‌ها (Start questions)</button><button class="learn-btn secondary" id="listen-next">مکالمه بعدی (Next conversation)</button></div>');
       const status=$("#listen-status"),quiz=$("#listen-quiz");
       $("#listen-play").onclick=()=>playConversation(x.lines,.94,status,()=>{quiz.disabled=false;});
+      $("#listen-pause").onclick=()=>{pauseAudio();status.textContent="مکث شد. / Paused.";};
+      $("#listen-resume").onclick=()=>{resumeAudio();status.textContent="ادامه پخش. / Resuming…";};
+      $("#listen-replay").onclick=()=>playConversation(x.lines,.94,status,()=>{quiz.disabled=false;});
       $("#listen-slow").onclick=()=>playConversation(x.lines,.72,status,()=>{quiz.disabled=false;});
       $("#listen-stop").onclick=()=>{stopAudio();status.textContent="پخش متوقف شد. / Playback stopped.";};
       document.querySelectorAll("[data-listen-line]").forEach(b=>b.onclick=()=>{const line=x.lines[Number(b.dataset.listenLine)];speak(line[1],.82,{voiceIndex:Number(b.dataset.listenLine)%2,pitch:Number(b.dataset.listenLine)%2===0?1.04:.94,start:()=>status.textContent="🔊 "+line[0],end:()=>status.textContent="جمله تمام شد. / Line finished.",error:e=>status.textContent="خطای پخش: "+(e.error||"نامشخص")});});
