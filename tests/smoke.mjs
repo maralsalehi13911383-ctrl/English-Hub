@@ -22,6 +22,7 @@ for (const route of ["grammar", "vocabulary", "reading", "listening", "writing",
 assert.ok(learning.includes("window.openPage=function"), "learning.js must provide the page router");
 assert.ok(app.includes("window.openPage(link.dataset.page)"), "sidebar navigation must call the overridable router");
 assert.ok(app.includes("window.openPage(button.dataset.open)"), "dashboard cards must call the overridable router");
+assert.ok(app.includes('auth.signInWithOAuth') || app.includes('signInWithOAuth({'), "Google OAuth button handler must be wired in app.js");
 for (const table of ["profiles", "chat_conversations", "chat_messages", "lesson_completions", "quiz_attempts"]) {
   assert.ok(schema.includes(`public.${table}`), `Supabase schema missing table: ${table}`);
 }
@@ -29,7 +30,6 @@ for (const table of ["chat_conversations", "chat_messages"]) {
   assert.ok(chat.includes(table), `chat history must use ${table}`);
 }
 assert.ok(chat.includes('dataset.page = "chat-history"'), "chat history navigation must be registered");
-assert.ok(app.includes("signInWithOAuth"), "Google OAuth handler must exist");
 assert.ok(auth.includes("signInWithPassword"), "email/password login handler must exist");
 assert.ok(api.includes("process.env.GAPGPT_API_KEY"), "AI API key must be read from server environment");
 assert.ok(api.includes("https://api.gapgpt.app/v1/chat/completions"), "GapGPT endpoint must be configured");
