@@ -658,7 +658,7 @@
     window.__ehPage="profile";await loadLevel();panel("پروفایل من","اطلاعات سطح و مسیر یادگیری.",'<div class="learn-card"><h3>سطح فعلی</h3><p>'+userLevel+' — '+levelNames[userLevel]+'</p><p>برای به‌روزرسانی سطح، آزمون تعیین سطح (Placement Test) را دوباره انجام بده.</p><button class="learn-btn" id="profile-placement">آزمون تعیین سطح (Placement Test)</button></div>');$("#profile-placement").onclick=placementPage;
   }
 
-  window.openPage=function(p){
+  const learningRouter=function(p){
     if(p==="dashboard"){location.reload();return;}
     if(p==="grammar")return grammarPage();
     if(p==="vocabulary")return vocabularyPage();
@@ -672,6 +672,9 @@
     if(p==="profile")return profilePage();
     if(p==="reading")return readingPage();
   };
+  window.__englishHubLearningOpenPage=learningRouter;
+  window.__englishHubLearningReady=true;
+  window.openPage=learningRouter;
   loadLevel();
   console.log("English Hub complete learning modules loaded.");
 })();
