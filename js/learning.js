@@ -172,7 +172,8 @@
     activeUtterance=u;speechSynthesis.speak(u);return u;
   }
 
-  function grammarPage(){
+  async function grammarPage(){
+    await loadLevel();
     window.__ehPage="grammar";
     const list=grammar.filter(g=>levels.indexOf(g[1])<=levels.indexOf(userLevel));
     panel("گرامر","مسیر جامع گرامر از A1 تا C1؛ درس‌ها بر اساس سطح تعیین‌شده مرتب شده‌اند.",'<p>سطح فعلی: <b>'+userLevel+' — '+levelNames[userLevel]+'</b></p><div class="learn-grid">'+list.map((g,i)=>'<article class="learn-card"><span class="learn-chip">'+g[1]+'</span><h3>'+esc(g[0])+'</h3><p>'+esc(g[2])+'</p><button class="learn-btn" data-grammar="'+i+'">مشاهده درس کامل</button></article>').join("")+'</div>');
@@ -182,7 +183,8 @@
       $("#grammar-back").onclick=grammarPage;$("#grammar-practice").onclick=()=>freeAnswer("grammar",g[0],"Write three original English sentences using "+g[0]+".");
     });
   }
-  function vocabularyPage(){
+  async function vocabularyPage(){
+    await loadLevel();
     window.__ehPage="vocabulary";const bank=words[userLevel]||words.B1;let i=0;
     function draw(){
       const w=bank[i];
