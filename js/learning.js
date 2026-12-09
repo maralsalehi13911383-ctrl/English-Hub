@@ -381,7 +381,7 @@
   }
 
   function quizPage(key,qs,title,intro){
-    window.__ehPage=key==="placement"?"placement":"tests";
+    window.__ehPage=key==="placement"?"placement":key.startsWith("listening-")?"listening":"tests";
     panel(title,intro,'<form id="eh-quiz">'+qs.map((q,i)=>'<div class="learn-question"><strong>'+(i+1)+'. '+esc(q[0])+'</strong>'+q[1].map((a,j)=>'<label class="learn-option"><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(a)+'</label>').join("")+'</div>').join("")+'<button class="learn-btn" type="submit">ثبت و بررسی پاسخ‌ها</button></form><div id="eh-result"></div>');
     $("#eh-quiz").onsubmit=async e=>{
       e.preventDefault();const answers=qs.map((q,i)=>Number(new FormData(e.currentTarget).get("q"+i)));
