@@ -492,7 +492,45 @@ function addLogoutButton() {
 }
 
 // Navigate between learning sections.
+// Retry the learning bundle if the first page-load attempt did not initialize it.
+let learningLoadPromise = null;
+function loadLearningPage(pageName) {
+  if (learningLoadPromise) {
+    return learningLoadPromise.then(() => {
+      if (typeof window.__englishHubLearningOpenPage === "function") {
+        return window.__englishHubLearningOpenPage(pageName);
+      }
+      throw new Error("Learning module did not expose its router.");
+    });
+  }
+  learningLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "/js/learning.js?v=20261209-17";
+    script.async = true;
+    script.onload = () => {
+      if (typeof window.__englishHubLearningOpenPage === "function") resolve();
+      else reject(new Error("فایل آموزش بارگذاری شد، اما راه‌انداز بخش‌ها فعال نشد."));
+    };
+    script.onerror = () => reject(new Error("بارگذاری فایل آموزش ناموفق بود. مسیر /js/learning.js را بررسی کن."));
+    document.head.appendChild(script);
+  }).catch(error => {
+    learningLoadPromise = null;
+    const main = document.querySelector(".content-grid");
+    if (main) main.innerHTML = '<section class="main-panel"><h2>خطا در بارگذاری آموزش (Learning load error)</h2><p dir="rtl">' + String(error.message || error) + '</p><button class="primary-button" onclick="location.reload()">تلاش دوباره (Retry)</button></section>';
+    console.error("English Hub learning module:", error);
+    throw error;
+  });
+  return learningLoadPromise.then(() => window.__englishHubLearningOpenPage(pageName));
+}
+
 function openPage(pageName) {
+  const learningPages = ["speaking", "grammar", "vocabulary", "reading", "listening", "pronunciation", "writing", "tests", "progress", "profile", "placement"];
+  if (learningPages.includes(pageName)) {
+    if (window.__englishHubLearningReady && typeof window.__englishHubLearningOpenPage === "function") {
+      return window.__englishHubLearningOpenPage(pageName);
+    }
+    return loadLearningPage(pageName);
+  }
   const page = pageInfo[pageName];
 
   if (!page) return;
