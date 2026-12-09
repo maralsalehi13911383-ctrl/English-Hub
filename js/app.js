@@ -30,6 +30,11 @@ const pageInfo = {
     description: "مهارت شنیدن زبان انگلیسی را تمرین کن.",
     icon: "♫"
   },
+  pronunciation: {
+    title: "تلفظ",
+    description: "صداهای انگلیسی، تکیه و تلفظ واژه‌ها را تمرین کن.",
+    icon: "🔊"
+  },
   writing: {
     title: "نوشتن",
     description: "مهارت نوشتن انگلیسی خودت را تقویت کن.",

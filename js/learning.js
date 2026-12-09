@@ -48,7 +48,17 @@
       ["usually","/ˈjuːʒuəli/","یوژوئِلی","adverb","معمولاً","in most situations; most of the time","I usually walk to school.","من معمولاً پیاده به مدرسه می‌روم."],
       ["hungry","/ˈhʌŋɡri/","هانگری","adjective","گرسنه","needing or wanting food","The children are hungry.","بچه‌ها گرسنه‌اند."],
       ["borrow","/ˈbɑːroʊ/","بارو","verb","قرض گرفتن","to take and use something and return it later","Can I borrow your pen?","می‌توانم خودکارت را قرض بگیرم؟"],
-      ["weather","/ˈweðər/","وِذِر","noun","آب‌وهوا","the condition of the air outside","The weather is sunny today.","امروز هوا آفتابی است."]
+      ["weather","/ˈweðər/","وِذِر","noun","آب‌وهوا","the condition of the air outside","The weather is sunny today.","امروز هوا آفتابی است."],
+      ["hello","/həˈloʊ/","هِلو","interjection","سلام","used when meeting someone","Hello, how are you?","سلام، حالت چطور است؟"],
+      ["friend","/frend/","فِرِند","noun","دوست","a person you know and like","My friend is kind.","دوستم مهربان است."],
+      ["school","/skuːl/","اِسکول","noun","مدرسه","a place where students learn","Our school is near my home.","مدرسه ما نزدیک خانه‌ام است."],
+      ["important","/ɪmˈpɔːrtənt/","ایمپورتِنت","adjective","مهم","having great value","English is important.","انگلیسی مهم است."],
+      ["answer","/ˈænsər/","اَنسِر","noun/verb","پاسخ؛ پاسخ دادن","a reply to a question","Please answer me.","لطفاً به من پاسخ بده."],
+      ["question","/ˈkwestʃən/","کوئِسچِن","noun","سؤال","a sentence asking for information","I have a question.","من یک سؤال دارم."],
+      ["learn","/lɜːrn/","لِرن","verb","یاد گرفتن","to get knowledge or skill","I learn English every day.","هر روز انگلیسی یاد می‌گیرم."],
+      ["different","/ˈdɪfrənt/","دیفرِنت","adjective","متفاوت","not the same","We have different ideas.","ایده‌های متفاوتی داریم."],
+      ["early","/ˈɜːrli/","اِرلی","adverb","زود","before the usual time","I get up early.","زود بیدار می‌شوم."],
+      ["weekend","/ˌwiːkˈend/","ویک‌اِند","noun","آخر هفته","the end of the week","We travel at the weekend.","آخر هفته سفر می‌کنیم."]
     ],
     A2:[
       ["decide","/dɪˈsaɪd/","دیساید","verb","تصمیم گرفتن","to choose after thinking","We decided to stay home.","تصمیم گرفتیم خانه بمانیم."],
@@ -56,7 +66,17 @@
       ["improve","/ɪmˈpruːv/","ایمپروو","verb","بهبود دادن","to become or make something better","I want to improve my English.","می‌خواهم انگلیسی‌ام را بهتر کنم."],
       ["appointment","/əˈpɔɪntmənt/","اَپوینتمِنت","noun","قرار ملاقات","an arrangement to meet someone","I have a doctor's appointment.","با پزشک وقت ملاقات دارم."],
       ["careful","/ˈkerfəl/","کِرفُل","adjective","مراقب، بادقت","giving attention to avoid mistakes or danger","Be careful when you cross the road.","هنگام عبور از خیابان مراقب باش."],
-      ["available","/əˈveɪləbəl/","اَوِیلِبُل","adjective","در دسترس، موجود","able to be used or obtained","Is this room available?","این اتاق در دسترس است؟"]
+      ["available","/əˈveɪləbəl/","اَوِیلِبُل","adjective","در دسترس، موجود","able to be used or obtained","Is this room available?","این اتاق در دسترس است؟"],
+      ["experience","/ɪkˈspɪriəns/","اکسپیریِنس","noun","تجربه","knowledge gained by doing something","It was a great experience.","تجربه خوبی بود."],
+      ["healthy","/ˈhelθi/","هِلاثی","adjective","سالم","good for your health","Exercise keeps us healthy.","ورزش ما را سالم نگه می‌دارد."],
+      ["prepare","/prɪˈper/","پریپِر","verb","آماده کردن","to make something ready","I must prepare for the exam.","باید برای امتحان آماده شوم."],
+      ["journey","/ˈdʒɜːrni/","جِرنی","noun","سفر","travelling from one place to another","The journey took hours.","سفر ساعت‌ها طول کشید."],
+      ["quiet","/ˈkwaɪət/","کوایِت","adjective","ساکت","making little noise","I need a quiet room.","به اتاقی ساکت نیاز دارم."],
+      ["invite","/ɪnˈvaɪt/","این‌وایت","verb","دعوت کردن","to ask someone to come","I will invite my friends.","دوستانم را دعوت می‌کنم."],
+      ["perhaps","/pərˈhæps/","پِر‌هَپس","adverb","شاید","possibly; maybe","Perhaps she is busy.","شاید او مشغول باشد."],
+      ["return","/rɪˈtɜːrn/","ریتِرن","verb","برگشتن","to go back","She returned home late.","او دیر به خانه برگشت."],
+      ["lend","/lend/","لِند","verb","قرض دادن","to give temporarily","Can you lend me a pen?","می‌توانی خودکاری به من قرض بدهی؟"],
+      ["instead","/ɪnˈsted/","اینستِد","adverb","در عوض","as another choice","Let's walk instead.","به‌جایش پیاده برویم."]
     ],
     B1:[
       ["ambitious","/æmˈbɪʃəs/","اَمبیشِس","adjective","بلندپرواز","having a strong desire to succeed","She is an ambitious student.","او دانش‌آموزی بلندپرواز است."],
@@ -64,7 +84,17 @@
       ["opportunity","/ˌɑːpərˈtuːnəti/","آپِرتونِتی","noun","فرصت","a situation that makes it possible to do something","This is a great opportunity.","این فرصت فوق‌العاده‌ای است."],
       ["achievement","/əˈtʃiːvmənt/","اَچیومِنت","noun","دستاورد","something important that you succeed in doing","Winning was a great achievement.","برنده شدن دستاورد بزرگی بود."],
       ["enthusiasm","/ɪnˈθuːziæzəm/","اِنثوزیَزِم","noun","اشتیاق","strong interest and excitement","She speaks with enthusiasm.","او با اشتیاق صحبت می‌کند."],
-      ["environment","/ɪnˈvaɪrənmənt/","اِن‌وایرِنمِنت","noun","محیط زیست، محیط","the natural world or conditions around us","We should protect the environment.","باید از محیط زیست محافظت کنیم."]
+      ["environment","/ɪnˈvaɪrənmənt/","اِن‌وایرِنمِنت","noun","محیط زیست، محیط","the natural world or conditions around us","We should protect the environment.","باید از محیط زیست محافظت کنیم."],
+      ["consider","/kənˈsɪdər/","کِنسیدِر","verb","در نظر گرفتن","to think carefully about","Consider every option.","هر گزینه‌ای را در نظر بگیر."],
+      ["avoid","/əˈvɔɪd/","اَوُید","verb","اجتناب کردن","to stay away from","Avoid making the same mistake.","از تکرار همان اشتباه دوری کن."],
+      ["confidence","/ˈkɑːnfɪdəns/","کانفیدِنس","noun","اعتمادبه‌نفس","belief in your own ability","Practice builds confidence.","تمرین اعتمادبه‌نفس می‌سازد."],
+      ["require","/rɪˈkwaɪər/","ریکوایِر","verb","نیاز داشتن","to need something","This job requires experience.","این شغل به تجربه نیاز دارد."],
+      ["suggest","/səˈdʒest/","سَجِست","verb","پیشنهاد دادن","to offer an idea","I suggest taking a break.","پیشنهاد می‌کنم استراحت کنی."],
+      ["decision","/dɪˈsɪʒən/","دیسِژِن","noun","تصمیم","a choice made after thinking","It was a hard decision.","تصمیم سختی بود."],
+      ["increase","/ɪnˈkriːs/","اینکریس","verb","افزایش دادن","to become or make greater","Prices may increase.","قیمت‌ها ممکن است افزایش یابند."],
+      ["reduce","/rɪˈduːs/","ریدوس","verb","کاهش دادن","to make less","We should reduce waste.","باید زباله را کاهش دهیم."],
+      ["likely","/ˈlaɪkli/","لایکلی","adjective","محتمل","probably going to happen","Rain is likely tonight.","امشب احتمال باران هست."],
+      ["relationship","/rɪˈleɪʃənʃɪp/","ریلِیشِن‌شیپ","noun","رابطه","the way people are connected","Trust matters in a relationship.","اعتماد در رابطه مهم است."]
     ],
     B2:[
       ["significant","/sɪɡˈnɪfɪkənt/","سیگنیفیکِنت","adjective","قابل‌توجه، مهم","large or important enough to have an effect","There has been a significant change.","تغییر قابل‌توجهی رخ داده است."],
@@ -72,7 +102,17 @@
       ["consequence","/ˈkɑːnsəkwens/","کانسِکوِنس","noun","پیامد","a result of an action or situation","Every choice has a consequence.","هر انتخابی پیامدی دارد."],
       ["maintain","/meɪnˈteɪn/","مِینتِین","verb","حفظ کردن","to keep something at the same level or condition","It is hard to maintain focus.","حفظ تمرکز دشوار است."],
       ["perspective","/pərˈspektɪv/","پِرسپِکتیو","noun","دیدگاه","a way of thinking about something","Try to see it from her perspective.","سعی کن از دیدگاه او نگاه کنی."],
-      ["efficient","/ɪˈfɪʃənt/","اِفیشِنت","adjective","کارآمد","working well without wasting time or resources","This is an efficient method.","این روش کارآمدی است."]
+      ["efficient","/ɪˈfɪʃənt/","اِفیشِنت","adjective","کارآمد","working well without wasting time or resources","This is an efficient method.","این روش کارآمدی است."],
+      ["assess","/əˈses/","اَسِس","verb","ارزیابی کردن","to judge quality or importance","Teachers assess progress.","معلمان پیشرفت را ارزیابی می‌کنند."],
+      ["considerable","/kənˈsɪdərəbəl/","کِنسیدِرِبُل","adjective","قابل‌توجه","large enough to notice","It needs considerable effort.","به تلاش قابل‌توجهی نیاز دارد."],
+      ["interpret","/ɪnˈtɜːrprɪt/","اینتِرپریت","verb","تفسیر کردن","to explain meaning","Interpret the results carefully.","نتایج را با دقت تفسیر کن."],
+      ["establish","/ɪˈstæblɪʃ/","اِستَبلِش","verb","تأسیس کردن","to create or start","They established a company.","آن‌ها شرکتی تأسیس کردند."],
+      ["alternative","/ɔːlˈtɜːrnətɪv/","آلترنِتیو","noun","جایگزین","another choice","We need an alternative solution.","به راه‌حل جایگزینی نیاز داریم."],
+      ["assumption","/əˈsʌmpʃən/","اَسامپشِن","noun","فرض","something accepted without proof","That assumption is wrong.","آن فرض اشتباه است."],
+      ["emphasize","/ˈemfəsaɪz/","اِمفِسایز","verb","تأکید کردن","to give special importance","The report emphasizes education.","گزارش بر آموزش تأکید می‌کند."],
+      ["outcome","/ˈaʊtkʌm/","اَوت‌کام","noun","نتیجه","the final result","We await the outcome.","منتظر نتیجه هستیم."],
+      ["relevant","/ˈreləvənt/","رِلِوِنت","adjective","مرتبط","connected with the subject","Include relevant details.","جزئیات مرتبط را وارد کن."],
+      ["accurate","/ˈækjərət/","اَکیورِت","adjective","دقیق","correct and without mistakes","The information is accurate.","اطلاعات دقیق است."]
     ],
     C1:[
       ["comprehensive","/ˌkɑːmprɪˈhensɪv/","کامپرِهِنسیو","adjective","جامع","including nearly all relevant details","The report provides a comprehensive analysis.","گزارش تحلیلی جامع ارائه می‌دهد."],
@@ -80,7 +120,17 @@
       ["undermine","/ˌʌndərˈmaɪn/","آندِرماین","verb","تضعیف کردن","to make someone or something weaker","Criticism can undermine confidence.","انتقاد می‌تواند اعتمادبه‌نفس را تضعیف کند."],
       ["inevitable","/ɪnˈevɪtəbəl/","اِنِوِیتِبُل","adjective","اجتناب‌ناپذیر","certain to happen and impossible to avoid","Change is inevitable.","تغییر اجتناب‌ناپذیر است."],
       ["persuasive","/pərˈsweɪsɪv/","پِرسوِیسیو","adjective","متقاعدکننده","good at making someone agree","She gave a persuasive argument.","او استدلالی متقاعدکننده ارائه کرد."],
-      ["substantial","/səbˈstænʃəl/","سابستَنشِل","adjective","قابل‌توجه، چشمگیر","large in amount, value or importance","The project requires substantial investment.","این پروژه به سرمایه‌گذاری قابل‌توجه نیاز دارد."]
+      ["substantial","/səbˈstænʃəl/","سابستَنشِل","adjective","قابل‌توجه، چشمگیر","large in amount, value or importance","The project requires substantial investment.","این پروژه به سرمایه‌گذاری قابل‌توجه نیاز دارد."],
+      ["subsequent","/ˈsʌbsɪkwənt/","سابسیکوِنت","adjective","بعدی","happening after something","The subsequent discussion was useful.","بحث بعدی مفید بود."],
+      ["undoubtedly","/ʌnˈdaʊtɪdli/","آندَوتِدلی","adverb","بی‌تردید","certainly","She is undoubtedly talented.","او بی‌تردید بااستعداد است."],
+      ["notion","/ˈnoʊʃən/","نوشِن","noun","مفهوم؛ تصور","an idea or belief","I reject that notion.","آن تصور را رد می‌کنم."],
+      ["coherent","/koʊˈhɪrənt/","کوهیرِنت","adjective","منسجم","logical and well organized","The essay is coherent.","مقاله منسجم است."],
+      ["allocate","/ˈæləkeɪt/","اَلُکِیت","verb","اختصاص دادن","to give for a purpose","They allocated more time.","آن‌ها زمان بیشتری اختصاص دادند."],
+      ["controversial","/ˌkɑːntrəˈvɜːrʃəl/","کانترووِرشیِل","adjective","بحث‌برانگیز","causing disagreement","It is a controversial issue.","موضوع بحث‌برانگیزی است."],
+      ["diminish","/dɪˈmɪnɪʃ/","دیمینیش","verb","کاهش یافتن","to become or make less","The pain diminished.","درد کاهش یافت."],
+      ["explicit","/ɪkˈsplɪsɪt/","اکسپلیسیت","adjective","صریح","clear and direct","Give explicit instructions.","دستورالعمل‌های صریح بده."],
+      ["facilitate","/fəˈsɪlɪteɪt/","فَسیلیتِیت","verb","تسهیل کردن","to make something easier","Technology facilitates learning.","فناوری یادگیری را آسان می‌کند."],
+      ["convey","/kənˈveɪ/","کِن‌وِی","verb","منتقل کردن","to communicate an idea","Words convey meaning.","واژه‌ها معنا را منتقل می‌کنند."]
     ],
     C2:[
       ["meticulous","/məˈtɪkjələs/","مِتیکیولِس","adjective","بسیار دقیق","very careful about small details","She kept meticulous records.","او سوابق را با دقت موشکافانه نگه داشت."],
@@ -88,7 +138,17 @@
       ["scrutinize","/ˈskruːtənaɪz/","اسکروتِنایز","verb","موشکافانه بررسی کردن","to examine something very carefully","The committee scrutinized the proposal.","کمیته پیشنهاد را موشکافانه بررسی کرد."],
       ["eloquent","/ˈeləkwənt/","اِلِکوِنت","adjective","شیوا و فصیح","able to express ideas clearly and effectively","He delivered an eloquent speech.","او سخنرانی شیوایی ارائه کرد."],
       ["pragmatic","/præɡˈmætɪk/","پِرَگمَتیک","adjective","عمل‌گرا","dealing with problems in a practical way","We need a pragmatic solution.","به راه‌حلی عمل‌گرایانه نیاز داریم."],
-      ["resilient","/rɪˈzɪliənt/","ریزِیلیِنت","adjective","تاب‌آور","able to recover quickly from difficulties","The community proved resilient.","جامعه تاب‌آوری خود را نشان داد."]
+      ["resilient","/rɪˈzɪliənt/","ریزِیلیِنت","adjective","تاب‌آور","able to recover quickly from difficulties","The community proved resilient.","جامعه تاب‌آوری خود را نشان داد."],
+      ["pervasive","/pərˈveɪsɪv/","پِروِیسیو","adjective","فراگیر","spreading throughout","Technology has a pervasive influence.","فناوری تأثیر فراگیری دارد."],
+      ["scrupulous","/ˈskruːpjələs/","اِسکروپیولِس","adjective","بسیار دقیق و اصولی","very careful to do what is right","She is scrupulous about details.","او درباره جزئیات بسیار دقیق است."],
+      ["exacerbate","/ɪɡˈzæsərbeɪt/","اِگزَسِربِیت","verb","تشدید کردن","to make a problem worse","Delays exacerbate the problem.","تأخیرها مشکل را تشدید می‌کنند."],
+      ["nuanced","/ˈnuːɑːnst/","نیوانست","adjective","دارای ظرافت معنایی","showing subtle differences","It is a nuanced argument.","استدلال ظریفی است."],
+      ["prerequisite","/ˌpriːˈrekwəzɪt/","پری‌رِکوِزیت","noun","پیش‌نیاز","something required beforehand","Practice is a prerequisite.","تمرین یک پیش‌نیاز است."],
+      ["arbitrary","/ˈɑːrbɪtreri/","آربیتِرِری","adjective","دلبخواهی","based on personal choice","The decision seemed arbitrary.","تصمیم دلبخواهی به نظر می‌رسید."],
+      ["plausible","/ˈplɔːzəbəl/","پلازیبُل","adjective","باورپذیر","seeming reasonable","That is a plausible explanation.","این توضیح باورپذیر است."],
+      ["contemplate","/ˈkɑːntəmpleɪt/","کانتِمپلیت","verb","عمیقاً اندیشیدن","to think deeply","She contemplated the offer.","او درباره پیشنهاد عمیقاً فکر کرد."],
+      ["discrepancy","/dɪˈskrepənsi/","دیسکِرِپِنسی","noun","مغایرت","a difference that should not exist","We found a discrepancy.","مغایرتی پیدا کردیم."],
+      ["obsolete","/ˌɑːbsəˈliːt/","آبسِلیت","adjective","منسوخ","no longer used","This device is obsolete.","این دستگاه منسوخ است."]
     ]
   };
 
@@ -133,7 +193,11 @@
   const listeningSets=[
     {title:"Daily routine",level:"A1",text:"I usually wake up at seven o'clock. I have breakfast with my family and then I walk to school. My classes start at eight.",qs:[["What time does the speaker usually wake up?",["At six","At seven","At eight"],1,"او می‌گوید ساعت هفت بیدار می‌شود."],["How does the speaker go to school?",["By bus","By car","On foot"],2,"walk to school یعنی پیاده به مدرسه رفتن."]]},
     {title:"A change of plans",level:"B1",text:"We had planned to have a picnic on Saturday, but the weather forecast said it would rain heavily. Instead, we booked a table at a small restaurant near the station.",qs:[["Why did they change their plan?",["Someone was ill","Heavy rain was expected","The restaurant was closed"],1,"دلیل تغییر برنامه، پیش‌بینی باران شدید بود."],["Where did they book a table?",["Near the station","At the park","At home"],0,"رستوران نزدیک ایستگاه بود."]]},
-    {title:"Technology and attention",level:"B2",text:"Although digital devices make information easier to access, constant notifications can interrupt concentration. One practical solution is to turn off nonessential alerts while working on demanding tasks.",qs:[["What problem do notifications cause?",["They reduce internet speed","They interrupt concentration","They delete information"],1,"interrupt concentration یعنی قطع کردن تمرکز."],["What solution is suggested?",["Buying a new device","Working longer","Turning off nonessential alerts"],2,"پیشنهاد متن خاموش کردن اعلان‌های غیرضروری است."]]}
+    {title:"A busy morning",level:"A1",text:"Tom gets up at six thirty. He takes a shower, eats eggs for breakfast, and leaves home at seven thirty. He walks to the bus stop with his sister.",qs:[["What time does Tom get up?",["Six thirty","Seven thirty","Eight"],0,"تام ساعت شش و نیم بیدار می‌شود."],["Who walks with Tom?",["His brother","His sister","His friend"],1,"او با خواهرش تا ایستگاه می‌رود."]]},
+    {title:"Planning a weekend",level:"A2",text:"Mina wanted to visit a museum on Saturday, but she discovered that it was closed. She checked the website and found an art exhibition that opened on Sunday afternoon.",qs:[["Why couldn't Mina visit the museum on Saturday?",["It was closed","She was ill","It was too far"],0,"موزه شنبه تعطیل بود."],["When does the exhibition open?",["Saturday morning","Sunday afternoon","Monday evening"],1,"نمایشگاه یکشنبه بعدازظهر باز می‌شود."]]},
+    {title:"Learning a new skill",level:"B1",text:"When Daniel started learning to code, he found it difficult to understand basic concepts. Instead of giving up, he divided each problem into smaller tasks and practised for thirty minutes every day. After a few months, he became more confident.",qs:[["What did Daniel do when coding felt difficult?",["He stopped studying","He broke problems into smaller tasks","He changed his teacher"],1,"او مسئله‌ها را به کارهای کوچک‌تر تقسیم کرد."],["What changed after a few months?",["He became more confident","He forgot the basics","He stopped practising"],0,"بعد از چند ماه اعتمادبه‌نفس بیشتری پیدا کرد."]]},
+    {title:"A community project",level:"B2",text:"The local council has introduced a project to reduce food waste. Restaurants can donate unused meals to community centres, where volunteers distribute them to families. The organisers say the programme will be evaluated after six months.",qs:[["What is the main aim of the project?",["To increase restaurant profits","To reduce food waste","To build more restaurants"],1,"هدف اصلی کاهش دورریز غذاست."],["When will the programme be evaluated?",["After six months","After one year","Every week"],0,"پس از شش ماه ارزیابی می‌شود."]]},
+    {title:"The value of curiosity",level:"C1",text:"Curiosity is often treated as a personal trait, yet it can also be cultivated through deliberate habits. Asking precise questions, examining unfamiliar viewpoints, and remaining open to contradictory evidence can deepen understanding. Intellectual humility is essential because confidence should never replace careful investigation.",qs:[["How can curiosity be developed?",["By avoiding unfamiliar ideas","Through deliberate habits and questioning","By accepting every claim"],1,"کنجکاوی با عادت‌های آگاهانه و پرسشگری پرورش می‌یابد."],["What should confidence not replace?",["Careful investigation","Open discussion","Creative thinking"],0,"اعتمادبه‌نفس نباید جای بررسی دقیق را بگیرد."]]}
   ];
 
   let userLevel=localStorage.getItem("eh_level")||"B1";
@@ -166,10 +230,14 @@
   }
   function showFeedback(target,answer){target.innerHTML='<div class="learn-result feedback-block">'+esc(answer).replace(/\n/g,"<br>")+'</div>';}
   function speak(text,rate=.9){
-    if(!("speechSynthesis" in window))throw new Error("مرورگر این دستگاه پخش گفتار را پشتیبانی نمی‌کند.");
-    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate;
-    const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang==="en-US")||voices.find(x=>x.lang.startsWith("en"));if(v)u.voice=v;
-    activeUtterance=u;speechSynthesis.speak(u);return u;
+    const synth=window.speechSynthesis;
+    if(!synth || typeof window.SpeechSynthesisUtterance!=="function") throw new Error("پخش گفتار در این مرورگر پشتیبانی نمی‌شود؛ Chrome یا Edge را به‌روز کن.");
+    if(!String(text||"").trim()) throw new Error("متنی برای پخش وجود ندارد.");
+    try{synth.cancel();synth.resume();}catch(e){}
+    const u=new SpeechSynthesisUtterance(String(text));u.lang="en-US";u.rate=Math.max(.55,Math.min(1.15,rate));u.pitch=1;u.volume=1;activeUtterance=u;
+    const launch=()=>{try{const voices=synth.getVoices()||[];const v=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;synth.speak(u);setTimeout(()=>{if(synth.paused)synth.resume();},300);}catch(e){if(u.onerror)u.onerror({error:"synthesis-failed"});}};
+    if(!synth.getVoices().length){let done=false;const ready=()=>{if(done)return;done=true;synth.removeEventListener("voiceschanged",ready);launch();};synth.addEventListener("voiceschanged",ready);setTimeout(ready,800);}else launch();
+    return u;
   }
 
   async function grammarPage(){
@@ -221,14 +289,30 @@
     window.__ehPage="listening";let i=0;
     function draw(){
       const x=listeningSets[i];
-      panel("شنیداری","تمرین شنیداری با صدای انگلیسی تولیدشده در مرورگر؛ امکان تکرار و تغییر سرعت دارد. متن تا زمان باز کردن بخش نمایش متن مخفی می‌ماند.",'<div class="learn-card"><span class="learn-chip">'+x.level+'</span><h3>'+esc(x.title)+'</h3><p>اول گوش بده؛ چند بار پخش کن و بعد به پرسش‌ها جواب بده.</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش صدا</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته</button><button class="learn-btn secondary" id="listen-stop">توقف</button></div><div id="listen-status" class="learn-muted" aria-live="polite"></div><details><summary>نمایش متن پس از گوش دادن</summary><p class="learn-english">'+esc(x.text)+'</p></details><button class="learn-btn" id="listen-quiz">شروع سؤال‌های شنیداری</button><button class="learn-btn secondary" id="listen-next">تمرین بعدی</button></div>');
-      const play=rate=>{try{const u=speak(x.text,rate);$("#listen-status").textContent="در حال پخش صدای انگلیسی دستگاه…";u.onend=()=>$("#listen-status").textContent="پخش تمام شد؛ می‌توانی به سؤال‌ها پاسخ بدهی.";u.onerror=()=>$("#listen-status").textContent="پخش صدا ناموفق بود. مرورگر دیگری را امتحان کن.";}catch(e){$("#listen-status").textContent=e.message;}};
-      $("#listen-play").onclick=()=>play(.9);$("#listen-slow").onclick=()=>play(.7);$("#listen-stop").onclick=()=>{speechSynthesis.cancel();$("#listen-status").textContent="پخش متوقف شد.";};
+      panel("شنیداری","ابتدا بدون دیدن متن گوش بده؛ امکان پخش آهسته، تکرار و شنیدن جمله‌به‌جمله وجود دارد.",'<div class="learn-card"><span class="learn-chip">'+x.level+' · تمرین '+(i+1)+' از '+listeningSets.length+'</span><h3>'+esc(x.title)+'</h3><p>برای شروع دکمه پخش را بزن.</p><div class="audio-controls"><button class="learn-btn" id="listen-play">▶ پخش کامل</button><button class="learn-btn secondary" id="listen-slow">پخش آهسته</button><button class="learn-btn secondary" id="listen-stop">توقف</button></div><div id="listen-status" class="learn-muted" aria-live="polite">آماده پخش</div><details><summary>نمایش متن و پخش جمله‌ای</summary><p class="learn-english">'+esc(x.text)+'</p>'+x.text.split(/(?<=[.!?])\\s+/).map((s,n)=>'<button class="learn-btn secondary" data-sentence="'+n+'">▶ جمله '+(n+1)+'</button>').join("")+'</details><button class="learn-btn" id="listen-quiz">شروع سؤال‌های شنیداری</button><button class="learn-btn secondary" id="listen-next">تمرین بعدی</button></div>');
+      const status=$("#listen-status");
+      const play=(txt,rate)=>{try{status.textContent="در حال آماده‌سازی صدا…";const u=speak(txt,rate);u.onstart=()=>status.textContent="🔊 صدا در حال پخش است…";u.onend=()=>status.textContent="پخش تمام شد؛ حالا به سؤال‌ها پاسخ بده.";u.onerror=e=>status.textContent="خطای پخش صدا: "+(e.error||"نامشخص")+"؛ صدای دستگاه را بررسی کن.";}catch(e){status.textContent=e.message;}};
+      $("#listen-play").onclick=()=>play(x.text,.92);$("#listen-slow").onclick=()=>play(x.text,.68);
+      $("#listen-stop").onclick=()=>{window.speechSynthesis?.cancel();status.textContent="پخش متوقف شد.";};
+      document.querySelectorAll("[data-sentence]").forEach(b=>b.onclick=()=>play(x.text.split(/(?<=[.!?])\\s+/)[Number(b.dataset.sentence)],.82));
       $("#listen-quiz").onclick=()=>quizPage("listening-"+x.level,x.qs,"سؤال‌های شنیداری","بر اساس چیزی که شنیدی پاسخ بده.");
-      $("#listen-next").onclick=()=>{i=(i+1)%listeningSets.length;draw();};
+      $("#listen-next").onclick=()=>{window.speechSynthesis?.cancel();i=(i+1)%listeningSets.length;draw();};
     }draw();
   }
-
+  function pronunciationPage(){
+    window.__ehPage="pronunciation";let i=0;
+    const drills=[
+      {title:"تفاوت /iː/ و /ɪ/",items:[["sheep","/ʃiːp/","گوسفند"],["ship","/ʃɪp/","کشتی"],["leave","/liːv/","ترک کردن"],["live","/lɪv/","زندگی کردن"]],tip:"/iː/ کشیده‌تر است؛ /ɪ/ کوتاه‌تر ادا می‌شود."},
+      {title:"تفاوت /æ/ و /ʌ/",items:[["cat","/kæt/","گربه"],["cut","/kʌt/","بریدن"],["bad","/bæd/","بد"],["bus","/bʌs/","اتوبوس"]],tip:"در /æ/ دهان بازتر است؛ /ʌ/ کوتاه و مرکزی است."},
+      {title:"صداهای /θ/ و /ð/",items:[["think","/θɪŋk/","فکر کردن"],["three","/θriː/","سه"],["this","/ðɪs/","این"],["mother","/ˈmʌðər/","مادر"]],tip:"نوک زبان کمی بین دندان‌ها قرار می‌گیرد؛ /θ/ بی‌صدا و /ð/ صدادار است."},
+      {title:"تفاوت /w/ و /v/",items:[["west","/west/","غرب"],["vest","/vest/","جلیقه"],["wine","/waɪn/","شراب"],["vine","/vaɪn/","تاک"]],tip:"برای /w/ لب‌ها گرد می‌شوند؛ برای /v/ دندان بالا به لب پایین نزدیک می‌شود."},
+      {title:"تکیه کلمه و جمله",items:[["PHOtograph","/ˈfoʊtəɡræf/","عکس"],["phoTOgrapher","/fəˈtɑːɡrəfər/","عکاس"],["I WANT to learn English.","sentence stress","می‌خواهم انگلیسی یاد بگیرم."],["She bought a NEW phone.","sentence stress","او یک گوشی جدید خرید."]],tip:"بخش یا واژه مهم را برجسته‌تر ادا کن؛ همه هجاها به یک اندازه قوی نیستند."}
+    ];
+    function draw(){const d=drills[i];panel("تلفظ","به نمونه گوش بده و سپس با صدای بلند تکرار کن. این بخش صدای نمونه را پخش می‌کند؛ ارزیابی خودکار صدای زبان‌آموز هنوز فعال نیست.",'<div class="learn-card"><span class="learn-chip">تمرین '+(i+1)+' از '+drills.length+'</span><h3>'+esc(d.title)+'</h3><p>'+esc(d.tip)+'</p>'+d.items.map((w,n)=>'<div class="learn-question"><div class="vocab-word">'+esc(w[0])+'</div><p>'+esc(w[1])+' · '+esc(w[2])+'</p><button class="learn-btn" data-pron="'+n+'">🔊 شنیدن تلفظ</button></div>').join("")+'<div id="pron-status" class="learn-muted" aria-live="polite"></div><button class="learn-btn secondary" id="pron-prev">قبلی</button><button class="learn-btn" id="pron-next">تمرین بعدی</button></div>');
+      document.querySelectorAll("[data-pron]").forEach(b=>b.onclick=()=>{const w=d.items[Number(b.dataset.pron)][0];try{const u=speak(w,.78);$("#pron-status").textContent="در حال آماده‌سازی…";u.onstart=()=>$("#pron-status").textContent="🔊 در حال پخش: "+w;u.onend=()=>$("#pron-status").textContent="حالا خودت تکرار کن: "+w;u.onerror=e=>$("#pron-status").textContent="خطای پخش: "+(e.error||"نامشخص");}catch(e){$("#pron-status").textContent=e.message;}});
+      $("#pron-prev").onclick=()=>{i=(i-1+drills.length)%drills.length;draw();};$("#pron-next").onclick=()=>{i=(i+1)%drills.length;draw();};
+    }draw();
+  }
   async function reviewText(task,text,extra,out,btn){
     btn.disabled=true;btn.textContent="در حال بررسی…";out.textContent="هوش مصنوعی در حال بررسی پاسخ است…";
     try{const answer=await askAI(task,text,extra);showFeedback(out,answer);await saveLesson(task==="writing_review"?"writing":"speaking",task+"-"+Date.now());}
@@ -265,6 +349,7 @@
     if(p==="grammar")return grammarPage();
     if(p==="vocabulary")return vocabularyPage();
     if(p==="listening")return listeningPage();
+    if(p==="pronunciation")return pronunciationPage();
     if(p==="tests")return testsPage();
     if(p==="placement")return placementPage();
     if(p==="writing")return writingPage();
