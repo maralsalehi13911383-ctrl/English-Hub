@@ -421,14 +421,23 @@
       utterance.volume=1;
       const voices=synth.getVoices();
       const englishVoices=voices.filter(v=>/^en([-_]|$)/i.test(v.lang));
-      const voicePool=englishVoices.length?englishVoices:voices;
-      if(voicePool.length)utterance.voice=voicePool[(Number(handlers.voiceIndex)||0)%voicePool.length];
+      const preferredVoice=englishVoices.find(v=>/^en[-_]US/i.test(v.lang))||englishVoices.find(v=>/^en[-_]GB/i.test(v.lang))||englishVoices[0];
+      if(preferredVoice)utterance.voice=preferredVoice;
       utterance.onstart=()=>notify("start");
       utterance.onend=()=>{if(!current())return;activeUtterance=null;notify("end");};
       utterance.onerror=(event)=>{
         if(!current())return;
         activeUtterance=null;
-        notify("error",{error:event.error||"speech-error",message:"مرورگر نتوانست صدای انگلیسی را اجرا کند. تنظیمات صدا و خروجی صوتی دستگاه را بررسی کن."});
+        // Some browsers expose SpeechSynthesis but fail to provide a working voice.
+        // Retry with the remote TTS fallback instead of silently ending playback.
+        const fallback=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(phrase.slice(0,180)));
+        activeAudio=fallback;
+        fallback.playbackRate=Math.max(.7,Math.min(1.2,rate));
+        fallback.onplaying=()=>notify("start");
+        fallback.onended=()=>{if(!current())return;activeAudio=null;notify("end");};
+        fallback.onerror=()=>{if(!current())return;activeAudio=null;notify("error",{error:event.error||"speech-and-remote-audio-failed",message:"صدای مرورگر و صدای جایگزین هر دو ناموفق بودند."});};
+        const fallbackPromise=fallback.play();
+        if(fallbackPromise&&fallbackPromise.catch)fallbackPromise.catch(()=>{if(current()){activeAudio=null;notify("error",{error:"audio-blocked",message:"مرورگر پخش صدای جایگزین را مسدود کرد."});}});
       };
       // Start synchronously inside the user's click; do not defer until voiceschanged.
       try{synth.resume();synth.speak(utterance);}
@@ -689,7 +698,7 @@
       let themed=[];
       if(selectedLevel==="B1"||selectedLevel==="B2") themed=category.list.slice(...levelSlices[selectedLevel]).map(toWord);
       if(selectedLevel==="C1"||selectedLevel==="C2") themed=(topicVocabularyExtra[category.title]||[]).slice(...levelSlices[selectedLevel]).map(toWord);
-      const terms=topicTerms[category.title]||[];
+      const terms=topicTerms[category.title.split(" (")[0]]||[];
       const matched=levelBank.filter(w=>{
         const hay=(w[0]+" "+w[4]+" "+w[5]).toLowerCase();
         return terms.some(term=>hay.includes(term));
