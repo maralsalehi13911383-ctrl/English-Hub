@@ -1,0 +1,29 @@
+name: Validate English Hub
+on:
+  push:
+    branches:
+      - feature/real-learning-modules
+  pull_request:
+    branches:
+      - main
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          set -e
+          for file in js/*.js api/*.js; do
+            [ -f "$file" ] && node --check "$file"
+          done
+      - name: Verify app bootstrap wiring
+        run: |
+          grep -q 'js/bootstrap.js' index.html
+          grep -q 'js/learning.js' js/bootstrap.js
+          grep -q 'js/chat.js' js/bootstrap.js
+          grep -q 'chat_conversations' js/chat.js
+          grep -q 'chat_messages' js/chat.js
